@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oscar Eduardo Bolaños Ocampo — Physics Engineer & Senior Data Engineer</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+    .font-mono-tech { font-family: 'JetBrains Mono', monospace; }
+    .accordion-content { display: none; }
+    .accordion-item.open .accordion-content { display: block; }
+    .accordion-item.open .accordion-chevron { transform: rotate(180deg); }
+    #lifeCanvas { touch-action: none; cursor: crosshair; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased selection:bg-emerald-200 selection:text-slate-950">
+
+  <!-- Toast notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 rounded-xl bg-slate-900 px-4 py-3 text-sm font-medium text-white shadow-xl border border-slate-700">
+    <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+    <span id="toastText">Copied to clipboard</span>
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header class="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      <a href="#top" class="flex items-center gap-2.5 text-slate-900 no-underline">
+        <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-slate-900 font-mono-tech text-sm font-semibold text-emerald-400">OB</span>
+        <div class="hidden sm:block leading-tight">
+          <div class="text-sm font-bold tracking-tight">Oscar Bolaños</div>
+          <div class="text-xs text-slate-500" data-i18n="navSubtitle">Physics & Data Engineer</div>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+        <a href="#experience" class="hover:text-emerald-700 transition-colors" data-i18n="navExperience">Experience</a>
+        <a href="#projects" class="hover:text-emerald-700 transition-colors" data-i18n="navProjects">Projects</a>
+        <a href="#skills" class="hover:text-emerald-700 transition-colors" data-i18n="navSkills">Skills & Edu</a>
+        <a href="#ai-engineering" class="hover:text-emerald-700 transition-colors" data-i18n="navAi">AI & Antigravity</a>
+        <a href="#life" class="hover:text-emerald-700 transition-colors flex items-center gap-1.5">
+          <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+          <span data-i18n="navLife">Game of Life</span>
+        </a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <div class="inline-flex rounded-lg border border-slate-200 bg-slate-100 p-0.5 text-xs font-semibold" role="group" aria-label="Language switch">
+          <button type="button" id="btnLangEn" class="rounded-md px-2.5 py-1.5 transition-all bg-slate-900 text-white shadow-sm">EN</button>
+          <button type="button" id="btnLangEs" class="rounded-md px-2.5 py-1.5 transition-all text-slate-600 hover:text-slate-900">ES</button>
+        </div>
+        <button type="button" id="btnCopyEmailTop" class="hidden sm:inline-flex items-center gap-1.5 rounded-lg bg-emerald-700 px-3.5 py-2 text-xs font-semibold text-white shadow-sm hover:bg-emerald-800 transition-colors">
+          <span data-i18n="btnContact">Copy Email</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12 space-y-16">
+
+    <!-- HERO SECTION -->
+    <section class="relative overflow-hidden rounded-3xl bg-slate-950 text-white shadow-xl">
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(16,185,129,0.22),transparent_45%),radial-gradient(circle_at_bottom_left,rgba(59,130,246,0.18),transparent_45%)] pointer-events-none"></div>
+      <div class="relative grid grid-cols-1 gap-8 p-6 sm:p-10 lg:grid-cols-12 lg:items-center">
+        <div class="lg:col-span-4 flex flex-col items-center lg:items-start">
+          <div class="relative">
+            <div class="h-44 w-44 sm:h-52 sm:w-52 overflow-hidden rounded-2xl border-2 border-emerald-400/50 shadow-2xl bg-slate-800">
+              <img src="data:image/png;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCMRXhpZgAATU0AKgAAAAgABQESAAMAAAABAAEAAAEaAAUAAAABAAAASgEbAAUAAAABAAAAUgEoAAMAAAABAAIAAIdpAAQAAAABAAAAWgAAAAAAAABIAAAAAQAAAEgAAAABAAOgAQADAAAAAQABAACgAgAEAAAAAQAAAX6gAwAEAAAAAQAAAgAAAAAA/+0AOFBob3Rvc2hvcCAzLjAAOEJJTQQEAAAAAAAAOEJJTQQlAAAAAAAQ1B2M2Y8AsgTpgAmY7PhCfv/AABEIAgABfgMBIgACEQEDEQH/xAAfAAABBQEBAQEBAQAAAAAAAAAAAQIDBAUGBwgJCgv/xAC1EAACAQMDAgQDBQUEBAAAAX0BAgMABBEFEiExQQYTUWEHInEUMoGRoQgjQrHBFVLR8CQzYnKCCQoWFxgZGiUmJygpKjQ1Njc4OTpDREVGR0hJSlNUVVZXWFlaY2RlZmdoaWpzdHV2d3h5eoOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4eLj5OXm5+jp6vHy8/T19vf4+fr/xAAfAQADAQEBAQEBAQEBAAAAAAAAAQIDBAUGBwgJCgv/xAC1EQACAQIEBAMEBwUEBAABAncAAQIDEQQFITEGEkFRB2FxEyIygQgUQpGhscEJIzNS8BVictEKFiQ04SXxFxgZGiYnKCkqNTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqCg4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2dri4+Tl5ufo6ery8/T19vf4+fr/2wBDAAEBAQEBAQIBAQICAgICAgMCAgICAwQDAwMDAwQFBAQEBAQEBQUFBQUFBQUGBgYGBgYHBwcHBwgICAgICAgICAj/2wBDAQEBAQICAgMCAgMIBQUFCAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAj/3QAEABj/2gAMAwEAAhEDEQA/AMGO8rqtJ1//AD/k1ys2m3VQx2d1/n/9VcMayZzTpdj6K0fxJXoun619qr5U0+8urU16poeoVjWd1cdJNOzPoG3bNayda5HR5K7ONOx+teTOGp1RjcKeq55NTLHUyx1RpGNiFY6Xy/pVtY/xqysf40FFBY6l8v8Az/k1dWH1p/l/5/yaWoFZVzyafsWrix/hTvL/AM/5NMCv5f8An/Jo8v8Az/k1cSP0/P8Ayak8v/P+TQBVVd1P8tff/P41P5f+f8ml8tff/P40Eyjcq+W3+f8A9dI0f41fWOho6CahQaP8ahaH1rW8v6VA0f40FRlczWjqs0fr+dbHl+1QtDn/AD/+ugoxGjqnNH/n/JrekhqnJHSauBz0kNU5LX3rekjqnJHWEojTOVuoa5i8hrvLqGuYvo/8/wCTUylY0grO551qEf8An/JrhtQj/wA/5Nel6hH7Vw2oQmsTembfg+3/ANVX0z4ftf8ARetfPHg2P/P+TX1F4ah/0WuiizCqtSG4scVzF7p/rXp01vWPdWOa6DlcPM8U1DTxiuOvLP8AOvctQ0uuG1DSeKymrGkJni2oWtcr5Pt+leqapZev0riZLWuaUbHTGXu2MdY/wrp/DPhW61+6/wCmdTaHoN1ql19k/wCWdfavw1+HP2Xyv3Vd2HpuWiOWrIv/AA1+G4tjF+6r6/0PQ7XS7WovDfh+1tbWukmmr1oRsrHm1KnMZt43auP1K6rY1K6ry7xBrX2WqMzK17WPstfOHirxov2seR0q94w8UdP0rwi/kubicmsZSubRSW7P/9D2CTwj6/j/AJxWbJ4P/wA+le5LaetTLp/NfNKozflR4JD4LrvNH8L/AGXgV6RDpdrW3DY05VGyPZmbptjXTww0Rw1pRp61maFYQ+tWVh9auRx1cWH1oAzVh9asiH1q4I/X9P8A9dTLH+FAFNYc/wCf/wBdL5J960Uj9Pz/AMmnrH+FAFDyfb9Kf5J96veWvv8A5/Gjy19/8/jQBRWH1p6x/hVvy19/8/jUnkigmUrFNY/xpPL/AM/5NaAj9f0//XT1joKKAh9aGj9fzq95f1o8v60AUWj9fzpvktWr5bf5/wD11VmmtbX/AI+pYo/+ujpQBTeH1qsydxWtIbX7V/1y/wDQ/wD7H+dYGu+JtB0Hyv7U83zLr93b2ccDvcS7PvbY8bto/iJwB60XJUrj5IaoSQ1T03xloOqapFoP+lWd5L+8t7e8TZ5qf9M2Uujsq84Dk4+ZgFBNdPJY/wDTX/0HZ/8AFfrQUcxJHVCSOunkt6zZresZRsVGVjlbqGuYvIa7q4t65e8hrGoawdzzrUIa4PUo/wDP+TXp2pQ1wGpR+n+f1rM6ErHQ+C46+pfDMJ+y182eCY/8/wCTX1j4XtfQ10UUcleWpZkhrNmt67OS3rNmtfeug5/aHEzWtc9eabXoslvWbJaUExlY8K1rQ686k0G6urr7LX1LdaObqsq38Jd/KrGpTubKaKfw38G2trX2l4T0u1trWvEPDOm/Za9O/toWtejQmooxnueuyala1zGoa5bV5LqPijmvL/EXjStniIo5fYeZ654g8WWtr/y1r578T+KvtVeUax42ubq5o02YXXSlCpzhKPKPube6uquQaXxXSW9rVW8u7S2OK2vYySctj//R+1Vj/Grvl/SnCP1/T/8AXVlY/wAa+XNoxsEa5rSjT1qGNPWr8adj9aAlKxNGv61cjX9KrRp61fjTsfrQEY2JU6fjV2Nf0qGMd/wq+q55NCFJXsMqZY/xp6rngVMq44FBEZWGIvc07y/rU/lr7/5/Gplj/CgqmVlj/CjY1W/LX3/z+NLsWgqUrFby19/8/jR5a+/+fxqx5a+/+fxpdi0E0yFV7CnrH+FTLD60+4b/AKZeZJL/AKv/AD/Cv/1qtQuFQrY9f/i//Qaeq7a5x5Lq682183y45d/l/Z9//AvmVt3rtPt09PnuH4kf8IbpeqDXtU8uS1up47eSRPs6XEW5mt/Lj+7M7RbC+AD95s7aguMH0PcvG3j7wv4D0uXXvFEv2e3i2f6z5N7u21dv95mZsKBkk/d+bFfCnjr9pTS/i1a/2XoMV1HpcX7y4uLjZD9tlTay2sbb9ypuZNwAbzMbPus1fNn7Ynxs+F/xa+EuveA/GXijS9Qkv7Xy7PS9kVvE0qfMrRqzuztC2OflcHdtVlY4/DS+8SftLfBvwJ/wnnjL+2bfw3a/u9Pkt9Rg2J823/V32+VWl3onlR5IB2424qJ4edRWi9DtwlSlTftJq7P6XvDPxO0v4X+Df9Kl+0ahFayXGl6XHdLsS3VdsbR/PtiVVYB/N2nHfkCs7Qf2lf7U166/4Vzo114g1i/l/eahcbrS0itEkKqqyXG1FiiZvmEchLE7m3MeP5Z9W/bg/aW8eeF/svjK1utU8P8AlJZ6XJeacrpb71ZfLhuI4Ru+VPvngn7oXkt9b/s0/tqapoOqWvg3xRFFZx3V+n2fVI3R0SWXYqyXHlxKrqrPhk2Fzltsm4Cu6GBaV9zlq17ttdT96fiF428ZeF9LutLurXWZNQii/ti48t4ni0x2Zmt5reSREbc742pvGM9NvFe3+GPj5r3/AAi9h4y17Rv+JXLs/tD7O6/a9Md22s00O4s6K+dxT+DDcr0/MHxt8UPiNpX2rwv4Xv7W8t5bqfULj7Zt2JbovyyMu5UVpVRAgGwIh+UBRtTE+HPxm8eWul6z/b0XmebsuLj/AJZRJafKrRrHC+7d/wBM84JIbJyM86oNajhqrH7xrd/arX7V+6+z/wDPSN9//wBjXO6pdWv/AB9WsUv/ADz8yRH2fy2/7vr7V+cHhb9of4X/AGX/AIpfWbW88QeV/wAg/T7qW4RZdv8AqZG3bF2twoKbAMbgrc1z3ir9tjwv4X0GLVPE8thpd55v2e4s7x/KhtH+bzpIZJP3PyLyjpuQnG8DcCcJp9io0W3Y+9tW8eaXpdz/AGXdX/8Apkv7yOzt33y7P7zQxpvX6jNWbPxf4X17yv7MuopJP9X9nk+SVH+993Ct69RnOeTjj5F8E/tG/s0eKLX7JoOqeHJJLrZJ/pmqWfm3Fw67tzTNN5srttx8hByNvPRezjuPC/ijVP7L0uWw8v8A1dv9jule4T7skc1vIz+adj5HlkY4G3b386vNwsz1MPhozXLY911KGvPdSj/z/k1veG/EF1r3heLVNU8r7R/q7j+D50bazfe/i25wcdfxOJql1a/89Yq0UlKN11OZ0nBuLOt8Cr/jX174Uh9K+RvAMlfZ3hGM/Zf8/wCNduG3sefiNzea37VTks66FofWoWhx/n/9VdEonP1ucrJZ+n4VTfT67NrfFC2fpRGHcNepxi6X/kVq2um/pXSLZ+tX4bT/AD/kVpp1AzbexqG6s662OGoZrWp9mgPItS0+vKPEmj/5/wAmvpO80/iuA1jSamdPsVGVj4t1LTfstbHh3UB9r/0qvQvFPh38K8hbTdU+1f6LToSaZEldWPUpNe/59a9I8H/BbX/F1kby4EqRj/Viuz+AvwZ/t7ytU1T95X60fD74R2mnaVt8rrXtYbL3U96ex5dfGOPuwP/S9FH7RmgnkSxVL/w0foH/AD0ir+b7/haPjz/prUf/AAtHx7/02rw5UY9UWq6R/SYv7SGg9pYquR/tIaD/AM9Yv++6/mtX4nePe/m/jWlZ/EL4jXX/AD1qvYrsJYlXP6T4/wBpDQP+esVXF/aS0ED/AFsVfzu6f4h8eXP/AD1qzeeJ/Hdr1+1U/q6F9cj2P6JV/aU0HoJYqf8A8NNaB/z9Rf5/Cv5uY/GnxGuv+etdbpepfEbVP+etUsPzbEfXEt0f0Mf8NNaB/wA/MVL/AMNP6F/z1jr8Av7L+Lf/AE1qneW/xQtf+etVLCNfZMXmVM/oJX9qDQR1uov++6en7UGg/wDP1FX83moeLPihpf8Ax8+bWUPiB8Rv+mppexj1Nlil2P6WP+GovD//AD9Ux/2otBzzLX82Fx48+I1raY/e14/4q/aA+I2g/wDLGWl7ElVE3Y/qw/4ah0D/AJ+v/H//AK9Of9p7Qe11X8bE/wC3B4ytrr7L5Uv/AH8pi/t2eMv+eUv/AH2v/s1afVX0Oj2h/ZO37T+g9ftX/kT5P/rf59a838bftlaF4X0u61T7fFHJFF5kkknz7E/2VXczs38ITPzYr+aH4X/tLa94y0v+3tU/d28Uvl+ZJ86bk2/w5VtqjJyTjkLz0rV8afGI67dWv9l+V9ntbpLi8k+1fKiJ91pvMwir5uzZkfMSFUHofGxeNhBuC3R6+DyydVKT0TP2A8dftvfEbQeNLtdLt45bX/WXj/6W6IzSbptqS7HK5dUR5ETJ6rwPy1/aD/by8ZfFDxR/wh2g+bZ6hLaz/wBqXF4++K0t7KNpo5vOVPmU7TtIEezcW2q+DXy14y+MF14oupdL/wBXHay+Z9oknVkT5fljZtrfMQwdBGrdegXp80+MLi10ryrq1urqT/lnJ/fferL5bKrN+6ZHcLl1yW98VOHcpy1RviqUIK8Uj3XVPHXhfXvBst14yl8UXmofJHZ3kjxfZHd/mZl+V9qbsFeedpbtXzH8QviF4o8UaXYeDdV1S/uNHtb/APeW9xO8qb9q+W3l7trbVyFwo6++TT1b4ma9qlrzLFcaf/q444/3SJv+Zo/Lb5l3cn0+nbzG4k+1XX/bXy5PM/8AHf6V9BQoJM8SvO7TsfWk3j7xlpdrYeJ/C+vS3Gn2Hkf8S+T96lvL53k7mjYbdjJ2xgbguDk1va746tbrxlf+KNLsLqzs9Uv4LyPS7f8A5d5UhX7RNHHGvyrLLkqg6/M1fMenwfarr/VReZLvk/d/8snRf7rNt2jb/wCy/XVur7VLu1i/exW+nxSv9s8z54k27fMkZVXe+1cds5dVX5jXR7NLUwP048K/HS61TwbYaXqcUsesRRJ9sk++/wA+1l2x8ffb7545z+HK+LPGmva9dRWuvXUX9j2EVr9n0uP91874kaabbtZ3V2KLvPyYPA5rx/wL4H160+HN/wCMtLtfLktZdOs45LzY/wDx8MsP75W3RJt+RFQBizluTjJ9L8E+Cbr43fAfxH4ytPKs5NL0ue4t7iP/AEdGit5E8uRlVWCMlxKiNjGUd/XFeDiMws7pe7e1/M+iw+Upxceb37XtrsZvjT4p6p/Zd1qml+VHJa3X+h/Z41iliR23bt0fzqny5w5IwG4PFdn4f0e6/sH/AITzXpf7Q1CWWD7PeSJ/pH7pt3kr8zxLFsb7gwAgLNjcwPwf8Pb7VP7Uv9B16WKS3uon8y4/gV0+6yr935lffszgg98ZX2/WPFWq2vwv0b7LL+7iv4NUuJI3SV3SVnjZdq/eXahDJjHXbjPzepPD+67HixqXZ+r/AIN8bXWqaDFa+KIrW4s7+XzLez1SD7XFZQuu5Vj+6x2s3vsHyoQqAD374CeJrTwtql1oP2CWS3uop/sclv8AK8UsSr8qsrLlVaJ+ORjK44BX8o9W8ZXWq3X9l2t19o+wRJJ5e90eVNsUccaxru+TckjqEBHHTk19UfDvxt/wgeg2vjy6urWP/Sp7iSz89Hvnu5fvRqvzfK7OREBlMEfPuyB8Pm9Kcoc33ep9tlE4Rlyv5+h+o+vfGS70z4c2HijVLry5Lr/R/s8n+t8352bt91vkPQnYWbJyAPDbP9pT+1LmX7LLFJHF/rPLk83Z823czbfl/GvjP4rfFjS/FHwv0vwHpcsUeoWF/wD2xeR703vstXWO3+Xayt5rR8nO7aWU8kjxPw7qml6Xa2Fr4y1mW3+1bLz7Pp//AB9yvtdmaOOTzfJihXIUHPUrg5BPo5VhWqN5o8XN5qVf3PI/ox+APjD+3rWK5P8Ay1r9NfBsf+i1+Bv7IerfZbXS7r/j40+6/wCPfUI33on8UfmcBVSVcbTtX5ztbDY3fv58N7f/AEWL/wAiR/f2f5/lXdhoa2TueJiYOLszr2h9KY1vmut/s5f8/wD6qeumduldvszmOSWz9aetr/8AqrsF0v8AyauR6XVciJjK5x8dpV+Ozrql038avx6b3pqn5E+1scmLHPI/WnNp/Nd5HpNX49BrZUmT7e2x5RcaTXN6h4fPSvopPDXai48K9vwq44Zsz9sz4i1zwnXkl94YFrX3/rXhGvn3xX4f+y+bU/V7MTqs+r/2X9Ftf7Bta/TXQNOtfslfn1+zXD/xK4q/R7RlP2avo8N8KPOppSk7n//T/NNPhDpY/wCWVTL8IbU/88q94WHH+f8A9VSeS1eV7Rnnnhkfwl0v/nlXRaP8LdL/AOmVeneW3+f/ANdUpm+y0udkylYfH8OdL/6ZViap4F0vP/LKtJb66IxUWbn0P+fxo52T7QydF+H+l3V1/wAsq+hPBPwr0D/plXicMd1XtPgvxNkf6VWlKq4swrSbfkfWXh34NaDdWv8Aqoqt6x+zvoItf9VWx8P/ABVjyq+pdIktdUta9L2nMjjSuflH8QP2ddL/AOeVfK+pfCO10q6+y+VX7neLvBdrddK+LfiN8Nv9b+deXXhJbHXGrZpI/PTWPh3pf9l18AfG7wva2trLX6reLNFutLtZbWvzT+Osf+iy1MZNbnpUKmh+Kvi6Mf29df5/rWXpdn9quvst3/q/+Wkn9z/a/wA/pXWeILO1uvGX2S6/1ct0kcnl/wACO21v/Qq9A8J+D/8Aj6uhLLH+9eP/AEj5Nmz+7t+Xc34iumrieSFmd1GDlZo9W0XVtLtfC8traxeXHaxJ5kcf/PKVt0as33vNfk5fOQBwa8w8Va5df2Da2tt/y9SpqlxJv+48qvHHHt+XcqQt8oJ3b2Zu9Z3xa1y10G2l0vS5YriOXyI5I7d/k328bL+8X7zfOx5OeVHPFeLW/iS61T/Srr/WeU8f+w+xdvzL3+9ivDoZc7uq31PdxGaLlUErWR9OXWpWtroNrqnlRR+bYJ/rH+RET/j3bav3n79ycBfukZ8om1D/AI+rq1luvLlifzPM/uJtb7q/x7sHg8Z+avN9c8VXWqeVa6pLLJbxf89H/uqqr/u/dzW3pcd1daD9qtZZfL82S3j8v+5tT+W8bvpXs4PDJR1PJxOJc5XK15odrpflf2n+782WOSTy/wB7LEm1vvbfl/i6Yz/wHOe2Xwfpd1oVr/ZeqRSahdRPJb2caN/qkaVVWRv+esqoHVOQB33HA8TmvrrrdeVHJ/q/M3rv2f7zH7rcfn6Cttta/svVLW7P7yOKKTy5I/ni2IzfKv6Dtz9a7WrnIP1C5tdLtZf+Wdx/7J8ysv8AtfNg/h1qHQ/FF1a+bj95+9guPL2b96RSfvF2/d+bjd/e21No2iHxjqn/ABM5ZY7O1i+2ahef8tVTb91dx25wp2n69eAekvINBtbr7L4X0u/vI/n8uST5EdP4mbdu47ZOM88DpVSimmmNNp3R9LXXxexpes6Da3X/ABJ9Uuk1izuI03vb3CSLcR7o127dsyDcOcjG7DKVXofAfxy/4Q34c6z4DtpfsceqRfZ/s+zzd9uknnSM38KorYfLk8bm5bbXxX4i0v7L/pVrYX9nHL/rLO437H2fM3ks2FfavPqtX/Dkul3egazql1/x8Wulp9nj/v8A2i6t7dv4fvLE5DEdvzrxXlUdFJ6XuevHOJxblFatW+89dtdUtdUNh4o1TyrePzfLt7Oz3fOluztDcTN1VflKMEzkqyoEU19GeG/D+g6X4DtbXVJfMk815I7eREmi+yJIkMkzQ7trfvlkdS5AG4qobbx8VabrVra3UuqfvY47Cwg8y3k2pEjxbF2r8xZt3O3pyfmznNezeD9e1T4oaXdDzZZLj+y4LOOON1T57RvMj2q3ysrKp/d45IHFetVqctjy6dPm0R1XiTU9L/tSK6tf9ZdSwR295p8HlO/m7VVpF3/Ki9cAKOD85Y4rS8Px3Xhe6uvst/dXF58lnZ3l5/yyR97SNGvy7W2ZGffauGZgOt+Evwd0u6uovFF1r1rZ29hpf2f/AInHlW9pFLLJ+786Rn+5tQlY9iu6htm7BrpPEHwR17wtpdr4ytb+w8SWdrdPb3GqafI/zWlwr+XJcQqkXlbnV0ymUkIXbIjMQfPhj8NOooXV/meh/Z2JjSdRxdvl/wAP+BW1C8/sDS7W6tdesPs9ravJJZ+Qm+4l2/K3ytuZndPmyAMfNhua97/ZEh8G69r118ePGXm3GqRWsGjx6fv3xeU8LKyx7d26JmcHHaQnadoUV8N69460HF19qi/1X+s8yDY9v91ZIWbajMzPkLjqD7NnufgnrWqWvw5uv7BtfLkur95NPt7d97IkUiTQszcr88zOM9dg+UDvpjqEpxcO5z4KtGnOM+2p/Ud+yno+g2p17S9Lltfs9/fpeaX5ci7LeV18uZWhXaqLuWORRgHMnRcGv3U+GOm2ptYv+uSfvI/ufP8AeX/ZX2r+N74L/FTxR4N1Sw0G1/tm31S68jzLjYq273fl+XJG275ZYflO0SDnA3Ywtf1d/sM/HjQfjd4Dtbr/AI89Qtd9neaX9z7PcRNt2qrbX2srZQ8jkrncpA8bLcG6Ste52Zxi1Ulzctro+0v7Pp62frXYfY2p8djivahTPnJVr7HJRafV+PTf8a6uPT+a1IdPrT2b6GTZysOl1qw6TXVJp9bFvp3atPZ+RSgzlbfR63rfRfWuttdNzW9a6fW6VgUrHJW+i1NdaLXpFrpv+NPvNPrVU9DH2h8665pNfKnxEtf9bX3J4mtfWvjb4kQ8S1hUV0TKVz6Q/Z1h/wCJXFX6F6T/AMe1fA37Psf/ABK4s1+gejKDbc16lHSKOehLVs//1PmmO3qytr+Fb0Ok3X/PKr8ej3X/ADyryYyseWqi7nMPp/HFZsmm4r0hNJusf6qhdLuv+eVQ4t9DJO55vHo9WYdH/wA/5NenQ6Ldf88quR6Fdf8APKm9rl1ZaHm66Nj/AJZf0q5DpNeipod1j/VVMmiXXeKi3kZJ3Wpp+DfEF1a/6JdV9f8AgvxlXxnHo91/zyr0Lw/eapa9a2p1GmY1IK+h92t4gtbq1r5+8dNbXXm1iWevap1qhqlxdXVaudxRjZ2Pmn4kaL9q0uWvya+O2ij7LdCv2z8UaLdXWly/uq/Kz9obw7dWtrdXXlRf6p5K5oxuejSqJH8+XjLTza+KJR5X7vzf3kn/AAKuk17xla22lxWuln95LF5nmb9/719vmNtz/e/nUPxCvP8AiaXV1/yzil/ef7/8X/jy4ryzwf4g0u6uv7L8Ufu47+V447yP78Uvy+Wy/wB1V6MmcH+LHBV14qSUmr2Paw0nflTtcpW2n2v9l/29qnm/Z4pXt7e3/ju5fvMv8SrErOm9zkksqr8xJS/fNa/ZftX2WK383f5f3v4N38X3m3ccktwR1zXf3nw9/wCJXa2uqSxf6LL5f+j/AOqli+aTzF+5hfmw+OQRtxuHy0PHWtWuqapL9ltYo7OLZJb/ACb/AJEXb/tK21Fy3Vc59K4VilOSS1PQ+pSp05OWh5dp+h3eqXX2XyvMkl3xx/x75fLbau7G1tzYCjd1PtVfT/EX9l6XLoNr/wAtd/7v/bfav/oK/pT5PEeq/wBvWuPNkuIrpJbOOPe77ty7VX5uvHSpfHlj/YOv39panzPKl8uS4+988TbZGXd91N4fZjkghu4A9mlOV0eZOCtdbHH6zDbW13La/wCs/wCmh/3V3bdu7+Ks62myYrYy/wDLXy5ON38W7d81QTN9q/z96ljtLr7VFn/nqn/oVdTfVmSTex7p4Vh/tPQv+WsdxdS/aPM8xIk2fK23c3+4NoUZwPevVB8JdeGl/wBu+F/3kcUsEdxbx7XTzZf9WsjL8yK7MEVz8hJVdyswSm2/hHVNL/svwvaxfZ/tVh/aElx83+qSRVbc25duxWzj67hwMfp78MNH8L/CX4I3Xxa/saW80vVNLfT9QvJJ22XFvds0O1oW+df3qlG2HKHuF6/H4nPJxqQcXo9j7HC8PxqU5qV7rfy/4Hc/J3xB8RLXXtB/sHxRa/Z7yw328cnzRfZ5YmZY93zbt0T+pPQrz82PB9C8SG0u7oeVF9nurV7fy/7ivtZW+XH3GUH8Ntdv8Rr22uvHeval/rIrq/k/4E+190jfd+bL5+rGvM7X/n1/1cf+sk/2n/h3f7OOf/1Cvr1JON11Pj5xs7HWzTf2pa/6qX97+8uPL+ffsXy12/7O1SeM9ete06Hr2l/C/wAB2F1oOlxXmoa959xcXF4/z29pFIiqsfysyMzrlnGCPdea4Pw74T1S6tf7U0vzZJIpXjj+T76f3vm+VlVuxxnPtx9Iah8M7rxR4XsLq1824t7D/SLi8jTZ9iR9v2iNt27Ztb+/3Py7s4Xmq14/CzWlTle66H054s+Gfhf4jfCWw1TQZbqP7LL9skuN7ujo6+Wtw1v99m3I+5y7HJC8sc1peBdL/wCFI+AvFF148/0fQ7/w5/wh/wDwj9xA8Vvruqu0N1ut2uky0UWx0co5RI3j2sGzGvzx4y+Pt14C8L6Npfw5l+z6hYX6XFxeeQtxFEm2VYY4VmV/9Uv3nCh/mbkZIrxr4ifE7Xviha2F1r1/qmqSRX6ap5mqbpniRI222sfzFWiH38JhOT8obNedHATnaP2bnrSx8INzV+f8D0TwrY6X4o+wXXjyL7RHFE+l3H3E82Wy/d+XIqj75VQMEDOV5L9PrW2+M3g7S7b+y9BtdL0/R7WKCO3s7P5VU/eaRVXb91sDKEf7I+9j8r9J8VeKNL+1aX+9j821Ty/L+f5925WZcbX3Mo3ZHp1r0r4a6L8RvFGvS3VrYSyR2ssH2y4uE3pFcXHzbdsn3lZeHHOAfm6ivbPC06n6xeG/EX9vaDYXeqRXX2e6v5/7LvLiZd+/a0cK/M77w8rdynzBduea/qU/YC8K69quvaD8RtL0u6s7PVNB+z+JLj/l3uLi3b9zMrMu7zlZHTggEE8cDH8rn7O/ib/iqNLuvFFha/Y7C6+x/Y7hF8q4dFDL5cyqqBW3J99CN/qtf1lfsT/ELXtB0u60G6upby30G/g0u8j3vvey1CGG6sbhW3b2ZEmG6WR2JCTK4LBCvE6cVO6FXqXSTP2Djj/7+Vcjs6p6P9q/dWt1+8fzf9Zv/g2vtZvlVc/LhunQcDpXZx2tdSgcUYXMqGzrShs61YbT/P8AkVpQ2tXp0NihDZ1t29jVyG1rbtbSm2Y87KdrYV0lnY4GKs2dn+ddDb2tbU6fUwmynDZ1DfW+a6dYfSs3UIxTIPDfFEP+i18VfE5D+9FfdXiiE18Q/FKP/W1NaGgH0n+z+n/EriFffWkKTbcV8HfAMH+y4jX3ro3/AB7V1R+FGVGNrn//1bkNh2qZrX8a+h9D8B/arX/VVpXnw27eVxXOsNN7Hznto9j5I1A96zIeleyeKvCP2WvIodNuftVYSi07M2nVVrHSabDXQx2v+f8AIr0jwP4H+0/8sq9pj+F1r/zyraOHk1cy9uz5aW1taY1vajivrFfhbaj/AJZVz2tfD61tT/qqbw0kQqvkfNvk23+f/wBVXoVq/rOi/ZbrFtXVeFfDf2o/6qsGrGidznrdsVuQ/er3TT/hv9qteIq3ofhl28qlKm2R7Q+YPES40uWvyj/aZtftVrdWv+r82J//AImv371T4b40uX91X5QftZfDf7Lpd1mL/lk9aqi9zojPqz+R340XN1/b1/8AZYvs9v8Aant5JJP+WtwjMsnl/wCzuzz65rwrRI/tWvWul/vfLlv7WP8Aefc+eQK27+7/APWr6E+K2j/8IbqmveDdetf+Jh/bL3Gnyf34riZ2jkX+8uGww9QfSvnXTbr+zNUiuv8AlpFKlx+7+T7lKMfdlY96m1dO57HrV5dXV1a2tr+8j/suCP8Ad7nSV/OZZP8Aa+aXeOnJ/Cr/AMWNLtfC+vRaZ/yz+wP+8j+5KnmS27Nu/vfLlfofUZ4zw/4uGg3XPlSR2u+8t/Mf7jvt+WNv7pdQcY4I3VWk8VXXinQbW11PypJIpfL8yT77o7K3y/7XQt/9evBWHmqkZJe6v1Poli4OlKLer/C3+Zz9jqFra6pFdeb/AKZFs8v93/Gn3ZG+98y7Qfcjc3vz99Y6pqltLqn/AB8RxfvLjy/4F3fe2/ex83zZ6de4rW0u3tf+PrypZJPN+z/Z4/ub/wDgPzH7vT9T0r1HSbfS9L8q1urD7P8A89JI3lR0dGaP5WY7fXh1IIxwc8+rLE+yeiueXSwzqdUkeD2S3X/TX91L/wChr/7LtrrV0f8A0WW6/wCXi1i+0R/7fmru3fVF5+teqfEPwLoPhf7Lqmgy/aNPv7X7Rb+XtX96u1ZLdtrfKyNgqw+8hX+MMK4zwPIdUupTafvLiX959n/vov3vL/vbUUnZ6A9ccb08Qpx9pHY56mHlCXI9z6auvGlr4y8B2Frdfu7i/sEs47yPcrxXcU0TSR7VO75pYkK9Mo/y4ya7L4l/GrxR/wAKb/4VLay+Zb/b7WS8jjfe8SaSzzeXtXKq7SvvYkL1b1OPAdP+GvjK6uorW6tZf3X+keZb7Pvvt91+b5R06ACvqLwX+zhqmvXX+ixeZ9z7ZH99LdPvfvtvy87v9WDuP+7yPjJ4bC05xnOekW2l5n3tCti61OVOnC0mrN9bdT4h0vwD4o1W6l/1v+tf/b+f7zf7PSjUvhbqmg69a6Dqn7v+1P8Al4+/86fe/LcC341+xNj8CbXS7X/VfvIv3n7v++/3V3N8zL03fjXeeNP2V9L+KHw5utK0H/iX6x5qXGl3Ejr8l3u+WNtuW2uy7JenBPTjHTT4rXtIp/CKfA9R0pNfEj80PDPwm1T7LYaXay3Ukf8Ax8SR/Nsif7vzeWrfL8u9SP7x29ef0p/ZT+GPwv8AC/iiL/hKNLlkj/1cklxdfYov3reWytJ/A0y/IyFtnO1ge/zr8MPiV/wofxRF4X+LOjS6frHmpbyWdw6xRXexkX9zIwZd6spR0yc/7O5gfri3/aMtfifdf8IH8EfC9/rniDVLqfQ7e30+CK4t0lt/KVWuJI3b90zOm8ggDEnzDaSPNzrF15TcY35e6/zPSyDK8LCnzSs59mtfuPhT/goh8A/Bvwl8ZReJ/wBn2K/t9Dv5Z7e88L6xslfRNSt1ia4WHcqbobpbhJ4soP8AgSlAn5v6bqF1a6p/ZevSy28kuz95sXeju3mKvzfcRWwfkwQcM2cYH9NXxy/Yc8Zf8KlitfHt1daprEUX2y8uJNv/AB9+Wu5WbC/MsWxF2fwKOAuTX89nxm+Gv/CB+MorW6ilk+1b4/v7fufd/gLbm9a+i4dzPnpxozldo+W4oyV0arqwjaL/AD6/iSeG7X+y7m117VJYo5LqK9t444/vv/xL5o/M3Lu+VWYFDnnhv4Sa9B0PxVqng3wF/rZfM+ST7nmv9of+9u+VjuZA3TBLbXLEk+RXWof2p/Y39mfu7iKwe3jj+/5T/dbc3y5OxT1GOfati30+1/tSW61WKX7H5qR/Z5N2zenzQr95VVV3F9hwPmG/ocfUHyR+n3wv8b2uqeA7X/j1jkurX+1PL+R4t92yq0cO7+Jtgdcjnc24ckV+zf7Dfxw8UaX4N1TxRpf+mR69v8L29nb/ACSpd+W0di0jSHbteXeiSDdlGCsNxQH8EPDvwn0DxR4Ni/4mkun3n2X7R5cex/kST5lWPajM+1n/ANXn5M7flAK/sH/wTalurXx5dfDnQYovs/2DzLyOP538qy2TN5KqrfKrY+c8dV6428jU+a7KqOCg2uh/Z58P9PuvssWqXUvmSXUTyeX/AL7L/Eq8nqPYdhzXqMMf+f8AJrkvhrN9q8L2t15UvmeV5f8AB99G27vvfdbble+DXpFva116dDgU7JEMNvWrDa1Zht61be370GLqkNva1vW9p6VNb2tbcNvVqBLmFva1qxw0Qx81pCP1/T/9dbxlYgg8tff/AD+NZF8pNdCy54NY98h70RlYDxzxTH/n/Jr4h+KUY/z/APrr7q8UjvXw98UgD1rKpsB9FfAmP/RYv8/1r7t0v/j2/Gvhv4Gri1ir7j018W4B/wA/pXXH4UY0pXuf/9b9evB/gX/ReYq3tY8E/wDTL/P5V3HhP/j2rQ1ivQPlYyufCXxA8K/6LL+deCaD4P8AtV1X2H4+tf8ARZa8f8Maf/pXFcE4e8rBN2Pdfhr4EtRX0VH4PtR/yyrm/hzo+vf8utrLJHXtv9ieKP8Anwl/z+FdsLW1HzI86/4RS0/55V5t4w8K2v8Azyr6NbSfFH/PhLXnXirw74o+y82EtYzVrhzI+Cde8M2v2qvRvAvhG1/Wszxbb3Wl3X/E0tZY/wDrpXsHw50jXtU/5BlrLJXmJXkdMakVY9R0Pwra/ZceVXSR+F7XH+qrpNN8J+PP+fCWtr/hFPGX/PhL/n8K0aOj2kDz7VPCdr/Zctfk7+1t4Rtf7Luv3XFftFqHhXx5/Zcv+gS/5/Cvy0/a/wDBvjy10G6urqwl8vyn/wBXWikkaSqws9T+If8Aa88O2uqePJdLtf8Aj4tf3lvJJ/vNu+b+623NfnddQ/602v8A1zr9LP2rm+y/Ea/urqKX91FNJ5f8a/w7f+Bbv0r807hv9Fitf8/5/Kpir3O+h8COZuLf/n1l/dxf/FM3/s1W7Mf6T/ov+s/6Z/7e3dt/u1LdQ/8ALrXReF7U/wBqf+Q//Hlb/wAdZaKqSi2dFKHNJI+ovBfwttdeu5fssUX2yWVJPtEm/Yjy7m3K2dm1GzzycemM19FfAHwP4N8UapdfDn43fu/t8T2ceoW+x7i3uEX5W/u7/lBXgrICUcHv1vw40m11Pwba/wDPxa/u7j/bt3+aNtv/AAKRG9MJ/eGPPvE3ww/t7XrrVdBll0/91BJb3kfzv5qbm/i9GUOp9foc/k+Nxs6k5wlLl7PtY/ZMDl0IU4TjDm7rumeT69+zn4outUuvBt1f2r29rL9jjks03o7xNKyyRyM4+V93y/IfkPbFfQPwV/ZJtdB1SLVLrypLyKXzP422P8vzfN/F7/pXqvw18I6n+6+1fvLj/l4vPub5X+Vm2/w72yetfcfgPwDdXV1F9l82OP8A56f33/iX5VauPE8Q4jl9m5aeXU9TLOE8Lzqooa+Zz2h/BHS9U/0a6tYo4/kk/dp53+9tX5W9s9a9v0H4O/2X5Vr+9jt/+maf+PNtVf4sdDxX0b8P/hr9l/65+V+8jk+d/wC9uZf+A+vevoFfhvdf8usUX+q8z/b+623/ACf618niM1k7xUj7+jk0U7uJ8H6h8KdUuvKutLlijj814/3n3NnzfNt3f1/2sGun+HvwX1T7T/rfL/ep5kkb/wDPu27/AFbNt2syjnrX1LqHgX/iaS/avN8yXZJ/sLsX/lnH91W3d/p1rp9Ltfsl19ltYvL8r93+8/76X/e9W5qJ4uSjudcMvjzWaK2m/s4/Dnx5pctr8RtL0vUI7rZ9ot9QgS7SXY21VkWRGXbuwO3A77Rj7B+Av7Mvwm+DdrLa/DDQdC8Px3X7y4j0fS7Wye42bVZpGhRGYn7+fYe1eSeCdPurW6/6Z+b5n+5s+b+JlbduX3r7S8J6f/37+Ty5Pv8AyJt+X/gLLnOP6U8Nm05e5zfiLE5XTir8qv6IzfiB8NdL17QZbX7LF5cu+3jj2In3/l/iz+vXn3FfyWf8Fc/2TdU8L6DL4y8L2H/Hhf8A2z7RGn3El+VlZfu/eYDO7oV44zX9mdva/aubqKX/AFvl+Zv+Td91vvfzH9a8H/aI/Zr0H4teDb/SrqKLzLq1e3k8xN/39y/N/L6fhj63K8bKhWjVifE57lscTQnRk99j/NS8EzaZpd3/AKV/pEcsX2iz/wBh/l+Vl/2VyV5wcFWxnjbh8TWtrdS2t1F+7ll8z7Pb7dm92/h3Mu3a3K8EDnjaa+2/2zP2L9e/Zp8eS2tpayx6fdSvJZxyfwfxN8zffXb6j1avnXwV8C7rXvtV1qml39vHFavcSXFvOv2dHT7vnbt0sUW7O4gNjG5tqgkfsmGrKrFThsz+eMTh5UpunNao634a/GHxlaaXL4N8B/2zb28v+kahqEmxLS3dFZVkWSNFdW7MgfoWbJxkfsr+xD4stfAfxG0v4jaX5slx9qSPVI5EbypUlkXzo42ZV+XysBnRNgfDKTyF+LfAfwPuvBvheLVNUisJNPupXuP7Ps0l+yOm35vtFwyozRNtz8nXHzblJFfpT4R/Zx+KJ17wR/wi8Vhb6P4otX+x+XdJcXD28UPzbW8lNrOuSj8jJC8Vtbll73Q4K9VKEj+5/wABw2t1pcWqWsvmW91F9oj/ALiK6/dXdXoUMNcZ8L9JutK8CaNpep/u7i1sILe4/wB9FVWr0+3t6qKucrelyOG3rbt7WiGGtiGP/P8Ak1ooGcpXCGGtWOGiGPmr8cf+f8mtJRsSPhj/AM/5NXFXsKFXsKeq55NSNK4xl7Gse8XvW9sWsa+60CPIPFC/6Lmvh/4pd/pX3N4sr4e+KCZ61FT4WUup9G/BFQLWI19uWH/HstfFPwVXFrFX2vp8n+jjH+f0rsj8COaitz//1/3a8J2/+i5rpLzT+Kh8Kx/6LXbfZvpXoHyMo2PmbxRoP2rzaufA34RHxRr3+lRfu4pa9X1jS/8AW19Ifsk6Ha/vf+utJRSLlG7SPqv4e/B3S9KtYv3Vex/8K90v/nn+v/1q7vS7QKMmt3YtYTr3eh7FPBxS1R5L/wAK60z/AJ5Vh6x8LtLurX/VV7x5ftVa4hqfby7nQ8FA/Lv4ofs56Xqmqf6qvY/g78CNL0G1i/dV9Ka5p9r9qrstBsfs1rV1KitzJHn0cEue5z1r4D0v/nlFVv8A4QTS/wDnlXequeTT9i1i6jb1PV+rw7HnsvgbSj0ir5D/AGgPgJpfijQbq18r/lk9ffbLjkVwfjWz+1aXL/1yq6VR81jmxWFg4PQ/y6f+Cwn7Odr8Jf2lorW2iijj161eTy9nyP5TN/d+b72D+B45r+bzXLX+y7qW2uv9ZFK8flyfJ86fLX9jf/Bx3Y2tr8ePC+qf8s7WK6/1cmx/vLu/2tuM7sV/JN8aNLutL8eXQ/dSebL/AGhH5f3GSX/d/HiueS99+rMMknehveza/E8ot/8ASvK/65f+PvXovguM3WvRWtr/AOQ/97/2avO/J+y2v2r/AJZ19Yfsq/D/AP4SjXbrxRdf6u1/1f8Av15+a4tUaE5vofU5PhHWxEIR7n2r8MbO60u1iuv+mX7zzPuOj/eVl/iVumDXs2g6T/an+i2sX+XaqEOl2tta/wDPO3ii/ef5/wA/pW94R8eaXpeq/wClf8e/yfvP7/8A6D8392vyerhp1pc0Efs+Hrworlm9D6K8D/D66tbT7V5UXmf885P/AB3+Gvuf4a+G8WsX/PT/AOx+bb/s9q+OND+Lng37LL9ql+zx/wDPOR/n/vbuq/8AoVepeD/2nvhza/6LdXUsf73y45PvJ/46W+vJ/wB2vPxeUVZa2PfwXEGHhb3kfpx4T0jN1F9mi8zzZf8AK/8AfNfSej6Haf2XL+6ijk/6Z/3Nzf8AoXp/k/Cvwp+LnhfXv+PW6/dy/u4//Hdrf7O30x/OvpCH4lWtrc/ZfN8z/lp/wD5v/sq+cngPZzvJH3FDMY1KaUXc6Txh4P8AsttLdHzY/wDnnH93fs+b/P4e9eXeCfB9rc699p1SL/W/u/Mk+d0dNvzfy6Y7+lfRuoaha69daXa+b+7+yvJceZ87732qqr/dXapDDHUjpjlkNja+F/8ASrqLzJPN8zzP++v88V0xoRb8ia1VJarU63wb8Ofsv+lXX/LL/SP99E+9/wDq4r638D6Dpdra/wClRf8ATSP+P+H7y/r/AJ5r428M/HDwb9ql0u6l/eRf89Pk3/Ltb723+983U80/WP22vhf4Xuv+P/8AeRRf8s9z7Nn3lbj5du0jkAfyr18ty2lGXMo3Pm85zWbg4NpH6QLoP2rm1i/9k/8AHWXd/X+dTTeH/wDn6i8v91+7/wA/L8tfAfgP/goR8L/FGqf8fXmXEX+sjjR3+Tb/AM8/vsvy9Y1I46DNfbHgv42aD481S1tdLi8yzltftEmqW8iypE/3o42jjVirPzt3hRx8ucgV9jQw0Ln59XxtTU/DH/gtR+zppdz8Jf8AhMrW1/eWsvmSSeX9x0bcrMy/w9fQ/wDAq/mD+Hs2vaD/AMVRpcVreaPFvj1jT45EiuEt7f8AihZklRmVsI3R+PlI+UV/fP8At7/CMfFD9l/xRpdrF5kn9lvcW/8AffYu75f8j+9X8Ivg/R9UtfFGs6CP+POWVI7jy9iJFcfwzeXu+Zdv3sZOVO4bdu763JKzhKeH7ar0Z+e8S0FOMcT30fqj1TwfeXXxG8G6XoNtYWunyapf+X5kn34rRJnWO32xyqjeU2XikIkwPlXanB/rx/YJ/YDuvAfijS/i18UL+11C40awTQ/Beh6emyy0qxRlkkmbzNzzXU21A0hwAihVQZJP8u/wR0S61748eF9BtbX7PZxeMp5PLt0VLf7P5kX7ldv97fnI4HzcV/e38GbzStU0uL+y4pY/K/1kcibHR/7v+77jivfdnNXPiKtO9vI9st7OtuGGpoYavww10GEpXCGGtKOP/P8Ak0Rx/wCf8mr9vHVculxpaXHxx/5/yavxx/5/yaIYamVdtSQEa/rT2XHBqWL+tS+W3+f/ANdaUyoysVKy9QHat/y2/wA//rrG1BRSmiqh454oXHIr4k+Ji/6V/wBtcV9w+Klz0r4k+JS/6V9Zazqz0M3tc+ivgzH/AKLFX2hYf8ey18ZfB9f9Fir7Hsf+PYfWupL3UYUGf//Q/dTwjq3+i16Eup9+tfOXg/VP9F5r0VdYrjeax6nGssfY6fUtS/1tfUX7H90bq6uv+utfCt1rH+tr7M/YvuB9quv+utdGHx/tHY58XguRp+Z+tOn/AHa1E+7WJprZ59K11bHFXJ+8ehB2SJqrz9qk8z/P+RVeQ4FCdwlI871yT/Sv8/4V1uiyf6L/AJ/wrzfxZeH7VXVeFbr7Va1tNaHJTn+8Z3idalqvT/Mb/P8A+qsjsUx7/drzzxzcfZtLlP8A0yrvCQBk14j8Wr/7LoMv/XKrpq7MMRU9xn+fR/wcrat/xdDwvdWv/T7HJ/H99dtfyp/ED/SvBul3P/LSK/urf/gHlo23d/d3KTX9Lf8AwcJX39qfGTS/tX/LLf5f/j1fzr+LvCevf8Kli1S6tZY7eLVEuLO4k+RJU2vHJ5e5vmVWYdB+PFKryxvd2uziyGDdF6dX+Z8/6bop17ytL/1fm/u4/wDf/h/8exX65/AH4Pf8Kv8ABv2W6l+0XF1+8kk+4v3fl2/e/h4/D3Nfl18Of+Rp0v8A7CCf+hLX7yXVn/osX/XL/wBl/wBn7v3q+C4nxUrxpdHr9x+pcIYSLVSrbVafefJHi7Vteurr/S/Nkt4pX/0ePf8AO/8Ad8xd/wA3977p/uiuV0fw38UNUu/tVrFL5f8Azzs4/wDvrczbnbd7he3pX1Lo+gi11T7V/wAs/N/4B/3y27+VbfiL9oj4S/Bu1/1UWoahF/y726JvR/4VZtqqrN/cGX/uivnKWbShNQpQvc+0nkSqRdStU5UfPVr+yv8AHjXvNurq1urf/r43zeb/AHdzK3yt25+7mqOpfs7fG7wb/wAhSK6jj/1n7tHfZ/8AtVu63/wU9/aVtdUl0Hwd4OsNP+y7JPL1B137HjaZfvbFVtnz4wT04yRn6V8NfHb48fEbQrW68d6NLbz3XhdPFkkfhfULLUruy097h7dWvtNkt0li3bRIqBy5hdHQNkge1OGaODqciS9TwaX9jur7NVG36NfiziPhX8XNe+HPlWuqSyxyRb4/uSxf987t25lX3/kK+uvAn7R11da99qurrzP+mkn8Cf7Lfwr8p2g18Va54qtNe0uL+1IrC8t5Yv8AQ9U0/wD1Uv8Assv3kdf4kOa43RWtbXVIvsv/AD1/2/8AvqvkMbGU23OOp97l81StGlI/p4+Afiz/AITy6iurr/V+Ukf3/kd93y7tqll/2cfpXsHxy/t610H/AEWL/SP+Wn99E/vbl+83fGRz3r5d/wCCcul/2p9l/e/u5dnmR/7G7d/Fn+H6V+t37QXgS1tdL/1XmSf89JE+5/wH+9XzkotRk10dj7RVE3FT6r8j+en4gax4y/5gPm29xFvjk1CREd9jqu7azbl27Wx347d6/P3xl8N/ihr3m2trf+ZJ5vmRyXCIz/O38TNKzNtX7vQLj5Rya++f2qviBdeF7W/0vS/9HvPK/wCPi4/1Vun3fMZV/wB4bQOpIXBr8OPjN8R/2i/Aeq6XdaFdTW8l/pf9sSah4gvpYXS33OqtJDHLDDEX2E+WVOONwGcD6TIliq75aNl6nx/FFPBYePPiOZ37fofd/wAFf2Sv2gtL1611S1liuLf/AKZu6PvTcy+W0aPsXpyUOBnadx4/bD4N6/8AFrwb5X9qRa9/qvLt7i42XDRRfL8u6PyWWJWydgfsOOK/Fn9jP4of8FIfGVrpf/CpdU+H3jy4v7DVNUk8NyP9nu0/syZ18mO6X907zRIZYM4yCvJXLD9T/wBln/gol4D+I3ij/hXP7QWgy+F/FFrL/Z95p+qJv+z3G7b95sMqu33Dgoc/Kd3Fe3m1bMMGlPFU1buv6v8AgfOZBQy3G3WEm7rpLR/5fif0L/s/3XxG8UeF/wDispbW80u/i8uOONPuI+773mOWX5W6BAhyeO9fyOf8FE/2Pde/ZL/aqv8AxR5UUnhvWbp7jw/p+9vK/e/LMsiq6fL0GM4OPmAUc/1a/Cvw34X8L+KItV0GK18u62eX5af7vvtVl/h9K/Pr/g4O+F9tr3wc8G+MrWLzPsGsz29x/cZEha4j3fxMytEdv19q9vI8aq/s6kXqtPkz5rifA+xVSElo1deTX/Dn5X/8EwfB9z48/aqsNe/dfZ/C+lz6hcR7G2b7hUWFl2/7UxHOfu9+39pHw5j/ANFr+Vn/AIJA6Xpf/CZeKNetfNkuJdL0SzuJJP8AYV2Zf7v3mywB+Xj2r+rv4dw/6LFX6DDdo/JZqzbPVI4/8/5NX44/8/5NEcf+f8mrMadj9as5x8Mf+f8AJrShj/z/AJNMjX9KuKu2gCaPvUdFWo1/SrTsbRjYIVqz5bf5/wD10yioJ+IKxNQBrbrH1Ht+NVKNiZRseP8Air/j1/z618T/ABKXF1/21r7Y8UV8TfEj/j5/7a1jV2JezPo74Pj/AEWI19iWv/HuPrXyD8I1xaxV9axsBZx59K67XijOmf/R/UHw5qH+i8f5/Wutk1ivLvDoza5rrY7Wvlp4ObO2GI0Ok0uX7V5tfav7KWqf2Xqktr/z1lr5M8J6T/ra+lfhLb/2Zqn2r/prXt5Ph9jyc2qXjc/ZXw/qX2q1irqluPWvmnwX4iuvssVeox61XtVcLdnDRxqcdT0j7WPf/P41nX19iuCm8RfZa5jXPFX+i5qY4Rrc0njuxzHijW/tWq/ZK9d8Hx/6LFXyFa6x9q8ZRV9meGZP9Fp4iFlY5sBV55yZ2sfepKYrZ4NPrilKx60o2I5O1eF/Fq1+1aDL/wBcq94ryX4iJanS5f8ArlWlCNpGNaKcJI/zkf8Ag4Y0n7L8WtG/6ayzx/8AoVfCuufCs678L/8AhDde/wBIji0a1s4/+mUsUKr8vy/wtziv1o/4L8aPpd1+0Z8Oba5/495deTzP++t23/gW3FfCVjdfarT/AKaSyySf98f5Ffn/AB1jJwqUacHazbP1bwVyuFbBYyrVV18K++7PwZ0nwbqng74yaX4M1SL95Fqlr/s70eRfmX/Zr9wppP8ARYrb/Wf8s6+JfiZ4JtNU/a08L3Vr5XmfZZ7y8jj/AIEt/wB5Hu2/71fZdxH9q4/e142e432tKlLZtHtcP5Z9Xq4iHRSsvSx4544uNdtbWW10uKXzJf8AnnJ9z/P1FeM/Dn9n211TxR/b3ii6/wBIil/4l/l7kS3fdu3f7zNzk/e/izX2fpfhO61T/j2/5a/6yST/AC278K7/AE34L3X2r/RfNkk/5aSXHyRJ/uqq/N9MivApY32Sai9WfUVcD7aceZXS6HhvjD9g/wD4Xdrv/CT69rMVvcfZUs5JLeSL96kW7y9ysjfOvTIxnjdnFfTnwV+B/wDwznpeqf2FrMX2zVLWDS7zVJEimu0srf8A1dvD8vlIi7ssAgJ/iJxgeqaP8O9UtbXF1qkv/bvGif8Ajzb/AJfwrH1jwFpdr/pN1LLcSf8ALP7Q+/8A8d+6v3c9K6oZ7XtZzOmXDmETc1S1Z8SeJPh7pfgPxRf+KNB1mW4s9U/4/NLkgSKLf8zLIqxoqCVWYhiM70JVicLjyLw/pt1/b32v/Webdfu/M+T5E+7X1X8RPD9r/wAvUv8A1zj/AIP+Bf7teaafpdr9qirhxGNlOTubUcB7y0P3s/4J2+D9U+y2Gp+b5cf+rkj/AOBLt/h/75r99Pjd4N/tXwva/uv3ktqnmeX9z/vqvw+/4Jv332TS7W183zPuf8A+av6WNS0m11Twva211/zy/wDZa87K8P7WGIit9D6TiDEOg8K3s01+B/JB+3B+z/8AavtX2q6ls5NUlguJLiRHldHi3LDHC3yoip1yQeW6cV+dcn7Lvhfx3c2Fr49lv9U+y77ezvPPaKVEl/1it5a/cZlBwQRX9knxO+Cug+KNKltdUii/66bF+T/4n8K/Of4ifsb+F7W6l+y+bbx/6yO4s/3X+183y7fdv65GO2nXq4eFk7HHGnhsQ7TimfM/7Bf7Hug/BC6/t74c69Lo9xdWH9nyXkjrNdxWkrK0kdvJJblU80qA7ph8AbXGMH728Zf8Epv2VfjJ/wAVlqkUtv4w8p/+Kojnllu5X+X/AF002/zk6cSZGPoMcN8Mf2e7rwvdRfZfEeqR/wDLSSO42OiJ83+wu3b6Z7dq/QLwrf3Wg2v9l3Xm3H/PO8t3+ddn/PSPaysrev8ALGa7MJndaouWuro8nM8oo0l/sT5etkkv01+9nm/wN+HPjz4N6Xa+A/FHlXlvYfu7PUI55ZXdE/6ZyM7L/wB91m/8FaPDf/CUfsM6pql3/q9Lv9OvLj5N/wC6eT7PJ/30suPXn5fmxX2Bo+n3V15V1dRf9c7iPds/75bcyr7ZIHrUP7UngP8A4WN+yX438G/6y4uvC97Jbxyfd+0Wkf2iH/gO9BXv8OU40anNHRM+I4pqyr07T+LU/Lj/AIJp/CPS/wBnP4D6NoN1YRXmueN5b7xBeXEnz/YtPij22KrJ95nZFjfn7uStfuv8Of8Aj1i/z3r5V8UeE9L0HXvhp9liit47/wAOJp8f2f7n/Hqq/wDfPSvq34ap/osRr6zhbGVa1fGwrSvyz08k4po+J49yzD4ehl1TDxsp07vzkpNM9gWP8KsiP1/T/wDXUdWo1/SvsYysfm5NGnY/WrFRJ1qWqplQWpJGO/4VcVewqGFamq0zYKZ5i+/+fwp9FMBidPxrG1CtysfU+1YN3M6h5H4p/wCWtfEXxF/4+v8AttX274sr4n+If/H3/wBtaivGyMpfCz6P+Ea4tYq+tLVgIBXyd8JP+PSOvq6D/UD610Qtypsimf/S/UHw5Y/6LXoVjp5rifDsn+f8iu8t5q8mSsRTd0eo+GbP/W17T4Li+y3VeLeFZPxr2PwxIe3Nezlm55+aS91o+uvCevEWsRr1RvFNranmvlTSbqtLXNVuv+etfUxw/Na6PjpY5wTse8ax4wta4HWPGH2q1rwDUtY1T/nrRHdC6ta1+rqKOeOZTnI3tL17/iqIs19/+CdU+1WsVfm5pK/8TSKvtXwHd/6LFXh5jo2fR5Hq2fUUN1U3ne/61yVncU+41D7LXjqomfTTR0c92B0r52+MHiy10vQZf3v/ACyrsNY8UfZbWXFfmD+1Z8ZPsml3Vtay/wDLJ63pzimeJmOMUINH8bf/AAXW+LX9qfG7Qbq1/ef2NfpeR/76Mzbf/Ha+cvC+pWt1pd1qn/LvdbLy3/65XC+Z/iK8x/4KieILrVPih9quv3knm/8AxVcF8Br7XvGXwRitdLlikuLC6n0+PzPk3on7yNf+Aq+PoK+P45wiqU44hfZdvkz9T8Gsz9n7TCPaor/Nf8Bsh03QfsvxktfiP/yzurW90+PzP76eU3/1l/GvprTbf7V/7Ujr518TatdaD4XtbrVIvLvNG1RPM8v596XcbRq3v833v619CeEtU+1aXFdf89f/AEDdtavzuvJ1KKl20P1G6jiZxW71/BH0D4NsbX91/wCRP9zd/wB8/dr668O6fpd1pcVr5Xmeb/yz2fe+98v3f8+lfH/g+8tbW6/0r/tn/B8n8X93+dfXXhbUsWv2r/tnH/f/ALv3f9n1/wD1V8/iItPQ+uy2Cehc1LSf9aLaLy/+ufz7Nn3f9nmvH/Glrdf2XL+6/wCmfl/f3/73+z13fNX1Q1ram1x+6/6Zx7/7ny/d9/8APavj/wCPXxEtfBtrL9l/eXEv7u3jj+f/AIF/npXPSm76HtV8NGMOfY+FfiVcXVrdfZbryo4/+WdvH/c/u0/wvZ/29dRC1/56/wDoH+9UPhfw3dePP+J9r37ySWWT/gCJu/8AHt1er/D/AEi10vXvst1+8j83/vj7y/L/AMBbrXsq1rXPAeHakpWsmftV+wRpd1pf2X7V+7+55fl/x/3vl/3v881/Sh4Rlu/FHhe1+y/88o//AGbb/wCO/wA/cV/P1+yPa/6r/ln/AM85I/n+T5f/AGbNf0P/AAhutLtdBtf+enlf6yT/AHfvde7Z/OvQ4Yw0ZTq8zsmc/GuMlGjScY3a2PJfGFj9ptbrS/Ni+0f8tP8A4qvi3xFqGqaXqn2W6/eeVsj/AHf+qf5fmbd/s7v5+9fpr4g8N+A7rxRLr11deXJdReXJHvr8Jf2kPiBqnwb+LV/oPm+Zp8ss/wBjkk+dEd/9Xu/i2ruQ49Pu9K5+IsM6cE79baPb1NOEq8K8morpfVW16pH1vYyWl1/pVrFF+9l/eSeZ/B/vbfx7/jX0J8M9BH2r/Vf9tP8Ax3/0L/Pp8H/BP4rWninyrXzYvM8pPtn2dP3Xmuy7vL3L9zdnnt+Nfpl8NZNLtf8Aj18r97+8jj/3/wCHbWGRYaNWacnsacTzdCk4qJ7xp/hO0tbX/Vf63/0P/P8An15L4lSWul+A9Uurr/VxWE8kkf8AseW25dtenRata3Wl/wCt/uf+Of8As1fLX7RHj+00v4X3/wDyz82WDT4/9+7kSFf/AEKvtsdVp0/dTPyfC06tWfvrqcH8LpLXxR8JfC/ii6/eSeF/3dv+8/je18lV/wC+8V9k/DVM6XF/n+tfB/guz17wb8ObXQfFH2WO81TXvtH2e3fciRfNJ/d/2hX3z8N0J0uL/P8AWvoOCcJyYX28l709/lovwPnPFDHKeYPC05XhSVo28/ef4s9bqwq9hTFXHJp9fYH5mTJ92nU6L+lSRf1rSmVGVi0q9hRRRSgiqYKvYU7yVqWHr+NSydqpzsVKVinWPqPb8a2Kx9R7fjUzRnKVzyLxT/x6zfhXxH8Qv+PqL/rtX254p/49Zvwr4k+IDEapEP8AprWFXYzqX5XY+mvhR/x6RV9RKf8AQ4xXy78KP+PSKvprdi0jzXb0RnR2P//T/UTQX7V2dv0rg9BmFdhDcV586Tuc0Klo3sex+DY/9Kr3LQ68Q8Fzf6VXt+hr9ruvste3gaXKkeJj613Y9AsbirGt/a69P8G+A/tVeyzfDe1+y/6qvd+uRjpc8FZZOcT4JvPtWK27Oxuvsv8Aqq+nH+Gdr9q/1Vb0ngO1Fr/qqqWOj0JoZLNO9z5I0uP/AImkVfZnw/f/AFVfNPijSf7LuftX/PKvVPhz4ste1ePjqikro+hyqHJLlZ9h2bdqzdSk/wA/5FcfD4stc1x+uePLa0/5a14Tmj3K9aMYkPiq7H2WXFfjn+1Vcf6Ldf8AA6/SDxD4w+02stfkv+1Jrn+i3X/XJ65p4pRkj5fGe/dn8Wn/AAUil+1fEb/tr/8AFV5p+xTrFrdapqngO6l/1uzVLP8A37dtsm3/AGmVvyHtXf8A/BQyb7X4y/7a/wDxVfAfgPxpqngPxlYeKNB/4+LWX/gDo/ytG3+yy5FdOKwyxWEqU+97eq1PquGMb9Tq0cT0i9fTr+B+ln7Rml/afBuqXVr/AKPJ9l+0eZH9/fbt5kf/AHyy/rTPhnefatBi/e+Z/wAtJJN/+63/AKFnpX0Jp/wd+I37QXw5l1TwHo0usR3Vg/mWdvPF9o+dW+XbIy7vmb+DJx2r4h8B6pdeF/K0u6/d/Zf9HvLeRHR4ZUby5FZW+6y7T9/ng9Mc/lc8vrUqEqdWm4vz2fzP3V5vhq+Jp16FRSTWtnt6o+5/Devf8uv/AH7/AO+a+w/A+sWv7o/uv3vmfvPufO+7d/47X5raDrH2q6/0Xzf3sv7vzP404r6i8O+KPslra6Z5vlySxJJJ/v8Ay/w/Nt+X1r5HGKysfomW1Y3TufaV14p0Hwva/wBqXX7v90/mfdT/AHq/Nn4seKrrx5r39qf8u8X7u3j/APZmrhv2jv2kNB0G6l8L/avMuIv3lx5b/wDjv+z/ALR+nrXxbb/taaXdf6J/0yf/AID8v+s2/wB3tyRj73NenluR4iUPaqJw53xZhYVPYzlsfTkfxGuvAWly2trFLJ/y0jkj/g+83zL/AHfp2qh4R+Nnii7u8apFa3H/AF7o1vKn+yyyM25fy/GvgzXP2kNf+1S3Vr5X/TOP7m9/vbfl+Vuw4z/OjwD8XNUtdei+1fvPN/5af7btt/u/98gce/Ne+uHJuLk1qfLy40p88YJ6H9bP7HfxqtbrQbX97+8liSTy5Pk2fxfd+8u5fbBr9+PAvxUu7TwH/adr/pFx5Sfu5H+5vV/LVtu5lVtj9j90+hr+Qv4M/EDQfih8L9Gutev9e8J654NsP7H/AOEk0+x/tDT9V0dJnuLWG6t1lilhu7JpjbrPGs3mWyxxOFaJSfsPwz/wUE0vwvpcWg+Db/VNU/0pLi41zUIPs73csUarDDHb75WhhiiaQqkkzSOXlZtuRGvFQyCdKs5c90+i3v5n0eI4ko16EFOnbXVvay7ep+qfw98P/tzeMvjxf+MviN4tsI/Cfm+XZ6XHY/ZIYkT/AJ4r89xK3955Zef9npTP26Phza+KPBst0Zf9Ii/eR3H8aP8A8B+63b0r88fBf/BTDXrW6l/0qXULOWL7PeWf+t2P5aNDt3bGXhX3BHCYV2zyBXpHij9vbS7rwvLa+MvsElvLE8cd5JI2+JEZI9sixp83zPhpBjBX5gN6pTxuQvlfs1dt6lYXiuk5Rc7RUdrHzl+z78XtU8L+KP7B1W6/0i1lTy5I3+9s+7/j1/Kv6HPgf8TP7e0H+1PN/wCmf/A+P4f4l7/l71/F18XPiZpd34y/4Tz4Xy/Z7ywv3jvLeN/lu03fu/3bdNzYRXQnkruG11Nf0P8A/BPP40Wvxa+HNrqlr+8j/wBXeWf8aS/db/gSsuPy6d/BqYetgZqUtEz0f7VoZnSlCDu4/kfuvp/ij7V/ov8Azy/1n+3/APZV5X4o0/8A4SjxR4c0HyvMj/t7+0LiOTbs8qyheRdy/wAX73Zt98elY+h6l9lusXPmyfuk8zy03fcZtvy/e+bb19K/PT9tj/goN4D/AGI9U8OfEbxlFdap5ss9np+j6W6faJbu4bb5itIyJ5WxX805OMDaC22u3Lq069ZXV7HyubUqWGpN8yjtqfov8brr/i7Wg6F/zysHvJP9t5mWNf8Ax1K+2Ph2v/ErixX4O/so/tI+KP2tPFH/AAu7xlaxafJfxJHZ6XbyPLFaW8W7y4fMZVZ26ln2jcSeBwB+9Hw/X/RYq/dMso8lGMT+bMzxar4ipVTvdnqNFFPVscGu6UbHGoXJlXPAqzG361VrltW8SWtrWkY2CStY7ZmxwKfXAab4qtboZ82u5t5xdVPtCoMtp0/Gn1FG2afvWqjGxYxlxyKxNR7fjWlcTi1rm7rUKmoYylc8z8V/dlr4h8ff8hSH/rrX2t4uuf8ARa+JPHUn/E0i6/62sa8bIzqfCz6h+FX/AB6RfWvp+P8A1I+tfL3wr/49Iq+lZTm0iFdalsZ09Ef/1P040WH0roKn0+zrYW0pTpM8mOIjY7zwnefZa+h/hnd/atUr5m0VMV7H4N1j+y9U+1V201oeZVaT1P1W8Gw2v2WKvTpnP2XNfMHgPx7a/ZYv3teka58QLW10v/W1hVdz1MLOHLozeuLq1p8dxai1ya+Btc/aa0HS9e/su6uv3nm+XXtOg/Fi11TS+ZaypYhSej2CGJhK6XQxPis1qfNr490/4nf2Dz5v+qlevWfih40+1eaK/Kb4yeNPsv8Ao1rWGPxLjC5yStz80eh+nfh/41f2pdf62vRdPurrXrr/AKZ1+X37P+vXWqXUVfqV4HhH2WuPBUZTjzSOeNZ1Ny5q2l/6LLX5a/tZaH/xK7n/AK5PX6xaxN/otfmn+1APtWl3X/XJ63q4G7Xuk1qaSP4Y/wBvSS6HjyW1/wCmv/xVfnjG2br/ALa1+mX/AAUY0/7J4y+1f9Nf/iq/MeFq9HBU+SHL2PQwlX92lY/rE/4Jj65a/wDCL2Fr/wBMq/KD9t7wba+Df2vvG+l/vY47rXv7Y/d/x/aGZlb/AIEy72+p9BX3n/wTXvLr+y7DH+x/nrWl/wAFkvgnqml+KPC/7QVraxf2ff2qaHeahs+dLv5Wt1m/vBWUlD33lW+UCsOI6XtMFzL7J28KY1UcdyvZn5uaFcf8TSL7LFFHHFdP5n+wm7au3/Z2fP2J49Rj3LSdYujr0uqWsXmR/YPMjuPub9m7+H+Ffx5GK+RVurW10uW1/e+Z9lSOP596f6PGke1vm2t82A3PRhXv3wb8ZWvijVJdLuv9Hkl/0f8Ah+RE+X5W+X5e3++DX4ficFo5H9H5bmNmoNn4z+NNQ8ZfEX4oappdr5slxLql1H/sb0kO7d/D91R9Pu8YFfS3gX9m+1/4+tUv7D7R5X7z52fZv+838PzL/D2zj2r7At/2X7XwH8bpbrS4orjT5Yk1S4k++8Xm7f3ffczsxK4U9HXAytYnxy/Zl8G+MfN+yxeRqEX7y3uLf90/+zu27W/TtX1tfOoPko05cqsuh8hg8gl+8rVYc0k31sc3cfs4/CXVLW1tbq/ljki/1nl/c37WX/gO3d8v0FezeCPhD+z7pn+iiL7RJ+7kj+0T/wBxmb7q/wC1/Tmvnj4HyeKPhLr32XXrW11D7Lavb+XqiJ/G3yybmX7y/wCelfq58BfG3g3VPC+l6X488JRXkkV1ayXFxZwW7RbEuFaRl8wq33W6c9l5rzq8KqulVbXqfaZdRTalHAXfW1mfV3wj+Jn7Od1oMXg3VNBis4/KSPy7PYlu6bfm/wCBbV+b3r3vwvpv7IOl2t1peqaDpckd15cn+mSfO+zb825drbu30+X2re1nw7+xvqlra+KPC/gP/VX6SXken2UVunk7W8xpFaWJdu7B4VjntycfW9v8av2c7XQdB0vwH4Dl8yw1RLy4jt7K1t3+SOVfvKx81mdhxnpls8AHzYYKd787+8+1WOr1IKnDLJPvpa336HzZ8OfAv7B/9qRap/Zdr5nmvJ5cd18m9/8AeO5vl9Tz92vOv20Pg7+xvqng2XXvBviPS/D/AJVr5ccd5JEiI67Fh8tv4tqZTnPDdNxGP0R1T4V/Eb4tWuva9/YOl+G9L8R3VreW/mQRPdpFbrF+72srq3mtEdxCJw21c43n87PCH/BDr4JaB4o1T4yfEWx/tjVDK89hHqHzS+a/y+dJ8qqFUfcjjRUXngsTXfUpVcPB1qtRpLbS9zwcbhY137J4aMH25tvuT1+Z/Mp4n8XeF/C/jyw0G1urWS3i3x295boifJx8se75GRWTODnOQ2Cwbb/SN/wR/wDCuqaDoPi268qWzs5dUn+z2/8Azy/do0ir8zLtZ2JU5xuyvy9/zN/bh/YL17QfjJoN1oNr5cf2pPs/2dN6RP8Aw+ZtX5l3cNyOo42k4/en9jvwP/wpH4Ny+F7W1/dyxT+XJH8j77iRlj2t/ddlJzkEEr1zgcHEOYQxOEo04v3m7/dc+b4Zy2pgcdiZte4lb77H378PfiNa694y1T+wrqKOS1ie3jt/781v975v+WTfP0ORgFlHc/yn/wDBfj4vf29+1B4X+DelyxSWdhF/bGoSRps827lZ9qrt3LsVWO4b8ggdcmv6IvB/xC0DS7W61Tzfs+nxaX/aFxeSJ8j2n7m4uPOZgq/KrBG7jzRwd2a/hj/a6+N1z+0F+254j+I115v+lap5cccn/LLZ/CvzHcPm68fyr1+D8FaU5tbI+U4+zC8I00/iZ/YZ/wAEk7z/AItfpf8A1ySv6dvAOrWv2WKv5X/+CXMn2X4c6WP+mSV/Rv4N1S6/suKv1TCytGx+LpWT9T63j1C1rSjk/wA/5FfHOpfES60u6rvPCvxStbqqVa444hM971a8+y2tfBPx0+Ln/CL2st0ZfLr6l8V+LrX+yv8AW1+GP7dvxO/svS7r97UY6uoUpTZ0Yen7Soo9z7H+B/7Slr4yuv8ArlL5f/fFfoh4X8cWtzbf62v5wv2ZvFlrpfhe1urWX95L+8k/36+9tB/aUtdL/wBE1SXy68rBY9+zTqM7MywqpNrsfstY+ILW6rS/ta0r8q/Dv7Uel8/6VX0J4P8Aix/wlH+lWstepTxMJ/CzyPbpdT6Z8Sa79lryi68Zf6VW9qzf2ppdfMHiiS60u1lrZt30MZz1uj1XxZ4p+1Wv+tr4k8R+KP8AifRf9davat8Rv+JXL+9r4D8RfGK1/t6W683/AFUtefmGNULXHGblofud8KLy1urWKvpVzm0iNflb+zR8ZrXXhFa2svmV+l9jqxubGMj0r0cLXjOCaKi9LH//1f1utbirX9qWteQw+Lvsorkj48tftP8Ara76s4K1z46TaV0fWOk6nXTw32K+ePBniT7VXosesf5/yK3ja10Z894nvel+NtU0z/j1lqv4s+Inij+y5f3v6V5Ja6tWld3H2q1pTpXiwhOzPzr+Jeva9/wmUt15sv8Ara+xvgf8RteurWK1urqvnL4neHf+Jp9prrfhXJ/Zd1FXhZfRlGtJPZhNJSufavj7WP8AiV/5/wAK/LL4iat/amvS/wDXWvvz4iat/wASH/tlX5d+KNZ/4n0v/XWnnMU7JluWh92/s22ZtfKuq/TXR9eurW1ir8u/2e9YtfssX+f6V91aXrtelhKKVOJFKSi7HuVxrV19lr8+v2lLwf2Xdf8AXKvrptW/0avgn9pDVv8AiV3X/XKupU0aVZprQ/jn/wCCjkn/ABVHX/l6/wDZmr8r/M96/TL/AIKEXn2rxRLn/n6/+Kr8xGkrncrNnu4KN6SP6ZP+CZrj+y7Uf7lfvp+018A9B/ag/ZL8R/CXVIoo7i60vzNLvPl32+oWjLcWsi7lZf8AWoA3+wWXIzX89X/BNzVLW10uw/65JX9S/wAIdWtbvS4rWuqNJSp2ezPEjNwquSP8+7S766tbq/0vXopbe40u6nt5LO83I77GZdy/7DtjkfK6YZexqbwnq11a+KJf7L/dx/PJb/3dkrNtjb+LYrPhuh4X1OPuf/gth8N9M/Zz/bIute8B2sUeh+KLC11TVLe3/wCXTUJZpWmk2r/f254Iznso5/Mf/hKP7KurW10H/Ykj8z50eJ2Vv7y/d3Z79t3UCvyjM8u9nVnBLv8AgfuGVZj7SjTnN62ufrp4L+KGg6ppf2q6/eXktqkcn3nf+HbHtVfm2rjgc9Pw1dctLXVLXn/WRS/8Dr89/hv4utbrVJf3vmeV/rJLf5Ei+Vvut8qK3zfNgZ/I19veHfElrqnlWuly+Zbxf6P5kf3N/wDd3fdb8P618XjsLyO6P07JsYqqabMTU/h9oPjy6/0r93cf8s/L+/v/AIa9m+Gvhfxl4NuorXS5YpLf/pp/7N/C3eqen6Da3X+if9tI/wC5/wAC2/yq7Z+CfGWl3UuqWusxWdv88cccn3/9pflVcfN6Zb34qcLi5fC5WX3n0eHrVMPJTjG590+G/HmqWul3Wl3f2D/SrVI/M3r/AASJI3/oOPxNfW/7O+ta9pd1Fa2sthHJ/rP+ev8Ad+bb/FX4XL4+8ef8JR/anm/aLe1i/wBHj2bd6J/rmb+HaEyOP48+nP6Efs7/AAh+KHijxRF/pUv+ixJJJJbz7fl2tt+6vzozcc8YZeq4A9GvGrRhzuaR3YfjipXk6Xst9Nz+lX4SRjVPKutUv5dQ/wDHP/Hd349q9m8VW+l6p/ov/wCxsr5b+Dug/wBgaDa3XlfvPKTzI5E+5LtX7u75l+8Rgkke/U994u17VP8AhF9ZurXzfMtYnkjkj+T51X5fvbVKs2ON69evINeZVzGpWhyTdzw8XQtVda9rdD8zf2uNDutT+KFrpelxWsn2X/j4+0T+V5W9laONm2y7fOdNnCHqX42VzmrNqn9qS6Xdf8S+zi0FPMjk+f8A0h4/Ms45F+Z2Xcz7imRiJ2+8+Ro+JG0HxPdRapdXUUmqWtgmoSSR+alw6W6/vJFtZvNbO1jsjGBIJtuxlDGvIviZ8WtL+HNrrOveMv3cdrEn7ve/+kK0zxwr9lUfddpRuEcZOImVpDyDFDAuU4RirvoeJisdyxnKb06/ccl+098WrW1+F8Xwv8G+bHeXVh/xNLiPY6Wmj2jRM0P8W77UzJ8hdTsz05r+LTVP9E+PN/8AZv8AV/b/AP4la/rT+LPhfVPAfwbv/FHjKWW41zXokvLj7Qio9vb+Wvk2vy9okwmc843cMzZ/kg1CY3Xx4v8A/r/ev23BZUsJhlTe71Z/PubZzLG4qUo7LRH9yf8AwSrj+1fDnS/+uUdf0k+EfDX2rS4q/mt/4JMyf8W50v8A65JX9Qvw/uP+JXEK9Gj8KPC5FZtnjHjb4d3X/H1a14J/xNNA1Sv0Q1a70v8A6ZV4B4u0jS7r/nlROkt0c7w6eq0PlHxt8QNetdLr8NP23PFmqeKNBurW1/4+K/dTx54f0u6tZbWvxk/ac8A/ZbqW6tf3kdeTmfNKnKD2PQwDlGab6HwZ8C/2mP8AhDv+JDr37v8A66V7T42/aS0u6tZbq1lr80fitot1a6p/ov7v97/yzrDt5vstrFa3Ussn/XSvmKGLbTpHVmrlK0vvPtvRf2nPGX9qWtr5v7uWVK/oc/ZH8fXWvaXa/vf+WSeZX8gtvq3+lfarX/ll+8r9p/2Gf2oLXS7q10HU5fLk/wCmlPJU6Nd870Z8xVrrn1P66PCMFrdaX/pVeFfGLSbX7LL/ANcqxPhZ8YNL1TS4vs0vmVhfGPx1a/2XLdV+hxmmtGdc5px0PyW+Jnj7/hGNUutLupa/KL4zfFH+y7q6+yy/6395XuH7XfxMtbXxRL9ll/v1+UmveJrrx7qn/LXy6/KeLs1cP3cXrc9PK8IppTP1D/YM/aa1TS/GUul6pL+7/wCWdf0jeFfjfaXOkRnza/j5+Dun3Wg6pFqlrX6jeGfjtrulaTHb2/mOMdUrbgzPnSpunWZGb0VTlzRP/9bpNQ+LX2Xzf3teP+HfjB9q1T7L5v8Ay1r5s8XeJbq1tbq682vHPhf4iurvxR/ra+L/ANYVVrRpJ6nz2MwbjE/ef4W+KPtVrXt1v4gzXwf8LfEn/Err37Tder9KwT5oI8lqx9M6frH1/wA/hXWw6t/oteCaXqddtHqn+i16MnozKmcZ8VLq0tf9Krzfwr4wtbW6qn8Ytauv7Llr4s/4WN/ZeqRfva+Nr5iqVZp7Ho+xukfpX468dWn9g/63/llX5Y+IPGg/4SiX/rrXZ+MvjB/xK5bXzf8AllXwrZ+Mf7U17H/TWvn+Ic4hzQ5WXDDPlZ+2HwD17/RYq+89F1r/AEXIr8x/gHff6LEf9yvuey1T/Ir77Jnz0Ytnl1m4y8j3v/hIP9Fxmvg/9pDXv+JZdD/plX0h/bH+i/5/wr4S/aO1b/iVy/8AXKvVdPTYI1Uz+Vz9va9+069n/pr/AOzNX5ptcd6/Qj9t64+1a9/21/8AZq/O5o/wrxp/EfSYHWFj9of2Jfiv/ZZtbX/cjr7r/aa/4K4eMfhLqml/sv8A7K8VteePNZubXS7zWLj/AEi30d7tlVVWNf8AW3ADbmB4QfM3of5/fC/xIuvhL4Nl1S1l/wCJhLF5dn/sO/8AF/wH/Cux/wCCY+lWvjH9tvS9e8US/aJLCw1DW45JPn33W1YVb5vvbfOLV1QjKSUe5yxoJOUmfqT+3RoGqeKPGVra+Mr+XVLyXS0t7zUNQ+drh0Xa0jfd+82TxjFfg/410HxR8L9eltbqL7Rpf2rzLO8+fZ95flbb/u4wf97mv6Lv23NBuv7e0bXv+Wcu+3/4F95f/QTX5p/FL4f2vjLQbq1upYo/9FeOPzE37Hfayt/e+Vl9a/Mc/wAW8HmtWE/gnZ/gfr2Q5esdlNOdJ2nC6/HY+JND+JV1+6tbWXy44tkfl2/8f3vvNn+Hk8EfN6V+oPwr+JGl3Xhe1urqWK3jii/5aPvf+H5mbov0GR+uPw98Tafr3gPVJfC91/rLWX93/t/w7v73tzXtHgf4lXVra/ZftX+q2Sf7X7r7v+yqr149PelmeSxrU4uGzIyfiOeGqtVFsf0QaT468L/2XEbqWKP/AKafcf5PvSKu3+H07nHqK62HxZpevaXLd2sv2i48r93HsX7j/L/F8u7t69PWvwus/j9r91/xNfN/dy7P9H/3NzL8v4Dr3+b+LNe06T8fdU0G1tf9K/eRSpHcR/7/AMse7+L5NpPbr8oPb5yHC8ou/U+4jxvCSaWx+tGg6x4D8L2t1oOvRfaNQv7V5P8ApyRdqt5e3ciui7vlHOSr9F4X9f8A4CfFb4c+F7WW68r7RJFap9s+z7vNfzWVd1vCy/OqNwsed5ff/CBu/keb4ua7ql1Fql1LFZx2Gy4kjj3/AMEa/vNytu+7g5PG+Tqd1fZnhP8AaOubq1tbXyrX7HLYQeX/AMspYvNWJvMjZnRdkroh2E8oSrYYnZ6tfJbwjdHm4Xihc0uXSx/a74L8TeDdftf7U0G/tfs//LP9+yb2f7u1W+Ze3Ozv7HHjfxq+JWg6p8MLq1tdU/se8tZfMvPM/eo6bmj3SbXRSiOp3+Z8h2v95RX82ngv9r7VLXQbq6tdUljjllguLeOPfvie4h8llXzm8p135GHABBVflZyV9a8SftTaXr3wl1S18eXUV5JFdfaLe4vPN+d0jSPcvz/NsdCM/KTzuARlx5uH4dlCSsr6nfjOLoVIPmdtD2b4geNv7B1SXXtLv5bO88ry7jzLpr23WW7kihWRZJFDfNKpGz5PvKuF3EHsPhP4Buv2jNUsP2lvGUUsnhPS5Z/+ETt7xHRLuW0+WS6mbEW797cPJFwHc7Xbpk/lB8LfCvjL9sj4yaD8JfC+qXX9n3V1ZXmqRxuqf8SyKR/tF0rYRdjuiIuwEjMbrhuv9nS/Df4c6p8L7X9iPS/sul3kXhJNU8L3mzyni1DdKqrJtUfLLtAcYHU8DAr7bJ8FRo42lRduazfp2+Z+Z51j69bA1q8L8ui9ddfwP5i/+Cgnxd+16Xdfvf8Alk9fylaXcfavi1Ldf89br/2av2g/bs1TxloPijWfBvii1ls9Q0u6n0/ULO4+/FcRMVZf/iT0Iw33a/EfwXJ/xXkX/XX/ANmr6jMJN3T3Ph8spppz7n91f/BKe6+y/DmwP/TJK/ou8O+Mvstr/wBsq/mb/wCCX91/xbmw/wCuSV/QJ4dtrq6ta4MNVZ0uKVy544+NX2T/AEXza8oh+LVzql3WjrnwtuvFF1XUeHfgL9l5rp999DypU6jb1POvEcmqapa/6LX50ftKeHde/suXFfth/wAIL9lta+J/2gPDtqNLl+1Vy4zDucGnodUIzjaTZ/JT8VL660vVJbTVIvLkilr5a8QePrX/AI9fNr9Ef2xvBf8AxNJf7L/1nm1+bK/A3XvFF1x5vmS/u/8Ax6vzhUalOs0uhrjsap07Lc9s+BPhXXviNc/arWKWS383y/M/v7K/R3R/hHdaDaxXX+rki/ef3K+tP2H/ANnPQvAfwvsLW6i8y48r95/v19V+PPh7pf8AZct15X7uKKvqZZdz0lKe71PnqlCXJznj/wAH/wBpq68L2sVr5v7uL93/AN8fLXv3jj9pC2uvC8t1dXX7yWL+/X4q+KtVutL16/tbX/n6f/0Kr/hPxFqmvap/xNJf3cX+rj/grzsvzean7Izpubiki58VND1T4japLqn/AD1lfy657wL8C7q7/wBF8r95X2B4B0u21S6+y3VfbXwv+FumXV1F+6rbHZFDEyUmrntYHGzpxseR/BX9kXS9U8r+1Iq/Q3wt+yLoGnacFNr1P/POvdvhv4MtdK8r7LFX17ZWNqLKM+1fTZbw7hqMbKCuc2Ik6rvJn//X/Nn4ga1a/wBly15v8Ob3GvV5L408ff6Jiq3w18UfatU+1V/PGBqThi3J9Dpx1FSjY/Z74e64bXS4q+jdB1b/AKa1+cvhHxt9l0uKvftD+JVqbSv37hrFqdNPsfF4uik2j720vUvtVew+H7P7VX5/+Hvipa/a/wDW19OeF/ifa/uv3tfV+0ucUqbZ6v8AEfwTa3WmS/8AXKvyd+LnhcaX5t1a/wDLKv1E8XfES2utB/1sX+qr82vix4q0vVLW6/e18LxZhVGk6q0PXwUbyimz4j8ReKLq6/0WvPfh+Ma9n/prWxa2v2rXq2LHSfsuvf8AbWvxNYydapeT2PocThlTlotz9U/g3rX2W1i/4BX2pY+IrUW1fkfo/wAQP7BtbW1r6T0n4wWv2WL97X7nwhm8XTSbPk8dgXqfdsmvV8PftC699q0uX/rlWwvxbtbm2/1tfDH7SXx08G+F9KluvFGqWunx/wDPS8nVN/8Asru+Zm+lfde2i9jjhhXFn4h/tjXH2rXpf+uv/wAVXw9fSWug2v2rVP8At3j/AI3/APiV969v/aA+Ong3xRqkt14X83UJP+WdxJHst0/2trfM/wCWK+KtQ1K71O6+03Usskn/AE0rynSu7s+jwiahZGlrniC617zbq6/7Zx/wIn91a+0v+CaOu/2D+19o3/LP7VYXtn/5DWT/ANkr4Mk7V7n+zD4p/wCEN/aM8Ja9/q/K1lI5P924Vof/AGeuqhpJMnEL920f1yfGr4f2vxQ+F91oX/LxF+8t5P40lT5o2/76r8c9LvvtN1daBqkX2fULCV7O8t5P4ZU/9lbqp9CK/djwvdfatLz/AM9Yq/Mn9tL4D6p4X17/AIXd4Ni8yOKLy9ct40/1tun3Ztq/xRc/hn0FeJ4jcL/WcPHF0leUN/NHv+HPFP1TEywtV+7N/c/+Cfll+0p8HbW60H+09BiikuP+mfypEm6WRf7q/MzEMT7ba/OWOG60r/j683/np/wDdt/9lIr9xfDWoaX4otf+mcsX/LP/AHW/9B3Gvl39of8AZ5/t7ytT8G2trbyf8tJPm3/e2/NwzbW3Dk9D8vO4lfzjhnPlC2HrfefonFPDTqXxVD7j897fxFc/Zf8AW/vP/QP9r/gXNeo2viy1/t6L7VLLH5uyOST7+/fG3l/3m3NuAyfT5uprx/VPDuqaDdf2XqsXlyf8tI5Pufd/vbtvp/FTFvLr/Rbq1/1kX+rk/i/dfNH+TMf09K/QXQjJXR+ZyrODs+h9LWfiL7VaRaX5vlx/ZZ47iOP+/KrSbmb/AGd3QenfFe5af8TLW50u1tfK/eReRH5lx/up5m3a25VXf5fUZ/MD4qXVf9K/0WL939l+0Rxx7/3Xy/eX/ZQr8w/2e/Jo0vxZdfapbX/V/aopPL/ub/MZtv3flVmU7SO4G49aueDjpfoEMXOKl5n6HeF/iJdf8IvdapoMv2e4tbXy4/n2fPaR7Y5GZV+Zl24bJ7buOa7nS/iXa+MtLi0G1llvPKv0j8yP55V8qMtD93buaVohtwQfMLbd7Dafz08K/arq6i0u1/efarqOOS3/AL9xcMsccar95mZmAwB1IWv63/8AglX/AMEidf1TVLD9oL9oyw+x6fqlqlx4f8J7Fd3fdL/pl8zM7KksKELbZR0EpSXLEqvLmOY0MHRdSp8u7Z15bga+Nq+zh8/I/QL/AIIH/sk6p8MPhLf/ABk+KFhLZ6p4jlSTQ7O4/dPb6Pt3Q7rdVUK7u8hyeXTZuG1Y8Vv2pv2lbrwv/wAFXv8AhA9Ll/49fBugyW//AF8faL2Rl+ro2Pyr947YW3hfS/8ARYoo44ok8vy/k+4qr/d/2c9+Sea/hp/aA+OH/Cef8FkPFGqWsvmfZb/QdPt/n/gt90bbf+BOfzr83ybHzxOZurfXV/kfqWZ5bDD5fCj0bSfzTufqP/wX4/ZRtfiNr3g39pX4XxRRyfEHQXt7z7qRS6xpqqzKzf8APW4tWBX/AK4t61/FjY+Fde8G/Fr+wfFFrLZ3kV1+8juI9n8X/j34V/os/tteEbrx5/wSE8T+KLWKKTVPhXr2neL9Pkk+/FaWlwkN8yt/s6fcTn8K/mn8QeFfhf8AHjwvF4o16wiuJPkk+0R/JcRS/wCzIvzba/pZcLLMcN7SjJKotHfZ9V87M/mWnnU8HialCorwvp5J/wDBufqn/wAEs4f+KDsP+uSV/Sr8P9HtfssX+f61/Jd+yD+1t8Ef2c7q18G+PPt9nbxSpHb6h5fnRbN38W37u33r+nH9n39qD9n34oaXF/wgfijRtQk/55xzr5v/AHzu3V8NXyLF4WXLWptfivvR9PhsyoVF7k1r8j7AsdFtbWrN5qWl6Xa1g32vf6L/AKJ+8/65188eOPFWqHzR/wAs6yvZFzXU3viB8WNL0G1l/e1+S/7Sn7U3hf7LLpdrLF9ol/dx+XWD+1F8QfFB0uX+y/N8z5/9XX853xA8aeMrT4jfavFHmxx+b+7jk37K+VzrPvY6JbmlGg6raufo7F4RtvHuqS6pr0v/AFzjqzqnwf0HwvdRappcX/LXzJK4rwB8QLX7La3VrL/yySu++IHxI+y+F5br/plXmTmuVyD6gkkrH3V8IfHml2mlxWnmxR/uqrfGb42aDpegS23mxeZX4Ra5+1Nr3he6/wBF/wDQ65WP45XXjK6/0q6lk/6Z0Us+jKLjHceKyuap+R9FeJNU/tTVJdU/56/6ytjwTa/8TSvE7fUNU+y/avKl8uvoP4Kx3WvXX+ixeZXzWMq2qJxODD4VKLkz6s+Hc32XVIhX6ffDG4+y2sVfE/gH4ff8vXlV9V+DbfVNLuorW1r3cNmk6TV0clOneTsfbHhvx5daX/x9f6uvoXSPHP8AaFtu83pXzd4X0f8AtS1i/wCeld7L4cudOOy2GwGvtsNjZcqb1M3B3Z//0P5odauLq6ta9d+F+l3X7r+tcr4Z0L+1K+q/hv4X/wBF/wCuVfhuIwjTbRhPGe8kzsJtW/svwv8A9NP+WdM8O+ONU+y/avN8uuP+JE32XS5fsv8Ayyrwfw74s+1Wv2Xza/SeB5uSlF9DyMcueV0z7bt/iBdfZftXm1Wtf2pLrTP9F82vnK11T/iVy1806pd3X2qX97LX2uJq8jReGwKkveP0muv20tUurWW182vH4fjddeKdUl/e18JLHdXV1XovgWK6tdU/7ZV8hxTiHPDyR7OCy+MJJ9j7t8C3AutU+1V7HJpuLqvnLwDd/ZbqL/v5Vf4r/tmfBH4cf6N9q/tjUIv+XPS/3ux0/vSNhF/M1+OZTleJr1pRoU3I6sdWinds9N8ba5daWf8ArlXhXxC/a18L/Dm1zr1//pHlfu7O3/e3D/8AAV+79XIr81vjN+2l8RviN5troMUWh2cu/wDd2/z3Dp/tTN93/gGPrXxtcahdXN1/pUvmSS/6yST+P/eav2ThjhCthlz4qevZf5njVq6lpFaH6E/EL/gox8Wtetf7L8B+Vodv/wA/Hy3F26f7zDYn4KfrX5+eMvF2veMdUl13xRf3WoXH/PxeTvK3/AWZmwvsKzZJP8/5FYl03/xv/vuvvnaMeWKsY0qUb81h0P8Ax6U6rzQ4/wA//qqhIlTKNmdKqakLNnk1Z0++utL1S11S2/1lrKl5H/vxMrf+y1WZccGrMMfNOG4qk1bU/tO+APjC18ZfDnRtetf3kd1YQXH/AH2q17xrGj2uvaXLpd1F5kcsXl/vPn+/X5R/8Es/iR/wlPwHtfC91L/pGjb7P/gETfu//HcV+tFia++oNTpJ7po+CrtxqNR3TPxY+Nv7O+qfAfxR/b2gxeZ4b1S6SP8A69Lh937tv7sTdUPQE7P7ueh8J6Da69a/9NPK8v8A3N/93/vmv2wbwNoPjLS5dB8URRXlnfxPb3lvJ9x1f/4n+E18JeLv2Zde+CPxGi8L3Ussml3X+maHqn8Fxb/3ZG2qvmp0YY/2l64H4N4g8DSwTeMw6/dy38n/AJPoz9/8N+OY4y2DxD/eRWl/tL/Pufmn8Uf2OdL+KFrL9qi+z3Frv/s/y0V0RHVdy/39u/nZn/ZXGePgbWv2K/jJ/b32W10uKSOKL95cb96bEkZV3bfm3/px164/qUfwD9q0v/Vf8sv8/d+bdXMab4StbX/RfK/66f8AA23en96vicr4pxGHjyrVeZ9zmnBuDxU+drlfkfzf3X7Bvx4tbr7V9ltZJIpf3flv8+xNv8PzblZWz3LZ+Ybjivpn4I/8Edf2oPiN5V1dXWjeH7OXfb/aLh11DY+5ZGXyVZUZPn6+ZgnC9w1fu1pPw7+y2v8AosX2eP5/L8v5Pv8A935f4f4fSvpr4H2OqaXdRWvmy+X8nlx/7jfL/vbd3y9egqcbx9i4Rbil9w8J4b4JyvJu3qa/7Af/AASl+Ev7Pul2vjzxR5WueNIon/4mFwivFFvjeNWh3D9w7q+d4zJDkqjdXP7taBY2traxWtr5Uflf7H+yy/e9tx2jsPlrwf4W2/2W1i+1/wDLKL/V/wBz/K/SvSNa1r7LdfarqWWOP/lnHH/n+VfEVs7rYl+2ryuz6ejktDDL2NCNkjlf2gPiNa+DfAd/qfm/6q1kk/74Wv8APo+CPiC6+I3/AAVnsNUtf3n9s+I72ST/AHLfdcf+0q/q4/4KcfH3/hF/g3qlray+XJLaz28f/fNfzCf8EhfAt18Rv279U+It1+8t/CWg3t5n/p61KQW8P/jglr7DgGnKWInV+R81xxLlo0qS73P74P2c/A+l/Hj4D/EH9n3XovM0/wAb+DbrS7iOT502Xtm9i3/jy5r+GT9m3xDqvhbVL/4X+Mh/xNNLurrRNUt/7moafMbe4X/eSVHH4V/dD+w3ff2Fr2jZ/wCWv27T5P8AgEi3C/8Ao6v46/8Agqb8Jj+yZ/wV8+KHhi1ijj0vxRqkHxH0eOPdtW38S77i6b+7/wAhFLz2UY+lf2Dwri1Tqezl9qKf3aM/kXPaHNNzXRtfjdfmeZ/FTwv9l826/wCPiOX/AFkf9/8A+JZfWvleDUNe8G6pFr2gS3VvH/yzuI32SxP/AHdytuX/AGeea+/DqFr4y8L/AGr/AJaeV/q//Qd1fLWvaDa2t19luv3kcu/zP9v/AD/DX2uNoXszxKElZxZ9YfBv/gpr+1V8JfKtdB8R3WqWcX+ss9Y/0tP+/jfP+pr9G/hn/wAFuLXXvK0v4yeHPL/5ZyXmlv8A+PbWVf61/Nt4ot7rwvqn2b/l3l/495P76J/C3utWbHUBdn/pp/y0r5nF5Jg611UpK/dafketSxdanrCfyep/bH4D+KX7Jf7QOl/avBviOwkuJYv3lneP5Uqf8BbbX5r/ALZX7Ft14y/0rwbF5knm+ZHJH89fz16L4x1TQbr7Vpd1Lb/9c32Psr7Y+C/7cHxu+HN1F9l1m6uLeL959nvH+0Rbf7rLJu+X6EV8FnHhfCvBqhNejPdwvE3Lb2sLea/yZ9z/ALOn7H/xQ0v/AErxRF+7i/1ccld58bvgvqn9lyi7/d/9c6+lvgP/AMFMvg34ytotL+KFh/Yd5L+7+0W6b7R/9r+8n/fOPevY/jxqXg3VPC8uvaFdWt5ZyxeZHcW7q6f+O1+d5hwtWwEOTEU2l36fefQYXH0a/vwmm/x+52P5VvjN4F/sHX/sv/PWr/7Pvgn+1NelP/TWvUfjleWuveMpbq1/1cX7uOq37Pep/wBg+MZbW6/1d1/q/wDfr4+nllH2vNHY6a+ZNLlkfod4S+GNrdeVa+V/rf3dfWPwb/Z/tdL16X7L+78qX93H/sV514Z1TS7X7Bqnm+Z5WyvvP4W61pd1df2n+6/e16eIy6k5JdjhdVS91HrVr8P7XS7WK6q5pdja2uqRf9da9C1zWrX+y4q+eLjxJ9qus2tezSwVHSJ5NZum7RP0U8H6ba3VrFdV6TeWlrcsGr4g+H/xQ/ssxWt1LX03pvja11C3Deb0r6GnhoW0MY4hT9T/0fwZ+Fq/Zbr7Ldf6yvq7wxH/AK2vm/ULH/hFtU+1V6foPib/AEv/ALZV+T1cPytxZ85VvfU4v4vXX+iy/wA6+IfCeq6pa69L/wAtI/Nr6u+JF19q8014D4VsMa9n/prX1fDFVUpM2VHmSue/WsN1qml4/wBXXg/irSbrS7qX/lpX0/feKPAfgPQf7T8UX9rZx/8ALOOR/wB6/wDuxry1fBPxQ/aQtdUuZbTwba+Xb/8APxefff8A3V+6v4sa+ueFq4l+7Gy7nowrQpWbO20u6uvtVbepfFTwb4DuvtV1dfaLj/lnb2fzvv8A7rbflX8a+DNU8eeJ9Uuv9Kupf+ue/wCT/vn7tcl9ouj/AJ/uV0f6sUqi/ety/AVbOZbQVj374lftBePPHvm6X5v2PT/+fO3fZv8A+ujfeb+XtXztdf5/uVY2NUyW/b/P+9X0OEwFOhBU6UFFLsjxqlaTd27mJ5a+/wDn8aY0f41q+Sfen7GraNNMX1qXYwTH6fr/APrrHjXGqRE/8sv3ldVNDXMTfatLu/tXleZH/wCgVz1qfLZnVRm3fU6GSP8Az/k1lMuORWxZ6ha6p/x6/wD2dU4beirQ5rOJnTk0mmZPkirUa4q5JH/n/JojhrGNB3sazrKx+sX/AASl8ef2D8RtU8L3Uvlx3UUdxH/6D/7KPzr+knw7N/alrj/ckr+PD9kvxh/whvx40a68393dS/Y5P+B/Mv8A48oFf2N/CNftWmRXR/eeb/8AE19nlEeemo9j5LM0oTb7nrXhW8zdRWtfoB4R+Gfhf48fDmX4X+KP9Z5X2jS7z/lrb3H8LR/7XseOSrfKTX5sWs39l69/0zr7/wDgn4o+zapa3Vr/ALH+rr3HhKeIoTw9RXTVmu54dLGVMPiIYilKzTvc+aLj4N694D1SXwb4ytfL1C1/1fl7vKli+ZVkj3fNtbaeoyCCrAMCB5l4k+Gv2XVIrryvL/8AQP8AZr+hPxd8LfBv7Rng2LVP+PfVLX/j31CP+B9v3m/iaJtv70D03r8wbd8AeOvg7qmg+b4X161lt7y1/dyR793/AAJW7oy8qR1Ffx3xrwrWyrEuyvTb0fbrZ/1qf2dwTxhSzbDLmaVRW5l3815d+x8MaDof+i/8sv8AtpXvfgvQbX7VF/qo/wDnp/Hsf/Z3V51rHha60G6/5ax/va3vDM3+k/6VL+7/AM/xf7VfnWLfPqfpOHXLFJn3z4P8QaXpWl/6VLF+6/d/f3f5+lcB8QvH1ra6XLdf/t/drzG18VaXaWv+t/ef6v8Av7P+BV8sftO/E7+y/Bt1dWv+s8r+/XnQpym1EmbhC8z8Rf8Agp98crrxR9q0u1l/d/6vy46P+CEfggf2X8QfHl1/rL/XoNLjk/vxWVusn3v9+4NfnN+1N4oute1S6+1fvK/ev/gln8O/+FX/ALIPhz7VF5d5r32rxJcf3/8AiYTM0O7/AHYdgr954Dy+MJKNtj8Z4vxbk3N/1of0Rfstm60vXrAf8tItetbj/gF3DKrf+iRX5D/8HXfwHFr4w+C/7Weg/u0lj1f4b63cx/I8srKNU0vcy9kSLUBz3YetftZ8B10HStBi8Za9dWun2/lWVxJcXkywxI/nNCu6RsBcmUBfXIrgv+Dgf4a2nxu/4JCeN/FOhS2t7J4SudF8eWd5b7ZVSDTb6L7c0bL62LzDIPQ1++QmqeJw8ul7fefzhiH7SNfXVO/y2ffofxJ/BvxldWulxWt1/q4v9ZJ/c/3v71d54usbXXrWX7L5X2j/AJZ/7lfJHwo1XH+i+b5fm7P9v/P+fWvbNS1G60r/AEq1l/1X/LP+DY9fpdOacLHzs4O92Ylnp+l+KBL4X13/AGPs8n9x/wC8v/Aq+e9X+1eF9TutBupf3lrL5f7v+P8A4FX0n4q8QWtrpcXii1/d3Ev7u3j/ALkv8X/AV61836lp/wBqupbr/WSf/Y/3v9quLFWWx0UG23qFrMdUH2X/AFf/AD0krp9Puvs1r9l/8if8Brz2L/iV3X/bX95/uVsXl99q/wCPX/V/6z/crnhJrY2n7x7H4X8YXVrd/ZbqvpzwZ8ZvFGg/6Na38tvHL/rLeN/kf/eX7tfBjSf8vVeneG9W+1D7LXfRamvZ1FzLz2+446kX8UdD6x8UXnhbXrr7VqkX2fzf+Xy3/wDZq1dF8CY/0rS5Yrjyv3knl/fX/a/3a8Z0+6/4lf2W6/1f+dtEfxI1T4Ya9o3jLzfLt4rpNL1CP+CW3uPu7v8AdavleIPDzL8ZGU6UfZy7rb5o6sLm1WMkpPmR9mXHinXtL0H/AFtfWP7LPxU8Ua7df2X5XmeVXzxr3hf/AISnS4rrwvF5lvdRfaP3f3Pn/hr7J/ZL+H/9l+V/akXlyV/OOYYSphcRLDVlaUXZn1MHzuM4M++7r+3rrQf+2VeR+Hf7U/t77Ldf5+avujRdNtf7M+y/9Mq4jS/A9oPFH+ixVxVXKM4tSPfp4SNm2yKP4e3V1a/arX93JWjoB8UaTa/Z6+5/Bfgm1+y/6qpNZ+G1pbyBfKr7mNNuEWnY8LEYFc3MtD//0vxS+Nl1a2tpa3VedaTrn+ixfvam+Jmuf29a/Za8otdW+y2v2WvzjFwaqM8GUk3dHQ/EDxNa6Xpcup6pL9nt4v8AWSf+yr/eZvSvkvUPjJ/osv8Awi/mx3n/ACzuLjb/AOOr/e/uk8VxP7Qnjy617xR/wi9r/wAe+l/6z/buH+83/AOi/jXiejXVfpPDeQUqcI1KyvJ6+nYiVSShozS1DxFqmvXX9q6rLLcSS/8ALSR97/8Aj38qppdf52b/AP4nbVzWLMW11FdeV5f2r95/uSp97/vrr9c1QjjP/kKvtJ0bOxye0KDJ3FSw9KnMPpVzy/8AP+TVwo2KcrEMMfFWY4asxxelWfJ/0X/trXT7Hscjnrcymh9aZ3i+taqR/wDTL/Vf5/4FQtr+NN0/IcatjHkhrKuI61dQm+y2v+lVm6bYXXij/Srb93H/AOP1yVIpy5I7nVC7XM9jjLjSP9K/4lf+s/6Z11trbXNr/wAhT/Wf8tPL/wDZq7+x0i1tP+WX/bP/AGP+BfN+dc9qyURwPs7yHLG8zUbGO1v6VQZc8iuhWHP+f/11QmjrN09LsZZ0fULrS9UtdUtf9Za3SXEfl/8ATJlb/wBlr+2/9kHXLXxl8JdL8UWsvmR3VrBJHJ/f/d7q/iNs4/8AP+TX9ZX/AASd+IVr4p/ZgsPC5/4+NGup9Pkj/wBmL/V/+OYr6LIJfvGj5/PV7qZ956oftVzLX0V8IfEFra21/wCMvFF1/Zfh/RovM1DUJNz/AH/lWNY1+aWaXokQyXb8ceP+FPB+qfEbxRF4X0vyo/N/eXl5cfJFbxIu6SSST7qoi8sTx+tenfGDRbW6/svQfBv/ACLejfvNPP8Az+3brtmvLhf77jhAfuR+jM+frstwcq1SVtv60PmcfiY0qcb7vb/MxPHn7a3x48UapFa/BHVLrwn4btZfMt47N0/tC92f8tLq4X5lVv8AnhEVQfdYyYBr7M+Gf7Vninx5oOl2vx4sLq4t4rX+z7fxRbwf6Qifw/aIWwtxErMeQyv/AHc18Z6b4F0G6/0q1tfs9x/rJJLf5H/4Ev3W+uM17f4Z8cf8K5tYtL16L7ZZy/6PH5ab/kT+GRWb5W/ukE8dvXm4xyuji8H9WWEjVWl09/VPTX5nTwvmVfC4hYmniXBrr09LbW8j6B+MXwvuvstr4o0G6i1DS7rf9j1TT/nt5XT70bfxJKv8UbgEfrXxVq0mqaX/AKNdfu//AIj+8v8A9avor9nP4xaX4D1S68L+KJftnhvWZfL1jT7jcjpFubybi18z7txa8BXH30BV88Y0vjh4H0vwv4oltftUV5HF/pFneWfzxS29xGskci/76MDjsfl7V/I3iJ4cSyWqqlFXpT2vun2f6M/r3w48RY5xRdGq0qsFrbaS7r9T45h8Rapa/wDPX/2evjP9sDxpd/8ACLy2v+r83/x+vorxdrH2W6l/e/u/+elfnd+0trn9qWktqZYv+mlfnWCw8faRZ+kYrm5Gmflrd/CvxR8ZPGVh4N0GKWS41S/S3k/6ZRO22ST/AHYky7H2r+sf4S+GdK0HS9L8L+VF9ntbWCzt4/8AplEu1f8AgKqv618E/sgfBnS/hh4D/wCEy161i/4STXokkj8z79pp/wB5V9mfh2+qr2r9dPhn4Z/svQf+Fja9a/aNLtZUjs9P+4+p3b7vLt1b+FFZd8r84QHr0r+neCuFqtKMPaL3qiul2T2P5s424lo2qOMvdg7X7tbnx5/wXF+KPhi1/YksP2arTypPEHxL1TSNY1DR/l32XhTw/N9qt5pI14RbvUUj8gHHmRwyFc7TXkf/AASC+IOvfGX9kzxl+xL4x1S6v9D8W+HfEPw/1TT7iZpfs8Woae8djNDubKbVm2ZH90f3ePM/25vhT8RvHnjy6+KHjvzbzVNU/eXEmzYiIi7YYYV6JFCihEQdAB15J8N/4Jv+IP8AhQ/7eHhK6upfL0/XpX0u4j/ge4RftFruX+9vi8tf98+tf01QyClRy6VGXvNptvz6W8l0P5XxWZVquLVaMuVJ7a6J/q9392x+L/wFv7rU9CsdT1T93cCOHzI/4lfavmLt7bW7GvqHWI/tNrm1/d/9M/8A2X/Zrn/2hfhn/wAM+/tzfF/4D/6u30H4ja1/Zcce7amn6hcNqGn/APAfsl1DXRs4urX/AFX/AG0j/wDZa+bw8oyheJ9vVd3e1jy7VtS+y6D9luf3nlSpcRx/7/ytVa1j0zXv+PWX7PJ/q/3n3Pk3ba1dWktjaxf8tLeWV7f94mze6fK3zfxfNiuBluP7BuqiXuyNHa1kZ/iTRbq1/wBKuov3f+rjk++nyba4n7V/pX/TP/4uvb9Sl/tT4X3/ANl/5ZXSSf7f3tu7/Z+9Xzw03/Lr/wBs5K48TBKzXU6KcbnpGkt/018yvQtP/wBFuorr/WRy15p4fhx5X/TWvVI4/wDRYvtVdNDuZ1o9D0tZDdWv+f4a4b4zL/anwb1n/npa2v2yP/ft28yr/hnUbX/l6q/4wj+1eF9U0u6i/dy2E8f/AJDavQnLmpTt1T/I5IwtJXR+un/BKPxVpfxQ/svwbr/7z7fYeXb+Z8/z7fMX/wBBr90dW+Do8B2v2nyvLj/1lfyQf8Ekfi9deDNe8G6p5v7u11Sy8zzH+4nmKrf+O1/f58TvB9rr2g/6L+8jli8z/vv5q/EvEfLY1Z0cXFayivvWh9Zkb5oVKfWL/r9T89/CPjK11T/iV/8ALSvXfDtj/wATSK6rlYfg3/YGqf2pa/8AbSvV44f7LtftVfjeJ5oQ559D3KfPy3Z9aeBLi1tbWKvRdStrW5YH3r5X8I+OLXH+tr3CLxNamEY9a+jyDPaOKheMkRzcx//T/mz1TXLX7LXncmtf9+4t8n/AK85vdX17/j18qWq2pNqlr4Xv7q7iljj+yv8A+Prtr4WdF1MRBd2l+J4eJspaHyprmpf2pql1qf8Ay0upXk/77ZmqtpslVJf6VHbyV+vxlyyBxThY9Xdf7U0GX/npF/pEf++n3v8AvpciueEnr+n/AOr7tavhm7/0n7L/ANs/+AVT+y/ZbqXS/wDnlL5f/AP4f8K+hi+ZRl8jxlK0nEb5bf5//XVtbfFWY15/9qf5/wA/WrMcf/TL93TSsS3cYsP/AMbjqZYfsv8A1z/9n/2f9qrSxf5jH8e361cEP+f9j5fm61vGFiUjJSH0oaH/ALaf5/8AHq0mj7Wv+d/+7/F/iKhWP/P+fT+VEY2I9ocN4isftdpXMfD+/wDsupy6Zc/9dI69XvLXn/yH/wChf/rxXiN//wASHXorn/nlL/47/FXk4+LpVYVkenhHzQlTPonyf54/z/s+1crqENr3/wCuldhpLfarX/ll/wA9P/sqzdSt/wDtpXtVEpK55UZWZxyL/ouf8/8AAf8APeqk0Nb1rDj/AD/7LU0kebX/AFUX73/Y/uf/ABW75voPx4pUrrQ6IysYltH/AKV/l6/c/wD4I1+I9euvihqnwb0uKW4/t6L7Rb+X87pcIrQyN/s/Ls/Kvwxt/wDj6/z/AJ/ya/db/ghf8QrXwH+314NtbqKLy/FtrqnhOTzNqJby3dq1xbyfxfP51qkS9/3pXPOD6uS07VDz80k3TZ/V94w+BNz4D+DcvhfQZfLuL/Zca5eR/fuET5lt1b/nircsP4yPm+Xiub+EBtde0z/hF9e/1f8Aq/8AbSv0R1DSbXVNLltfK8z/AJZ/+PNXxP8A8If/AGD4ol+y/u4//QK+8wuMjGg6a0a1PgcXhpSrqo9Uyhr3wv1TwvdfarX/AFcX/HvJ/A3/AOv+KsLxBod1r+l/6LF5ckX7ySP7+2VP7v8AL8a+7PCdva69pX9l69+8/wCmn9zev3lrj/GXwh1TQf8AiZ6XF5kf/LTy/uSxf/FLXN/aKnJN6SR1Qwrgn1ifnLZ32l/av7L1SLy5P/HP/Ztte965a/8ACUfC+L+wf9IuNBsHt7yz/vWSM8i3Ef8AeWLeUlHZArfdDkbHjD4K/wBqWv8AamlxeZ5sXmR/99N/6DXgOj65rvw516K6tJfLkil/d/3H/wBllb5WU/xA/KVquLuGsPn+XTwdR2e6faS2+Xc7+EOKq+RZjDG0ldLRrvF7/wBdD4n+JGrf2Xx/n/x77zV8o+D/AAva/Fr4yWul3X+kWdr/AMTDUI4/40ibcsfy/wB9sI31NfT/AO22ul/Dm6/t7QIv+JfrNr/aGnx7/wDVb22zW/8AteTKpC99mxm61P8AsE/C+6tdB/4WNr1rL9s8RypJZx/88rL/AJZt/dG/l8+m33r+OeFuCsQ81eDrw/hN83yf6n9m8TcaYf8AstY2jLSpH3e+q/TX5o9x1S5urW6/tTVP3nlS/wCkW/3UeJPvRq2G2rsyM7Tz81fvB8O/A+hfEbQNG17TIpY9Hl0u1vNLs7h9728VwqyeXI3y5lXdsd8c7R0UAD5s+HP7Ev8AwsbVJf7eiutL0u1uoJPMuINjXqIyySQxq235GVcNIfXp1DfrRomg6XoFrFaWsUUcfleXHHGmxERflVVX+FVVelf01PHqktPiP5SxUFiJqX2ex8Q/H79k3QPHmg/ZfKr+eP8AaW/Y31T4N+MtB+I1r/o9vYa9p2oSXEn3Ifs90kzSM38K7VO6v7KtUtf+JX/n/CvyC/b28I2vij4X6pa/9Mn/APH1r1sh4iry/dSldHgZ1kdKP71bn8F37aH7Q1r8ZP8AgpB8RfijpXlfY9Uv9Ls7eSN9/m/2TpNlprSK3+01see+O/WvcfDP2XVNLx+9/wBV/wCy/nXwt+1D4a/4Vz8brW68r/Wyzx/u/wC/8u3+tfYXwy1L7ToMX/LT90n+f8/4105ZN+8r9X+Z21Irkil2X5GVrmn/AGU/Zf8AV/8ALT93/wCzfwt+PevGdeW6/e/9Mon/AOPf+/8Aw7lb+HtwRXvfjNe3lf8ATP7/AN/+7Xi+rRd/+mX+s/j2f8BrTFQ1ClrqdB8N5LrXvC+s6Xdf8tbB5P8AcdI9y/8AoNfNsmoc19AfCVhpfij7Kf8AVy7I/L/36+ctWFra6pL/AM9Irp4/9xU3f+hVNWa5Iv1Kjuz1rwOt1XuV1b/6L/qv3leJ/Cm1+1XX/PT/AIH/AJ/hr6B163tbXS+P/wBuuvCL3OYzm9Tm9HS1+1f+jK6Xx5efZdCuv+vCf/0Wa4XR/eX/AJa81c+J2qG18B391/zysJ5P/IbfxVU6tqUn5CSvNHGfsG659k0GwB/1df6X/wCy34u/4W1+y/4S8ZXX7ySXRoI7j/rrEvlyf+PCv8xD9iO6Nrpdr+6/uf8A7Vf6GX/BKv4nfav2QbDS7qX/AI8NUvbPy/7ieZ5i/wDoVfCcUUVPKKNSW8WvxR7eTT5cwlBbNP8ABn294i8K2v8Azyr578TQ/Zf9Fr6K8QeNrWvmnxBqFrqmqS1+FZnTjOLh3Pu4QXKzxPVdc/4RfVPtVeqaD8R7nUbXfb9q5uT4e3Xim6/0r/V13+h/C46Va/Z/SvyfK+G8yw2YVKmGdqbv954U37zR/9T8jof2Yf8Ap1/8cr5g/ba+HNr8L/g3F+68uTVNUgs4/wDvl5m/8dSv6N18E6X/AM8q/KD/AILFaX4X0H9nLQboSxR3n/CWwfY45Pvy/wCjzbtv+6vLe1Rg6EXWg2upx18OuRtH8zep5tf9FFUI2xTLiQXV1Qq7q+h5uZ3ONRskjrdJuP8AVV3viZc3Vhr3/LO6i+zyfwfOnzL/AFryrT5hXscdv/ang26tv+WkX+mW/wDH88Xzen8XSvocFJzpuPz+48fFR5JpmIvX/P8AtVfhUf5/z/3zWJYTf8vX/PWteH7tdEXdXMHFp2sbkMY/z/473+7VlU/z/wCg0y3btVlo/wD95/6DXXGVjKcuhQkX/P8AffbUMcPf/tpRcTYH/TSprWTvdf8Afz/P8VaRlcaVi59n/wCXX/P/AH1Xi3xC0uvoS3jP2XH+f/sfmrg/GWmfarWX/lpWGYYbnpOIYOvy1UUfhXq32rS/stz+88r93J5n+fpXa65b483/AMh/3P8AgP8Ak/pXhfw71E6F4o/sv/lndf8Aoaf+g19GX0f2v/0Z/n+9+RqcqqqeHV91oXmFLkq8y2epwarj/ll/1z/u/wDAv1/yabdW+P8A45/8TW7BD/z9f8tf+ef9z/2X5v8A9VMvLf8A+1/5/wBpfX9a6HSOZO5xMi/6VF/n/P5V9b/s0/Eq6+E3xQ8L/FC1l/eeF/FGl+JI/L++76ZeRXnl7lb7rLFhvXJWvk66X7Ldf5/x6/55r1r4ct/xNIrX/cj/AO+2X5fvfN8v+fSsBJxqxt3FjIc1No/1X49LtdU0uLVNL/eW91F9ot5P78UqrJG3+6ysDXyD4y+zaX4o+y3X7v7V+8j/ALm/b83+f8K6T/gl/wDFD/hd3/BPv4X+MvNluLy18Of8IvqElx/rXu/D80ulySN/11+y+avsw6dK7P4weERqlr/qv3lr/wAA+TdXu0Ktqs4T72Pm69D93GUDvPh3otrqml/6L/rPsqf+OV7fpK2mf7L1SLzLf/0D/P618u/APxFdg/2Xdf6yL93J/n/Zr7MuNP8AtX/tOvNx0pKbTOvBwUoXR86+MvAt14N8260v95p8sr3Fv/cTf95f93PP518zfHz4Y+F/GXgOXxRoPlR3EUXmSeXX6C3F59l0uXS9Ui8yzl/dyf7H+1/wGvzl+PniT/hV1rf3VrL5lnLE8fl/wV9BkWLm5rXVfczyc1wsIwemj/A/DH4waX/wvi10b4S+b/pFh4ogk8z/AKcpV23y7v4fkRH+qCv6c/2V/wBiW18G+GLD4jePIvL/ANAtZNH8P7NiWiJt8trhf7wXG2M9Mbm+bAX80P8AgkH+xrc/Eb4oeI/2jPihF5nh/S9U+z+H7eT7l3cLtmkkb/YiLJx7D+Emv6atc1S1urr7L/z9ReX/AJ/76rweKsRRhj6ksLG0ppc79Nl69z6fIHXnl9OjiZe5BvlXr/wf1PPbNvsv/j9ULzP7r/yHT3Y/uj/y0o1+b/RYq8FfHfudj+D0OkuF/wCJX9Yq/PH9o7Rf7U0G/tf+mT1+h2mt9q0uvjn4yab/AKLL/wBNf/ia6smqclVozzSleC0P88T/AIKvfD3/AIRfxR/alrF5f2XVPMkk/wBiXd/8UK8Q/Z+1q6utLi/5afuv/Zv881+qf/BaTwD/AMUvqmqeV+8ii+0f+A7bv/QVr8Vf2Z9U+02sVr/rP+Wfl/8AAv8Ae/z/AC+swtS1Zo8ZQvBNdj7J8VWZurX7V/6L/wC+f++V/WvE9aj/AOXr/fr6B1WP/iQy/av+/f8A7LXj/iBf9Flz/wBM/wDgH+1/d/z+fqYiOl0jClqzhPCcn2XxRFdWsvmfuv8AVx/738P/AOzXkPjq3/4n2qWvlf8AL1P5kn3/APlp8teneGV/4qiL/ln9/wAyP++ny/739a574haf9l8UX48r/W3T/wCs/wBv5q4ZR5ofM0jKx0Xwnj/0uL7L+7j/APZ0/i/pivpLxl/pWg/8tZJP9Z5n8FfNPw5uP9K+y/8ALT/vjZ/wGvrfxNa50GK6tf8AV/8ALT+P/wAd/hr1MDG9KSOes/eR8wWN1dWuvf8APSOtX40TH/hSWs3X/PKwn/8AH1Za5hrc2uqf63/VS/6utL9oab/iw+qXX/TJLeP/ALayKtcNbSlW9H+R1UafvR9TE/ZHhu7XS7D7LF+8+Sv6vv2CPjXr3hf4c6p4Xtf9Z/an2yOP/rrGit/48lfyufsx293/AGXa2tp+7/dfvP8Avmv6Z/8Agk/a2nin4tXXhfVP3kl1oz3Ecf8AtxMu7/x2vK4iwLq5DXit0r/NNBRm/rtPldr6fefrj4b8UeKNetf9K82u80e3uv7Uxdf7FfTEfwrtdMtf9FirzXXLG10u6+1V/MdahKHLObvY/UMNRcYNOVz2zwfotr+6r0bWYdL05Y09a8Y8E+JvtV1Xo3iCX7RBCa+gwuJhy3ijyK1uZn//1fUY39a/lI/4K1ftCf8AC2v2jP8AhA9Bl8zR/BFq+l/u/uPqcu1ryT7207AscXqCrr3r+j/9or4yaX8B/gj4j+LWqeV/xJtLeS3jk+Tzbp/3dvCv+08rIi+5r+H/AFPU9U1bVZdV1SU3F5dSvd3lxL9+W4lZpJJG/wBp3YlvrW+Bhq5GOIenKZ1TRf1qR/vU9Vxya9aMep58pXLkK969s8B3GP8ARf8Atn5f+f8A4qvEIVr0XwveC1uoq93LKiU02eTjYXizEMf9landaX/z63UiR/7n8P8A47iuitZPX95VLx1D9l8URXX/AD9WqSf8DT5W/wDHcVTt7r/Sq0b5KkodmZzXNFStuenafx/zy/z/AJ/4DVy8h/0X/np7f+hbv8OvvWVpDf8AXX/P/fNdDIv+i/6V/n+H/a+7zz/jXr03dHnnJXjdv/sP8/59KoWF1/n771Z1SH/P+7XPW83+lc1y1KnvHQ43R61p/P8A00j/AM//AKvxpmuQ/wCi/wDbL/0P/wBl3fqPzp6DN/n/AD/nrXUXkP2of+jP8/0r0ofDqcUt7nyJ4lt/7L1T7Va/6yKXzK+l/D99a69pkV1a9ZYv++E//ax+deQ+MtL+1ebmrnwi1knzdCP/ACz5j+99z+9+FeHgv3WJcOkj1MQvaUFJbxPYLi3/APtkf/fTbf8Avn1/+vVC+X/rr/00+591/wDPSutmj/8AkjzP8/3m7f5GDcW3OP8Av5/v/wAP936f07V9BUhZHjU5s86vI/tX+f7/APd/yK6rwPcfZbqL/rr5n+//AJ579R1rBvov9K/9GfJ8+/8Az6U7RZPst3F/z0/9A/8AZmb9cdq5I6S5junrE/vo/wCDbX4wf8Jl8B/Hnwburr7RceHPEcGuWdv/AHLLWrVY/l3f9PFlOfq3bNfuR8RvD/8AxK7r/plE/wD9jX8ef/Btv8WP+EX/AG3JfhzdXUUdn4y8Eajpf2f/AJ66hp7Q6hat8zbspbxXYUejmv7bPG2nf63P/LWL/wBAr0cbWtWjLukzxYU7wlF9GfnX4Svv7M8Zf88/N2SR/wDs1fo7o/8ApOhRXX/TKvy11yS68L+PP+mcUqf98S//AGS4/Gv04+D99ba94Xi/65f+y0ZtFJRqHLlTu5QOb1pv9ba1+Dn7d3iy60u6l0v/AFdv5Tyf98ba/e/xVb/ZdU+y/wDLOvwf/wCCjXhX+1PGXhzQbX/mPapa6X/4FzJD/wCzV63CyU6/JLZnHn8nGHOujP6Nv2K/A9p8MP2X/Afhe5i+yXEvhyy1C8jk+X/SLqPzpF/3l3gfQe1esXS2v2r/ALa/u67Bbb7LoMWl2n/LK1jt4/8AgC7V/wDHa8b1i8urrS/+mkUqf/E1+b4fmq16tVvWT/M+8ruNOjTppbJfoSLZ/wDE0/6ZxSvH/wCy1ieIpBa3VbGkX32rVP8ArrEkkf8A3ztb/wAeWsH4hP8A6LmvQin7RJnDJpwbR3Xhr/kF181/GSxxaykV738Pb77VpcX/AFyry74taf8A6JLRg5ctdorEu9G5/Jf/AMFavAP9veA7/wD6axTR/wDf2Ov5Lf2cdQ/su6+y3X7uT545P9j/AD/nFf3B/wDBQ7wr/angO/8A+mUX/wBjX8N/hm3/AOEN+MmqaDdf8sr+fy/+/m5d3/fVfWOVqyl5HgYZP2drdT9N7Vv9Fi/ym9P/AGavGtej/wCmVeo6Ddfa9L/0X/Yk/uv/AA7v7tcZq1v/AMuv+s/e/wCs/wB+vo6+sUjnirXPIrWH7L4otf8Agf8Asf3av/ESzu/7eurr/ln5UEnl/wDbFP4vzqneca9a/wDPPzfL/wA/drvPGlt/pUX/ACzjlsIZP/HVX/2WuKn8MvkWeJ+E5Lq1uorr/pr+7/8AZf8APvX3to4/tTwHLdCL/ll/s76+Ho7X7Ld/6qLy4pf8/jX2r8JZvtWly2t1+7t5f3f/AI78td2Uv3nHuY4nVXPkLxF/ouvf6J/z1/4B/wDtVX/aQus/s5yj/lpLqenW/wD5E3N/6DXU/E3Rzpeqf9tZK8x+PVxn4D2v/Yx2o8v/AIDK22vOxyahWj5HXh6nvRZq/BeO1tbSK6tZZftHyeZH/wABr99f+CYfxK/4Q39qDwlql1+7jupf7PuP7n+kKy/+hYr8IPhXfaX9li+1Wv2e4i/5afwP/wACr9Iv2dfFn/CLeMtG161/1lrfwXH9zZsk3V3Yah7bDVKEtpRa/A5MRJQqwn/K0/xP7vfFXjb7L/otfKPxG8W/6JLWDq3xK/t7S7XVP+etglx/32qtXifibxNdXWly3X+sr+JeJc1dKjUXY/YaEpNcy6ntPw18ef6L9quv+evl17Bq/wAVNM8iL97X47ap8aNT8G/arW5i/d/6yP8A369e+HcninxppX9pXX+r/wCWdfL8I8W18RD2CptyR4OLn7Nyuf/W/HL/AILV/F660rwb4T+COlyn/ic3T6/qeP8An30/bHbxt/F80z71/wCudfzvRx1+jH/BVTxuPGX7aGs6V/B4c0vT9EjT/aSM3Un/AI9cfpX55sMXVejhoWpo4sRP3mU0+9U0adj9aYrZ4NaVrDXo4eN2cVeViGHpXSaTJ9luojWB5f1q1azV3U3bc5KkLo7nx9HnS7DVP+fWXy/7vyS//ZKK4mxuv9KrvdXk+1eDpbU/6yKLzI/+2Xzf+y//AKua8hs5q1zGVqqkuqRjhYc1Nx7M918P3Fdzt/5+v8/N83+f8K8u8N3H/XX/AJ5/5/z/APW9Rhb/AD9/5/8A7Hd6c/jXtYV3geZiviOG1z/0b/n/AD/9auJaT/Sv8/4V3muDH/LLzP8AP/j3r+dee3DZrnxcbHRQ10PRfDt1/wAuv+fvf5+nH0PpDR/6L/n/AHf/ANn1rxnQbj/P+f8AP6V6vbyf6L/2y/8AHP8A2b/HNd2Fqe6tTkrxszjNcs/tX+f+Bfl/9evELG6/4RfxlFdf8s/N8uT/AIHX0nfQ/wCf9t/w/h/i/wDHa8B8e6Z/y9V52a0moqpHeLud2WzTbg+p9WWLfarX/tl/ufJ/d3fN97dnP+FZ919l/wCmv/bT5P4vl/4Cv8PXPt25X4TeIf7U0Hn/AFnyR/78q/Krdf8AZ/zxXf6tH9l/z/49t/hx/n39uhNVYKfc8qtB05uLPKNWh/8Atn+//wCzVQ09sXX+i/6zzU/z/u/410OpQ/63/npny4/9v5fm3fL/ABL/AJ6Gse3h+yn/AMh+Z8/3/wCH/PWsJR9651U9Efqh/wAE5fjd/wAKG/ap+HPxb82KOz0Hxlp15eSSfcTT5ZPs+oNu/h/0WWf/AGf7wr/Tv8TWZuq/yOPhvN9q/wBF/wCWcsXl+XJ/cdf3n/oPzda/1Rv2O/ikf2gv2N/hz8Wrr/j417wRpF5ef7F6tusd0rf7S3CSBvpXTjdaNOfZtffsedSg/aSi+v6af5Hxz+0F4f8A7L1SXVP9z/xz5v8A2WvpP9kvxd9q0uLTLrj/AD/n/IrK/aQ8Pm6tZbr/ALaf98V4n+zfql1pevf99/5/3fmrtqRVXCW7HkxvTxStsfpH8UNB/wBF+1f5+7X4XftjWv2r4yfCX/soPh6OT/wZQ1/Qnqkf9veDYrr/AKZV/P3+3VD/AGD4y8Japdf6vS/GWkXEkn9xIrxGZv8AvlafB9e1Wz3VzTiWilTuup/S9d9TXlfiLT+JbX/nrE//AH3/AA16FeXH+qrntQtftX/oyvg8NJwlc+zxNprQ8o0X7Ta3Vrdf9d7f/vhlZf8A0Osr4lXn+q/6axeXXSWdtdf8e3/Prf8A/jj7t3/oIrx/4pal/qv+mX/2Ne5GHNUTPHnPkptM9I+EN59q0urPxIs/9FlrkPgjJ/o3/XWXzK9Q8dQ/6LXNP3cRob0rTw5+CH7aHh37T4X1S1H/ADyn/wDQd1fwMftG6X/whv7S11j/AFd1suP+B8xt/wCg1/olftYaP/xK7r/prX8EP/BSbwv/AGD8ZLDVPK/5az2//fDKy/1r6DEP+HM8jDfbge2fDW8tdU0H7T/n7u7d8v8AD/8AW9qs+IIf9K/55x/J/sf3q4D4I6l/xK4vtf8A10/2/ur/AA//AGPrXqPiq3+y/wClf9NfMkjkr6mm06aOOcbTPDdaX/Sov9b5nm/u/wDY+b5d1ei6pD9qtbD/AK8P+AfJI9eda5J/pX2r/c/1f8H+zXq90hutLsLr/nrFPH/D/Btbb/49/wDq6VFD4mhydrHj95b5/wBK/wDIcfyfJ8v+f/1V9A/A29+1XX2W1l/v/wCfmryLXh/8b/4H8rN/u/drv/hLN9m1SK6tf9Z5v/LT5P8Avn+H7tdeEjy1Y2MnC8WWfjbof/L15Xl/+gf+O/1r4/8Ajp/ySXS7X/nr4og8v/gEMtfod8RtPtdU1S60v/pl9ojk+5s/i/76r4P+NGm/8UHpf/PSLxGn7z/tjL/F/erLNqF1N9ysJPVXOw+Gdza3WmRf2p5X+Vr6u+Fuof6Vz+8/6af+g18T+C7q6z/pX+sr6l+G9x/pWKrLKnK0PG07xsf1rfB/4hXXjP4N6Dd+V5kn9lwRyeX/AH0XbXeada6p/pX9qReXHXhX/BPPVNL1T4Dxfav3n2WV/wD0Jq+tPGXjDQbXS7q6/wCmX/oFfxpxrkjo5ni6M5aKbt6PU/U8jq81CnPukfCXxb8D2uvf8ev/AD9fvJP+BV+jnwQ8B22k+C7a2uJefJSvzR8WfEbS7XS/9F/efvfM/wDHq+0Pht8bNLt/DkC+b/yzH/LSubhHB06M27bo87MLc927H//X/jr/AGutROqftafEXU7r/obb2P8A8B5PJX/x1K+aYf8Aj7l/Gvoz9rjTbrQf2lviNaXX7uT/AITfV5PL/wBh7h5F/u/eVwa+coP+PaWvZirQivL9EeXPVyl5jU61rWfT8ayo+9aFtXfQj1ObEM244/tVUbhPstW7W4reurW1uv8Arn/yzrv5FNPU43PlaGafdf6L9l/7Z/8AfdeR2xNuTbHrGdhru48WvNcNdf8AIUl/7+Vx5hJuML9Drwejlbqer+FbqvafM/0X/wBF/wACf53fdr5+8K3X+lRZ4r2+3k/0X/v5J/f+5/k/X8a9zLqt4I8bHUrTOb1aT/2f/Pf/AIFXB3C4rvNYP+f8/wA64+4hq8VG46WgzT5vX/v3/B/n2r1rSbj/ADs/4F/n/wCsa8ZVv8/5/wA/pXf6bffav8/5+76/41ng52YqsLnZzcf+jP8Af/u/5FcH4j083Vr9m/8AsP8A0Gu2WT/7X/8As/xf15qndQ//AGz/AD/e/wA969GouaLizng7O6PI/hXqx0HxRLpf+r8395H5n3d1fVtxz5V1a/8AXOP+D/e/9CPOf/rfFXiVbnQdei1S2/5ZS+Z/49/nivsTwvff2ppf2q1l/wDZ/v8A97+L/wCJrmySraM8O/ss6syjflq9zmtShtevlf8ALLy4/wDgH3tv3f65rkpF/wCuX+W/D73t+lekapD9l/8Aaf8An5W+793/APXXB3GPtX/bX/Vx/wDxP+9/n19Csrann4efc7n4e3/2XVIv+uv+rj/uJ/s/72P/AK3f/RK/4N5/it/wnn7B9/8ADm6/1ngjxlqOn2/8b/YtVVNUjk/4FcXVyi/9c6/zl9AuPst1/n+D/wAd5/x461/Y9/wbG/GIWvxu8efBG6ll8vxR4Ntdcs7f/lklx4fuvLk+b++8WoZYekR9DWs/fwtSFtrP7n/lcxqO1aE/l9//AAbH9Q3xm037Vpcv/TKviDwPD/Zfjz/tr/8Atf8AjvP5V+i/xEs/tX2q1P8Azykr8/bWH7L4y+0/6vyv8tXXlc+ai4nkZjHlmpH6rfDub7Vpf9l3X/LWL93/AMDr8Q/+CuHhv+y/Al1dWv8Azy8yP/fSv2b+HFx/xIbW6ta+MP8AgqZ8O7XxR+zTrOveV+8tbX7R/wDFVxcN4hU8zgns2d2e0faYGVuiP0C8N61/anhfQdf/AOfrS4Lj/v8ARo3/ALNXSahN/pUX/TWKvnv9mPxFda9+zT8Pteuv3n2rwlpEnmf9dbOJq9+1Bj+6rwMdR9nXnDs2vuZ7OFqc9GMr7pfkjlVm/wCJ9f2v+5J/48rf+zV8r/Gq75/0b/b8yvoZmH9vS3X/AEy/9AX/AOxr5V+Jmofa9e+y/wDLOKX95/wP5q9XBU3zprsebj5/u2ezfB+T7La4/wByvcvFifarWvDfhqv2W1x/0yT/ANBr3XUP9KtK4MbpXUj0MH/B5T8tf2qND+1aFdXX/TKv4Y/+CuXhH7L/AMT61/5ddUST/v7uj/8AZhX9+37QGmfatBuv3X/LJ6/io/4KzeERdeDfEf8Az0itftn/AIDt5n/sle3Ud6EZLozxqKtXku6PzB/Zz1X/AIlcX2r95+6/8c2ru/8AsR7e1fTmtN/ov+lf88v3cez+593avzfNt4r4b/Zv1LNrF/37/wBz7v8AnP8A9evue/a7+yfaj5vmS/8ALOT76/8AfPy+n519Jgql6aMsQvfPEPEEJ+1Z/wBZJ5XmeX/n7q/3q9RkhtbrQdLuv3sn71/M/gTe6p830+X5f6dK4PxEeP8A2p/lv4a63Q1+1eBLX7V/yyv/AC5JP+usZ/8AifzrooKzkvIxk7GJqlv/AKLz5Xmf6vy/43/vMrbf5kVp+BY7X7V/qv8Atpv37P8AP/oXpWZrlndfZf8AVf8AXP8A+K6Vwen/ABI/sr/RdLil1C88ry47e3T59+5v7v3FX14+vFaxqWZg1dM9n8feM7q6+O/g3wJoP+kXl9E8+of9O+nxL+8kk/ko7mvEv2gJLX/hF7D7L/q4vEb/APjkLr/7NXr37Nnw81S18Y6z8WfHkkVxrmpxQ2ccdv8AvYtNsYm3LCsn8TOcFyOOBtzzXz7+05df2Xpdha+b/wAzHe+X/Bv2Ky/+zdaK7n7GdWppduy7Lp82bcsOaMIdEvv6nH+HJvst1/z0/df6vf8A+PV9XeB7/wCy/wClfuv9VXxh4L+yj/P9+vqXw3H9l0uX/rl5nmVzYGf2jTER6H70/sQ/tAaX8OfhNqml6pL+7lukkjkk/wBtfu1D8Wv2u7W6tbq10uX93L/vV+fv7Ncv/CUeFr/S/N8z7kn/AHxXsN58I/tX/LKv548W8BGObOa2nFP9H+R+j8G03UwiT15W0fPXiT9pDxR9q/svS7qKSP8A6aV634J+N3jq203F7deYP4Pnq3b/ALKttql19q+y/wDLWvqDw1+y3/xKY/8ARa/Esyp4lNexeh9BUyujL4on/9D+Qz/goH4w0Hx5+2l8Rte8L+V9jl8Rvbx+X9x5bWGK1uG/4FNE9fJX/LlU2t313r2qXWqXf7y4urqe8uJP70srNIzf8CZjRc/8sf8ArlXtUI2VvKx5tZ3dyrH3rWWHH+f/ANVUFj/CtWz/AMa9ClE4K1TXchjb9a3re79arLZ+tU5IDa11wvFHJ8Rcvv8ASq861P8A4+ov+/dds136VxmuOK4Me1KNzswd02jofDc3+lcV7rp91/ov+f4a+ctDkP2qvb9PvP8ARf8A7Df9/wCX/wDZr08orLkZzZlTs0y/ct2/zv3VzeoJ/n/JrYkk/wA/5FYmoPn/AD/8TXbU+Fnn04WZjxyfZbqun0mT/Sq5Vo/xq5Z3FctGfKzeaumeqW0w7/6v/wBD2f59OPwqzL/n/Py/8C/+tXPaTN/5F2eZ/wDY/wC9+tbC3GP+mn+V/wDHe35e9ezGocTVjzTxtpZurWuu+CXiHFr/AGXdf6yKX7P/AN9r8rUmsQ/arXH/ANm/z15L4fvv7B8URH/lnL+7/wDia8urN0sRCr0eh3wXtKMqfbVH2frC/wD2vy/ub9v3v+BL+P04rze8t/8Av3/7J/F/49/n19Lt7g6ppf2r/tnH/wAA+9u/3f8AIrktQtbUf9c//ZN3yt/d/L86+lrRurnj0/dZz2n/APH1/wBcv8r/ALv+elfud/wRc+Mn/Cm/27/hf4yupfs9ndeI08P3nz/I9v4ghfS1Vv8AYWa6R1GMAr16V+GKrx/7U/2/8/yr6f8Agn4k17QdU/tXQbr7PqlhKmoafcbP9Vdwt5kcn+8kqB+549q0y5KU+SWz0+8zxt1HmXQ/1avFEf2rU5bX/lp5tfFvxU8P/wBg699q/wCesv8Ayz/u/Lu+X/8AVXvfw1+JWl/GTwv4X+LWg/vLPxR4c07xBZ/7moWqXCr/AMBV8fhVP41aH9q0uK6/55f5/wDHq5cHL2VRU5HJjoqcOZHqnwJn/tTwbFUn7SXhf/hPf2ffFHhf/lpLo08ccf8At+Sdtc7+zvdf8SH/ALZf5/Ovb/Hkf2XS7q6/5Zy2rxyf98tXmSk4Y1OOjTT/ABPQpQU8I0+qsfMf/BP3Vjqn7Efwvuv+eXhLTrOT/t3j+zt/48lfW+uSfZbaI18H/wDBNO8+0/sg6Da/8+Gs69p8f+5aaxdRxr/3woFfduvc2v8A0zirTO6fLmFZf3pfmLKJ82CpP+6vyPPdUX/iqLX/AKa/u/8Avvcv/s2a+KvFDXVrql0f9ZJ/rK+qdavrq18UaXdf8s/N/wDQGVq+aPFC/avFF19l/wBZFK9vJ/wFm216mBi46+R5+Od/vPof4f8AFrFdf89Yk/8AQa9aF9ngfrXiHwx1S1uubX/ll+7/AO+K9F1a6+y6pFXiYuk/aNHpUKq9mmeLfG7TftWly/8AXJ6/j/8A+CnXhP8A0W/tf+fq1urf/vvP/srV/Zb8SoftWly/9cq/lT/4KdeHf9GlH/TV/wD0H/7GvSpybw00+mp583y4iPnofyNfs06h9kuvsl1+7k83/wCJ/wDZq/SNpfsul/arX955uyT/AGE+8zf+Pen9K/Lv4ayf2D8Rr/TP+eV/P5fyf3JPvf8AfNfpTpbf8SHHm/vP9z5/4ty7dvzNX0OTVbwsZ4unrc4bVo7W183/AFUn/LSTy/4P89a3re8/sv4c3V15Usn+lQSR/Z03v86uv/s/fp/FXH6pcfZbqX/lp/10/wB3/P5V09itr/wrm6/66weX9z7/ANoT/wCvu9z3r0KcryZzVFocfq1nqmv6X9q1SXy7fzf3en2bp/wHzJl27fl7IfxHSuG0Wx/sLU/sv/Hvby/8u9v/AMC+9t+827nJ9a9+8LyfatB+y3X/AFz/AHf8Oz+L/d+b/drg9c0z+y7r7V/zyl/eSb0+5/e+ZaqcW0pIy8j6i+Dc3+t/6axf+gf+y/zr4G/bis/svijRrX/p61G4/wC+9lfZnwpvs/8ATOOX955cm9Hb+7uVvur82efm+q18i/txQ48ZaDdXUvmeb9t8zy/96KujM4uWDsFD3aljwr4byXV1/wAsv+udfXtjdf8AEr/7ZeXHXyR4IurW1/0q1i8v/rp/c/ir6Es7j/ReP9X5Xmf/ABNeZhqnKrHbVfU+8/2MdctbXXvstz/y1/d/+O1+wHhfS9Buq/Cv9mvVv7L1S1uv9X/pUHmf8Dav3p8G29fivjVSang66W8Wvud/1P0Xw5leOIpvo0/vX/APf/CfgzQf8/8A6q+mfCvgfS/sZrxXwfHX034Yk/0Tjmvx7CvmeqPssVo7H//R/hXVSLrNPmP+lYqZf+Pk/hVPJ+1Zr6ClGzPHlIv+X/n/ACafatirNUYf+Puu9o5E7nSQyHP+f730q9JD/mP7lYkHX/W/9s60o2H/AFzrppzOSrHqc3fRn/P/AOuuM1Rv8K7/AFRv8K4PU+orzMdGzvc9XBuyGaHJ6f5/SvXdNuscf9s68Y0Vv9YR6V6Tp81PK6nQnHwudysmLX/0ZJWbNj/P+xSW7f6L/wCRPuf+zf8AAf8APd8v+f8Ax2vec7o8f4WZEkdMWT8as3H+f/2f7tZT/drkatob09rnbaXcf/az/wDtV0kL/wCf8/5PPtXAabcV1Vvef5/3P89P8K76FW8UmctWGptXi/6L/wBM/wDvj/x38q8L8ZWf2W6+0j/llLXtrTf5/wA/5/KvOvE1vm1pZnT5qfmaZfNRndnunwt8Qf2ppcWf+WsSeX/vp8rf1rttat/8/wC/8zfN9315+nSvmT4P64dLupdL/wCeX7yP/df5W/zg19bahZ2t1a/avN8v915f7tP4/vL6Mv8A6F/OvVy2uqtCMnucWNo8lVo8oaH/AK6//Ef+zfh/9bHrHw31D7Lqn/TP/Pzf7X5cn17ec3EP+f8AgPzfN/tN/tf/AFuh8Mt9m1SL/rr5n+4n97t/T9K6aMrSuYTd4s/0R/8Agir8WP8AhaH7Efg3S7qWKS88JX+o+E7jy/4IrSY3FrG33vu2lxB7f8Br9dPGll9q0rNfy9f8G3PxG+1WvxG+Et1+78qXS/FlnH/feWN7G6b/AICsVsG4/nx/U6y/arWjNko4jnj1V/vOLDxvBxkcl8LrH+y7mW1r3jxtb/2p4Xl/69X/APQa830Gx+y161dQ/atL+yf89Yq8DEzvWU33PVwtP904Lax+bn/BMnUvsv7PuqWt1+7+wePPEsf+5/pjTf8As/61+lmr6LqmvWv2bTIvM/dfvPL2fI/3l+9t+96D1r8tf2EdL1TQdL+LXwv1T93caN8UNU8v/bivbOyuo22/3WLuPwr9VfCnifS7W1ittTlls5P+PiOTyWaKXevzLuXOGRl6HtjbnnHVxe6lPFzrU43bd/k0mjLhpQnh406jsrfqz5D8bahqlrdWv7r/AI9ZXt5I/uOny/8Asu2vBvGU11oPjK/1T/lnLdPJ/wB9t8tfTXxWurXVNeutUtf3cd1fp5f/AHzt/wCA7uteRfETRf7Uuv8AtlBJ/wB9xrXt4Gf7uMmrXWv4HjZhH3pJa2ehm/AbUv8AW/av+frzK+jfFGP+PqvnL4Q2v2S6l/55+b+8r6K1ZvtNedjl+9Z14N/uTldYvPtWl/8AbKv5vP8AgqJoo/sG6/66pJ/6Ev8A7NX9EWpN9l/0Wvwu/wCClem/avC9/wD9cvM/8erfDwTp1E+xz4iXvwlfqfweeIJP7B/aC1T/AJ5/akk/76jRv4f9r/Pr+h3hO6/4lkV1df6zyv8Alp8/95tvy7f4lr8/fjZb/wBmftBS/wDTWOCT/wAd2/3v9n2r7n+Ht9/xIYv+Wn7pI/3e9Nnzfe3f8BwvP+FduQ1Pddzqx8dSh4ib7J5v/LT/AJaf+hfK33tv+fw6TwfJ9q8G39r/ALn7zy/+mybW3NtrlfEi/wCt+y/9dJPL/wDsv9nG6tXwnHa/8IbdWt1F5n7pI/4/+eiNtba38zzzxXuUH755snoHhi9uv3trbf6R5X7uS4k+SKL5vu7vm+b2GT/ewtaOoG1+1RXVz/pFx/yzk2bYov4m2x/N/wB9kk/TpU/2X7Vaf6LF5dv/AMs/k+T/AICq/Lt2t2qGGH/RYh/q5P8Aln8n9z/vpf4vm+veuyK0sYTl1O5+H83/ABNPst1+8/65/wCf9qvlr9ty6tf+E80G0tf3f7q6k/2P9Yir/wACbaa+n/CMl1a69F9q/d/9NPv/AHPu/KtfEP7ZGpfa/jda6X/q/stgnl+Z/wBNpH/9lUUszqcuEt3Y8NHmmcl4V/7+Sf8Asle2K3/Er/56fc/4AleFeD7O6/56+ZXrSXl19l+y141GXU7qutj6l+Gc32W0tbr/AKa/6yv3++Gt99q0uwuv+etqkn/jtfzu+A5j9ltf3v8ArZa/eP8AZzvv7U+HOl3X/TLy/wDvhttfAeM+E58qoVl9iX5o+x8O6vLjakH9qP5M+8/CdxX0p4buMWlfLnhMmvqHwzD/AKJX834dn6fiYK+x/9L+GN2/1t3WbD/x91cum/0X/rrVKHpX0UPiPFnsb9VpI8f+06nh+9Uqx/hXctkefKVia1bNWX+9WbVxofWtYMn2ZQvI/wDP+TXE6sorsLzrXJal0rz8c7noYYxdKbF1mu4s5K4DTv8Aj6/GuttZP8/5FcmAnypep2YqnujvLO4rY3tXDW93XSWs3+f7le5Rq3VzwqkbMvz9/wDP+9WPMnatiPvWVd9D9a1q7CjKzsQ28ldPb3H+qJrj627O4/z/AJ/z+uc6ErMqpG52cc3+f9/+GsfWIf8ARasRyf6L/n5//sf6/ql5/wAev416k53jY5IvVHkMF1/YOvRXX+r/AOen/Aq+3vC+pfatL+y/9+4/9v8Aqrbvf9a+JPEVnXv/AMHPEX2q1iN1/wAsv3f+V/i/z+PLklfkrTpPZ6nTmdLnpxqHpt1/ov8Ayy//AGP/AB1vfvT9Pj/0r/yJ/wAAf/P410mpRdx/sSR/+zfLu+b5u3+Tgxx/6V/ouP8AP/xP+c19TPc8O9z+iv8A4N//AIqf8IH+3hoOhapLLHH4t0HV/C/l/wADXCQrqULN8v3t9jsUnHMnvX91dv8A8+v/AEy/d1/mRfsR/Fr/AIU3+0F4I+KFrdfZ4/Dni3S9UvJP7lvFdJ9q3Lu/it96Nz3PXFf6aMM3/Pt/10jk/vo9PNI3hTn5W+5/8E5qbtKRvWbf6N/n+Cu/0mQ/Za4XSe/4112gyf6L1r5fEq6uephW+58Q/Btv7L/a9+N2gj/V3X/CL6xH/v3FrcWrf+kor7XhvPtWl/8AbKvh/wAP3X9l/wDBQ7xbpf8A0Gfhppd5/vvpWoXEbf8AfK3Qr7P0+b/Svsv/AGz/AO+K9nNl71Ob6xj+Vv0POy2Xuyj/AHpL8WzxDxha/wCiy6Vdf6vzUkjk/wBxlrxn4nSXWl2ul3drL/y6p/q/49rOv/oKivpnxhY/6NL/ANcn8v8A75r5y+KGf7BsP+ef7+P/AL4ZW/8AZ69DBTul8zjxas5f11Qz4U6ta3V1L9q/d/vf/Q/utXvFzcf6L/qv+mdfM3w9X7L/ANc5ZfM/3d/y17SmqfZbqW1/6a+ZH5n/AI9XFjafvuw8PP3EU/EzAV+LH/BQCP8A4o2//wCvWev2k8STfatL/wC2Vfi9+3Y+NBv8f8+s/wD6DWuD+GXoTipaxXmfwc/tVW50v47xXX/PW1h/9GS/7NfVXwvurq60GL/WyebEn+wjp/Dt/ibLdjk9a+Z/2zo/svxasLr/AKZeX/3xJ/8AZV738Hbr/iQxfZf3n7qOSOOTc+//AGdvH9c/nSyGdmenjo6NnbeIktfssv2X/tp5fyJv/wDitv8AWtLT2+y+ApbW1/d+bdWvmf39nlu3+z/dz6/nVTxZzbf/ALf393zKv93734/rTriL+y/BsX/X+kfmff8A+Wcv/wCrrxgdMcfTx0m2eQ3aNjVs9S/0XH+5HJJJ/wDtfXb0rb1Sf7L/AKVa/wCf/Qd27gdK4PR7G6+1f8sv/i/9rb91fuiu8vmtf7Llx5XmS/5/zmu6nfldzB7sv+GdQ/tS6tbXzfM/e/6v+DZu3fL93b36V+dH7T+of29+0Zr1r/z6ywWf/fEKt/6E9faXge+/4qmL/rqn8Hybk/8Aifc1+ffx3P2r9oLxZdf8tP7Yf/Wf9c0ryM7rt0acf736M68DTtKfkv1Op8IrdWnlD/v3/wDFV6c+pfarqK1/7Z/7myvHNBuLq1tf9b5ddn4fvrW7u/8ASq5KVSySNp0j7D8F/ZbX7L9l/wBX5tfuR+yPefavAcVqIvL8q6eP/vv5q/CvwPH9qu4rr/V1+yX7EusY+36Xdf8ATC4j/wDQa8fxFwjq5BiNPhs/uZ63B1fkzWj53R+q3hGP/Vf5/rX1T4XUiz4r5o8Iyc/5/wAK+mvDk1r9kr+TsOftmLhrqf/T/hX1BseV7RVCn3qZdSfarmmR9692E9TyGzbs5KvwtWRZ9a0VXsK9GGxw1PiaLk3f8aZHJ/n/ACKFbHIpj/drqOaUbENw/rXH6g/+f8iunvG7VzE/avOxbuelhV1OYsf+PmunST0/L/Irlrb/AI+h+NdGn3q8ul1O+pqzVhkrp7RvT/P+f8+/JRv61vW8levhpHm14WOtt5P8/wCRVO6X/n1P/XSprWT/AD/kVHN92vSUbo4OX3jn5mxVmxn9f8/5/wA+1C4k/wA/5FMtZK5E7M6+W60O/tZqnupP8/5H+fzrGtWxVxpPwrvpyurXODkszmNat6r/AA51b+y/E/2X/lnL/wChVtXkf2qvNb1/st1Fc/8APOXzK8/Ez9nVjVXRnpUUqkHB9T9E4fsuqaXFj/nr5f7v/b/+J6duvesRYfsx/wDIf/A0/wB3d8u6qHw38QWuqaXFa/8APWL/AOy/i/u10N5H3/8AIn+597/Pv7191CalFTR8tycraZ3/AIGuPtVr9l/5Zy/u/wDY2Ou3/gX3u/t6Gv8AS/8A2H/iVdfGT9kH4X/FDVPK+2az4D0iTVPL+59titUhutv0uEkFf5kvhOT/AEr7La/9s4/+A/721t3Tvmv9Aj/gg742/wCE8/4J46NoPm+ZceF9e1vQ5P8AYSWb+0o1/wCApdgYroxWuFb7O/53Ofk/eI/aTRWxxWrpd99l1SW1rB0lv+/lP1j/AETXorr/AJ618xKN5M7oy5Ypo+KvGs39l/8ABSLwbdf8s9U+H2vaX/vvFcWl0v8A6KP519zwz/8AE0ltf+mtfAHx8vvs37ZHwR1S1/1l1f69pcn/AAPRb2bb/wB9Q19vR6t9p16X/gH/AKCte1jqbdLDt/y/k2eXgZJTrL+9+aQ6+b7Vay2tfKXxCuvsvg21uv8Ap/eP/vuNf/iP0r6cutS+y6p/z0jl/wBZ/wB9V87eNrO11TwvL9l/efZdUj/dyf7sq1eAbQse7pxT7mT4Ot7X/j1tf9X5v/ofzU/4lahdaZ5V1a/89as+A/8An6/z92uY+Lmof8SuWravWMIpRotm7ofiW117Qf8App5VflV+21bf8SC6/wCvWf8A9Br7Y+HOsA+ba/8ALPyv8/8AAa+Qv2toftVrL/01tZ//AEXW1GklKUUc1WtzRiz+EX9uqz+y+PNLuv8Ar6j/APHkruvgTqn/ABK4v+uX+/8AcZm+bd/C341mf8FDofsviiwH/PK6f/x+P/7GuR+Busf6LF/wD/V/wP8AN/F8v3umc/71ebk07VLH0eLj7qPp3xNDz/2y/eSb/wCD5dv97+eeOtauqKP+ENsPsv7z/Sn8z/gEK/w/e2/TPbrVbXk/0WL/AIH9o/v/AMK/xf8A160/FFr/AMUbpZ/6a3Ukf3/uIsC//Wb/APVX1lKOraPCnLY5rTdQtf7U/wCWv/ffyfOqr/Du/TP/AHz19N8Rab9q8L/arX93+9/1f/s33q+fI+P9K/56/wDLP+P/AHd25l2/n9TX0/4bjurnwvL9q/5ZS/8Ajn+7835c/wAq7MNLmTTMakbHg/gWK6/tX/Vf9c5JH27fmZf19B2r4H+Odx9q+O/ic+b11h//AByNN361+nug6Da2uvfZf3skcV08kcn3Pk8xmj/4F8wr8oPi1qX2r48eKLof9B66/wDHJGX/ANlrwM+9ynTT/m/Q9PL1fn9P1N7Tbr/Rf+2VbHh26/0rHm+X/wBM6yrXP9lxXQqza332W6rlg7NFz2PtvwDqH2vyrX/V1+pv7Jurf2Xr0v2X/n1/ef8AAGVq/G34d3H+lRf8s/Nr9XP2f7y1tbr/AEX/AFnlPHH/AN816OaQVbK8VTa3hL8jPLpunjKM1vzL8z9nvBvjivpvw944H2Tmvy/8H69qlp/yyr6h8NeKrr7J/qvyr+KouPRn9C1FN7o//9T+EhmzyaSimp92vZSueXUNizat6Md/wrBs463rde9ezQ+E86tLVhH3qGRf0q1VKaT/AD/kVpKVjmjG5m3S5rnrrvW9dNmsG4f1rz8Sz0sMcn/y810Efeudm/4+63439a8ylo2d8lsX4W7VsW7+lY8XatKNv1rsoOzOatsdnp7f5/z/AJ/rNcR+lZVvNWwzba9yM9DyJqzucfcLmmx96sTRj97j/nq//oX1qGNf8/8A7NedL4rnVB6Gxayf5/yK2/OFc9B7f5/z7VpRt+tdsJswqa6lmZO1cBrUFd5XN6pHWeMjzQNMJK0j0v4Ga4f+QX/zyl/8c/z/AJ619V6tD9q8r91/rf8A2T/2Vv1r8/fBOrf2D4oi/wCecv7v/wCJr780u4GqaX/2y8z/AL4Zdvyr/e+nPH4e9kGJ9pRUH00PKzily1ebvqaWh8XWP+2n91/++f6HPav7MP8Ag2r+I32rwd8Vfhf/ANAu/wBB8UR/7b6nDd2dx/3ytjB/30K/jM0+T/P9z/4n8h+HNf0mf8G5vxI/sH9r7XvAf+rt/EfgO98v/r40+6tbiP5f+uTSlfx9a+nj71GrHuvyaZ5FSTvGXmf22WcNrdf6VV3VrP7VbRf89IqpaPIP/Iv+e1dDeP3r42cmp2PTpxTgfmh+0tN9l/aM+Bmqf88vG97b/wDgRot9D/49vr7ek+y/apbr/V/ck/8AHVr45/bO0E/8J58JfFFt/q7X4l6XHJ/v3avbr+bOBX2GJv8ASv8Aiaf6zykr6fFWlh8O0+j/ADPCo6VaqfdfkQzyf6V/pVeM65/yAb//AKZXX/ff7x//AIqvV7prW6uef+2deb+JtJ+1aXqn73/lr/7WWowz3T8vzLxEuxzHhOG60vS68i+Ll4P+PWvY9Ub7LpcX/PTyq+e/iJN9q/79f+y1rQi5T5jhrytHlPKNF1D+y/8Atr/+1Xgn7QV59q0vP/TJ/wD0GvY/7Qtbq1/8iV80/GC8/wCJDL/0yieT/wAdr0LJanntn8UX/BQC8+0+KLr/AKZXSSf+hR15F8E7r/Vf63zP+mf/AI9t2/N91Tz6fSuo/bYuPsvjy6tf+ev/ALK26vK/gxef9cv+2nyf3v8AP+HWvkcrrP2kl5s+4xUPcS8j9B9Qm/4kMX/kSP8Av/3fm+7/AA/j/LS8USf8SHQf+ef+leZ5n3N+2Fflb+9tXsf54ribPVP9F+y3X+x5n3v93+633fw/76rqteXGg6Xa/wDLTzbry/4/kdYf4v8AaZcY/h/LH3VJ3ueDOFrep5vIP9K+zf8ATL/ln9z7zfNuXH8WerZ4/u4r37wTJ9l0v/Rf3f7r/WSf7e3+L7v/AOuvE9Ss/wDmKf6v/rn8n+1/47z2/wAK9a8I3l1/YEv7r/pn+7+f5P8AZX+n866cNG0rnJN3R0mnw/8AE+itf3X+tg8yT/fVW+b/AGu3Br8QfEF9/anxG1nVP+frXr24/wB/fcO1ftrp9x9l1SW6uv3f/Lx5n3NiJCN25f8AgNfhTpV99q1SW6/5aSyvJJ/vO27+dfNcUTvKgr9X+h7WUr3atvL9T2uzmP2X7L/6M/gqHcPtOP8AlpT7Rba6/wBK8395XW6NpP2r/ppXPSXM7Gb01PWvAd5/qrr91+6/55//AGVfrX+xneHXviNo2g/8/V0lv5cn+21fk14c0m6tbX/pnX3z+yD4uufC/wAZPDmvXX/Hva6paySf7iSLu/8AHa9es28PWpR3lGS+bTsY4OSjiKU5bKUW/k7n9Qtl+zh9l/5ZV6toHwJ/0T/VV9rR6Xa3VrFqlr/q5Ykkj/4Gu6tOytBtOa/y9dXFxm4ym9D+63TwzSagj//V/hCZs8CnJ0/Goqswr3r2UrnnN2OhtVxV9WxyKoWbVqquOBXtUnoeNW3KbMP8/wCfwqFmxwKt1Xp1CjMuulYt11/Gt64WuevG7VwYpWOzDq5yV5/x9Vt27ZrCuf8Aj4P1Fa8Ldq8ul8Uj0amyNNOtXrdqzqtxtmuhOxjLY6S1bFaqyf5/z/n9K563mrRj717NKd0eTVhqQ9pP+usn/oRpvl/5/wAmoj1/7bP/AOzUifdqTWMbFyOSrm9ayak873/WpjK4nA3KzL6P0qaG4omTtW0pJoyTscBqEft+NfbHwt8Tf2ppdrn/AD/eX/Z9Poa+MNSjr1X4Na79lu5bXzP+WvmR/wDAqjIsR7PEcj2kaZpR56XNbY+zlj+y3X/TOL/ln/c/8d+X5eP/AB2v1c/4JH+Pv+Fc/t9fC/Xrq68u3uten0O4+4iOmq2dxp8a/wC750yFcfpX5YRr9q8q5/e/wfx/+zf5x/F0r6J+A/i7/hA/ij4X8Zf8s9G8R6XrH+x/xL7yG4+Zf+AH/wCvX6ZgI3qKPfT79D4+r8J/pu6X4mtftX/bXy69cvm+1aX9qr4ZXUP+Pr7LL+7l2SR19V+C/FP2rS7W1uv+eSV83jsFyWkjfBYlNuLPnj9p63tde+F9rdXX+s0Hxv4U1iOT/YtNasmkb/d8rO6vpBl+1Xf2W6/55fu//Hq+P/2/tV/4Q34D69r1r/q5YoI/3f8Az1+0RMv/AKDX2Hof2XVPsp/5aSxV2zjbCU6nm/0OVf7xOHWy/NnJX1raWt19luv9Z/yzk/4FXARta/2pqn7395/y0/ufeVvu16v4u0XVLrTJdetbWWSztZfLjuP4HT5fmX+LG5imenHWvKNPW1/tS6/0Xy/Ni8yOT/vlqrBVITpOUJXFi4OE1Fo4bxTN/qrWvn7xlJ/osv8An+le5eLlxdfZf+/dfNnjrUf9Kl/6ZV14eHU8vEbtHiOrSfZf8/7v/oVfL/xS1D/iQ3//AF6vHXvfirUP9F4/1n/2VfJfxM1D/iQ3X/A66K0rRMKUbux/Hb/wUJ07+y/iha3X/LOXZ/4/96vnv4M6l9l1T/tr/n/Pp69vtb/gpRov+lRap/y0ilg/9mr8/wD4c3n2XxR/00/y3+f85+Iy+XLiJep93U1pQ9D9BVuPstr/AMtf44/4PvNt+7u/pj6enoviL/SdK0b7L/zyuv8AV/xvti/9lXH4HpxXlFre/wDErix/rPK/z83+T/OvSPEE11/YOjf63/lvJ/sfI0X3vm/x7dK+/wAI/iPna0bWOf1Ca1urT/pnF/338/8AF/31npzu9eK9W8Dxf8Su/wD9VH+68z95Jsd/ur8v95mZh07fN2Jrxn7R9kuvtVrL/wDYP8qttX+Lb6/989Aa9e8Fw/6LKP8AV/8APST+PY+3/a+br2FdtF3ZyyVil471b+wvAfiPVB5X+i6DeyR/x/Olr/F/wLtxX4daXJ9lr9mf2htTttK+BPic2v7vzLGO0/8AAryo/l577/avxms+n418RxhOSxNKK6J/n/wD6fIIL2M5ef5I9Utbiu88N64LX/j2rzGzkta7TR/+WXT/AD/eow09mmcdaCPqrw7rl1+6+1V9CeB9Y/svVIrr91/10r5m0ea6tLWu80PVbq18r/lp5v8Ay0+//wCO19NRk42lc8mpF9D/AEJv2OfHn/C2v2XvBvjL/WSS6Wlvcf8AXWL5W/8AQa+gq/Lf/gir4sute/Y3/su7/wCYXr17bx/7ku2b/wBnr9QdUuPs7gGv8/eOsrp4XOcZSS0U3b0eq/M/sDhXMJV8vw9ST3ivysf/1v4P6sw9KZsWrMK969unueZUV0bdvJWlH3qhbrir8cde1Td0eLPcZM3aqySen5f5FX5o6oSR/wCf8mlUGo3RmXXSueua6W6XNc9eL3rzsTJXtc9HDHJ3f/H3+FakLdqzbn/j7rUh+7XlQdpSO6fQtR96uRv3P0qnH3q5F2rqINKNv1q/HJ/n/IrOqxG/c/Su6lVSOScHcIzj/v6//oVPaT8Khj6Tf9dqfRGVyORkKttqyrY4NVplzU0adj9aOdA4O1zVjkqaZ+9MjT/H93Vlo67IxurnKcZfKTVTw5qR0LXYrr0k8t/92tq+j9K5W6hrya03CopLdHpQSlCzP0p8G3n2rS5f+Wn7r/np/wCg/wC023qMcetekaWv2nzbX/V+b/yz/wB/+L/gX5civl34E+JPtWl/Zf8AlpF/o8kf99P7zd/y/wAa+n7GD7Ldfav+2n/AP7v+fT8/1jKsUqkYVY+R8Pi6LjJxfQ/0if2d7j/haH7PvgP4t6X/AKvxH4I0TVP9r/S7OKRt33t3zN/OvqG3sbq10uL/AKZfu6/P7/gjn48/4WN/wTe+Gl1df6zS7DUfDf8AwDStSurOH/yDFGa/S9ovstrXLmM2q04Po39xz0IrlTXU+Bv+CkGl6pr37G/ii1tYpZJLW1kvP+/X7z/61fXWk6x9q0vRtU0v/lrpbx/+BEKeW3/166HxF4f0vx34N1TwvqkXmW+qWE9nJH/fSWNl/wDZq8i/Znvv7f8A2ffAeqap/wAfEvhfS/tH/XX7GiyL/vK6nj61rSrc2E9m18Lf4r/gHO4OOI577pfg/wDgn1Ba+LNL17QZf3v2eOK1S3/su4R0uIn2su1lb+HcvXlOrKTu58Dj/wBEupbX/p1/d/7f7uvTtU/49f8AP/Ad1cBNHai7ltf+esX7v9VrysowUaMZqOzO/MMTKpKMpHl3iZc6pzXzZ8RLX/W19P6xD6188ePIh9lr2aD1PExCPhXxxJ9l4r5I+LGof8SCW1/6Zf8AodfW/wARFBus/wDTWvg/41aj/otXjPgZGBjeSPwf/b08M/29oN1/16+Z/wADSvxt8H3H2XXoj/z1/wAt/n/2bFfvh+1Np/8Aalrdf9cq/AmaP+y/GUtr/wA8rp4//HmWviYVLV2z7femkfeeg33+ixXX+s/dJ+7++/8AwJV2/wB3qc/rXrXi6X7LpejWv/Tg/wDsf8tv+Bfz/wBnjoPmbwrq3+ixH/O/7vzL/d/zxnn6E8SS/arXRv8Aplo3/taX/Kjp9OK+8w01ys+dxMXorDJr77Vpf+i+bHH/AM9P9v5f9na1d/4MuP8AW/vf+2cn3/4f4t3+1/nmvOreS6/49f8Atn+8/wDHfvf7vT0x7mu/8O/9sv8Ann/f2J97aq/Lt77s8161KVzjqHlH7X2qfZfgjf2v/P1qllb/AN1vk2zf+yV+VNjN6V+jf7dF59l8B6Npf/PXXnuH/wC2VuV/2f71fmqq45NfmvGGJ/25pdEv1f6n2GRU74XXq2d1D1/GvTfAsd1dapFa2teM2N2K9X8E61/ZeqRXVVldeDktTDMKMktj7G03Rxa+V9q/ef8AoCf7Neo+G9Jtbo/ZbWL/AK6VzfhXUtL17yq+kNF8G/8ALza/9M/3kdfouHwjnaUT5edXl0bP6kf+CJ9v9l/Zp17/ALGiT/0nir9UNW+8Pr/Svya/4Iw33/FB+MvBv/LSLVINQ/4BNCI//Qkr9jJdG+0fN0r+DvF7DTp8R42PmvyR/V/h5Xi8owzT6fqz/9k=" alt="Oscar Eduardo Bolaños Ocampo" class="h-full w-full object-cover object-top" />
+            </div>
+            <div class="mt-3 inline-flex items-center gap-2 rounded-full border border-emerald-500/40 bg-emerald-950/80 px-3 py-1 text-xs font-medium text-emerald-300">
+              <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span data-i18n="heroBadge">Open to Purpose-Driven Roles</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-8 space-y-5 text-center lg:text-left">
+          <div>
+            <p class="font-mono-tech text-xs uppercase tracking-widest text-emerald-400 mb-2" data-i18n="heroLocation">Bogotá D.C., Colombia · Remote & Hybrid</p>
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white">Oscar Eduardo Bolaños Ocampo</h1>
+            <p class="mt-2 text-lg sm:text-xl font-medium text-slate-300" data-i18n="heroRole">Physics Engineer · Senior Data Engineer & Tech Lead · Python & Lakehouse Developer</p>
+          </div>
+
+          <p class="text-sm sm:text-base leading-relaxed text-slate-300 max-w-2xl mx-auto lg:mx-0" data-i18n="heroBio">
+            I bridge mathematical and physical rigor with enterprise-grade data engineering. With 6+ years building 24/7 Python/C++ streaming pipelines, AWS Data Lakehouses (Apache Iceberg, Athena, Kinesis), and leading agile teams, I partner with purpose-driven organizations in energy, climate, science, health, and education.
+          </p>
+
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-1">
+            <a href="https://www.linkedin.com/in/oscar-physics-engineer" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-slate-950 hover:bg-slate-100 transition-colors">
+              <span>LinkedIn</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a href="https://github.com/oscarbit" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white hover:border-emerald-400 hover:text-emerald-300 transition-colors">
+              <span>GitHub (oscarbit)</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <button type="button" id="btnCopyEmailHero" class="inline-flex items-center gap-2 rounded-xl border border-emerald-500/50 bg-emerald-950/60 px-4 py-2.5 text-sm font-semibold text-emerald-200 hover:bg-emerald-900/70 transition-colors">
+              <span>16oscar24@gmail.com</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI Strip -->
+      <div class="relative grid grid-cols-2 md:grid-cols-4 border-t border-slate-800 bg-slate-900/70 divide-y md:divide-y-0 md:divide-x divide-slate-800">
+        <div class="p-4 sm:p-5">
+          <div class="font-mono-tech text-2xl font-bold text-emerald-400">6+ yrs</div>
+          <div class="mt-0.5 text-xs text-slate-400" data-i18n="kpiExp">Production Data & Software</div>
+        </div>
+        <div class="p-4 sm:p-5">
+          <div class="font-mono-tech text-2xl font-bold text-white">AWS / Iceberg</div>
+          <div class="mt-0.5 text-xs text-slate-400" data-i18n="kpiStack">24/7 Streaming & Lakehouses</div>
+        </div>
+        <div class="p-4 sm:p-5">
+          <div class="font-mono-tech text-2xl font-bold text-sky-400">UNAL</div>
+          <div class="mt-0.5 text-xs text-slate-400" data-i18n="kpiDegree">B.S. Physics Engineering</div>
+        </div>
+        <div class="p-4 sm:p-5">
+          <div class="font-mono-tech text-2xl font-bold text-white">ES / EN</div>
+          <div class="mt-0.5 text-xs text-slate-400" data-i18n="kpiLang">Native Spanish · B1+ Technical English</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE SECTION (Expandable Accordion + Category Filters) -->
+    <section id="experience" class="space-y-6">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p class="font-mono-tech text-xs font-semibold uppercase tracking-widest text-emerald-700" data-i18n="expKicker">Career Trajectory (2019 – 2026)</p>
+          <h2 class="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900" data-i18n="expHeading">Interactive Experience Timeline</h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" data-filter="all" class="exp-filter-btn rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white transition-colors" data-i18n="filterAll">All (9)</button>
+          <button type="button" data-filter="data" class="exp-filter-btn rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:border-slate-400 transition-colors" data-i18n="filterData">Data & Cloud</button>
+          <button type="button" data-filter="lead" class="exp-filter-btn rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:border-slate-400 transition-colors" data-i18n="filterLead">Leadership & ERP</button>
+          <button type="button" data-filter="science" class="exp-filter-btn rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:border-slate-400 transition-colors" data-i18n="filterScience">Applied Science</button>
+          <button type="button" id="btnToggleAllExp" class="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-800 hover:bg-emerald-100 transition-colors" data-i18n="btnExpandAll">Expand All</button>
+        </div>
+      </div>
+
+      <div id="experienceList" class="space-y-3"></div>
+    </section>
+
+    <!-- PROJECTS SECTION (Expandable cards) -->
+    <section id="projects" class="space-y-6">
+      <div>
+        <p class="font-mono-tech text-xs font-semibold uppercase tracking-widest text-emerald-700" data-i18n="projKicker">Applied Science & Systems</p>
+        <h2 class="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900" data-i18n="projHeading">Selected Technical Projects</h2>
+      </div>
+      <div id="projectsGrid" class="grid grid-cols-1 gap-5 md:grid-cols-2"></div>
+    </section>
+
+    <!-- SKILLS, EDUCATION & CERTIFICATIONS -->
+    <section id="skills" class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+      <div class="lg:col-span-7 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm space-y-5">
+        <div>
+          <p class="font-mono-tech text-xs font-semibold uppercase tracking-widest text-emerald-700" data-i18n="skillsKicker">Core Engineering Stack</p>
+          <h2 class="mt-1 text-2xl font-extrabold text-slate-900" data-i18n="skillsHeading">Technical Capabilities</h2>
+        </div>
+        <div id="techLogosGrid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2.5 pb-2 border-b border-slate-100"></div>
+        <div id="skillsContainer" class="space-y-4"></div>
+      </div>
+
+      <div class="lg:col-span-5 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm space-y-5">
+        <div>
+          <p class="font-mono-tech text-xs font-semibold uppercase tracking-widest text-emerald-700" data-i18n="eduKicker">Academic & Continuous Learning</p>
+          <h2 class="mt-1 text-2xl font-extrabold text-slate-900" data-i18n="eduHeading">Education & Certifications</h2>
+        </div>
+        <div id="educationContainer" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- AI-AUGMENTED ENGINEERING, KDD/SDD & ANTIGRAVITY -->
+    <section id="ai-engineering" class="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm space-y-8">
+      <div class="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between border-b border-slate-100 pb-6">
+        <div class="max-w-3xl">
+          <p class="font-mono-tech text-xs font-semibold uppercase tracking-widest text-emerald-700" data-i18n="aiKicker">AI-Augmented Engineering · KDD · SDD · Antigravity</p>
+          <h2 class="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900" data-i18n="aiHeading">AI Usage, Good Practices & Amplified Capabilities</h2>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed" data-i18n="aiIntro">
+            I treat AI as an engineering multiplier governed by strict verification—never a blind code generator. Using Google Antigravity, Gemini, Spec-Driven Development (SDD), and Knowledge-Driven Development (KDD), I combine rapid agentic execution with rigorous human-in-the-loop architecture and security auditing.
+          </p>
+        </div>
+        <div class="inline-flex items-center gap-2 self-start rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1.5 font-mono-tech text-xs font-semibold text-emerald-800">
+          <span class="h-2 w-2 rounded-full bg-emerald-600"></span>
+          <span data-i18n="aiBadge">Human-in-the-Loop Verified</span>
+        </div>
+      </div>
+
+      <!-- 4 Methodological Pillars -->
+      <div>
+        <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-3" data-i18n="aiPillarsTitle">Methodologies & Antigravity Actions</h3>
+        <div id="aiPillarsGrid" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"></div>
+      </div>
+
+      <!-- Governance & Good Practices + AI-Enforced Capabilities Resume -->
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 pt-2">
+        <div class="lg:col-span-6 rounded-2xl bg-slate-50 border border-slate-200 p-5 space-y-3">
+          <h3 class="text-base font-bold text-slate-900" data-i18n="aiGovTitle">Verified Good Practices & Security Auditing</h3>
+          <ul id="aiGovList" class="space-y-2.5 text-sm text-slate-700 leading-relaxed list-disc pl-5"></ul>
+        </div>
+        <div class="lg:col-span-6 rounded-2xl bg-slate-950 text-white p-5 space-y-3">
+          <h3 class="text-base font-bold text-emerald-400" data-i18n="aiCapTitle">Capabilities Enforced by AI (Executive Summary)</h3>
+          <div id="aiCapGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE CONWAY'S GAME OF LIFE -->
+    <section id="life" class="overflow-hidden rounded-3xl border border-slate-800 bg-slate-950 text-white shadow-xl">
+      <div class="p-6 sm:p-8 border-b border-slate-800 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+        <div class="max-w-2xl">
+          <p class="font-mono-tech text-xs uppercase tracking-widest text-emerald-400" data-i18n="lifeKicker">Interactive Mathematical Sandbox</p>
+          <h2 class="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight" data-i18n="lifeHeading">Conway's Game of Life</h2>
+          <p class="mt-2 text-sm text-slate-300 leading-relaxed" data-i18n="lifeDesc">
+            Created by mathematician John Horton Conway in 1970, this cellular automaton demonstrates how four simple local rules produce emergent complexity—much like physical systems and distributed data pipelines. Click or drag on the grid to draw living cells, or load a classic pattern.
+          </p>
+        </div>
+        <div class="flex items-center gap-4 font-mono-tech text-xs">
+          <div class="rounded-xl border border-slate-800 bg-slate-900 px-3.5 py-2">
+            <span class="text-slate-400 block" data-i18n="lifeGenLabel">Generation</span>
+            <span id="lifeGen" class="text-lg font-bold text-emerald-400">0</span>
+          </div>
+          <div class="rounded-xl border border-slate-800 bg-slate-900 px-3.5 py-2">
+            <span class="text-slate-400 block" data-i18n="lifePopLabel">Living Cells</span>
+            <span id="lifePop" class="text-lg font-bold text-sky-400">0</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-4 sm:p-6 space-y-4">
+        <!-- Toolbar -->
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="btnLifePlay" class="rounded-lg bg-emerald-600 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-500 transition-colors" data-i18n="lifePause">Pause</button>
+            <button type="button" id="btnLifeStep" class="rounded-lg border border-slate-700 bg-slate-900 px-3.5 py-2 text-xs font-semibold text-slate-200 hover:border-slate-500 transition-colors" data-i18n="lifeStep">Step</button>
+            <button type="button" id="btnLifeRandom" class="rounded-lg border border-slate-700 bg-slate-900 px-3.5 py-2 text-xs font-semibold text-slate-200 hover:border-slate-500 transition-colors" data-i18n="lifeRandom">Randomize</button>
+            <button type="button" id="btnLifeClear" class="rounded-lg border border-slate-700 bg-slate-900 px-3.5 py-2 text-xs font-semibold text-slate-200 hover:border-rose-500 hover:text-rose-300 transition-colors" data-i18n="lifeClear">Clear</button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 text-xs">
+            <label class="flex items-center gap-2 text-slate-300">
+              <span data-i18n="lifePresetLabel">Pattern:</span>
+              <select id="selectLifePreset" class="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs font-medium text-white focus:border-emerald-400 focus:outline-none">
+                <option value="gosper">Gosper Glider Gun</option>
+                <option value="pulsar">Pulsar</option>
+                <option value="glider">Glider Fleet</option>
+                <option value="rpentomino">R-Pentomino</option>
+              </select>
+            </label>
+            <label class="flex items-center gap-2 text-slate-300">
+              <span data-i18n="lifeSpeedLabel">Speed:</span>
+              <input id="rangeLifeSpeed" type="range" min="2" max="20" value="10" class="w-24 accent-emerald-500" />
+            </label>
+          </div>
+        </div>
+
+        <!-- Canvas Container -->
+        <div id="lifeContainer" class="relative w-full overflow-hidden rounded-2xl border border-slate-800 bg-slate-900">
+          <canvas id="lifeCanvas" class="block w-full h-72 sm:h-80"></canvas>
+        </div>
+        <p class="text-xs text-slate-400 font-mono-tech" data-i18n="lifeHint">Tip: Click or drag anywhere on the grid to toggle cells. Rules: B3/S23 (toroidal wrap).</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white py-8">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 text-xs text-slate-500 sm:flex-row sm:px-6">
+      <div>© 2026 Oscar Eduardo Bolaños Ocampo · Bogotá, Colombia</div>
+      <div class="flex items-center gap-4">
+        <a href="https://www.linkedin.com/in/oscar-physics-engineer" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-700">LinkedIn</a>
+        <a href="https://github.com/oscarbit" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-700">GitHub</a>
+        <a href="mailto:16oscar24@gmail.com" class="hover:text-emerald-700">16oscar24@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const i18n = {
+        en: {
+          navSubtitle: "Physics & Data Engineer",
+          navExperience: "Experience",
+          navProjects: "Projects",
+          navSkills: "Skills & Edu",
+          navLife: "Game of Life",
+          btnContact: "Copy Email",
+          heroBadge: "Open to Purpose-Driven Roles",
+          heroLocation: "Bogotá D.C., Colombia · Remote & Hybrid",
+          heroRole: "Physics Engineer · Senior Data Engineer & Tech Lead · Python & Lakehouse Developer",
+          heroBio: "I bridge mathematical and physical rigor with enterprise-grade data engineering. With 6+ years building 24/7 Python/C++ streaming pipelines, AWS Data Lakehouses (Apache Iceberg, Athena, Kinesis), and leading agile teams, I partner with purpose-driven organizations in energy, climate, science, health, and education.",
+          kpiExp: "Production Data & Software",
+          kpiStack: "24/7 Streaming & Lakehouses",
+          kpiDegree: "B.S. Physics Engineering",
+          kpiLang: "Native Spanish · B1+ Technical English",
+          expKicker: "Career Trajectory (2019 – 2026)",
+          expHeading: "Interactive Experience Timeline",
+          filterAll: "All (9)",
+          filterData: "Data & Cloud",
+          filterLead: "Leadership & ERP",
+          filterScience: "Applied Science",
+          btnExpandAll: "Expand All",
+          btnCollapseAll: "Collapse All",
+          projKicker: "Applied Science & Systems",
+          projHeading: "Selected Technical Projects",
+          projExpand: "View Architecture & Details",
+          projCollapse: "Hide Details",
+          skillsKicker: "Core Engineering Stack",
+          skillsHeading: "Technical Capabilities",
+          eduKicker: "Academic & Continuous Learning",
+          eduHeading: "Education & Certifications",
+          lifeKicker: "Interactive Mathematical Sandbox",
+          lifeHeading: "Conway's Game of Life",
+          lifeDesc: "Created by mathematician John Horton Conway in 1970, this cellular automaton demonstrates how four simple local rules produce emergent complexity—much like physical systems and distributed data pipelines. Click or drag on the grid to draw living cells, or load a classic pattern.",
+          lifeGenLabel: "Generation",
+          lifePopLabel: "Living Cells",
+          lifePlay: "Play",
+          lifePause: "Pause",
+          lifeStep: "Step",
+          lifeRandom: "Randomize",
+          lifeClear: "Clear",
+          lifePresetLabel: "Pattern:",
+          lifeSpeedLabel: "Speed:",
+          lifeHint: "Tip: Click or drag anywhere on the grid to toggle cells. Rules: B3/S23 (toroidal wrap).",
+          navAi: "AI & Antigravity",
+          aiKicker: "AI-Augmented Engineering · KDD · SDD · Antigravity",
+          aiHeading: "AI Usage, Good Practices & Amplified Capabilities",
+          aiIntro: "I treat AI as an engineering multiplier governed by strict verification—never a blind code generator. Using Google Antigravity, Gemini, Spec-Driven Development (SDD), and Knowledge-Driven Development (KDD), I combine rapid agentic execution with rigorous human-in-the-loop architecture and security auditing.",
+          aiBadge: "Human-in-the-Loop Verified",
+          aiPillarsTitle: "Methodologies & Antigravity Actions",
+          aiGovTitle: "Verified Good Practices & Security Auditing",
+          aiCapTitle: "Capabilities Enforced by AI (Executive Summary)",
+          copiedEmail: "Copied 16oscar24@gmail.com to clipboard"
+        },
+        es: {
+          navSubtitle: "Ingeniero Físico y de Datos",
+          navExperience: "Experiencia",
+          navProjects: "Proyectos",
+          navSkills: "Habilidades y Edu",
+          navLife: "Juego de la Vida",
+          btnContact: "Copiar Correo",
+          heroBadge: "Disponible para Roles con Propósito",
+          heroLocation: "Bogotá D.C., Colombia · Remoto e Híbrido",
+          heroRole: "Ingeniero Físico · Senior Data Engineer & Tech Lead · Python & Lakehouse",
+          heroBio: "Uno el rigor matemático y físico con la ingeniería de datos empresarial. Con más de 6 años construyendo pipelines 24/7 en Python/C++, Data Lakehouses en AWS (Apache Iceberg, Athena, Kinesis) y liderando equipos ágiles, busco aportar en organizaciones con propósito en energía, clima, ciencia, salud y educación.",
+          kpiExp: "Datos y Software en Producción",
+          kpiStack: "Streaming 24/7 y Lakehouses",
+          kpiDegree: "Ingeniería Física (UNAL)",
+          kpiLang: "Español Nativo · Inglés Técnico B1+",
+          expKicker: "Trayectoria Profesional (2019 – 2026)",
+          expHeading: "Línea de Tiempo Interactiva",
+          filterAll: "Todos (9)",
+          filterData: "Datos y Nube",
+          filterLead: "Liderazgo y ERP",
+          filterScience: "Ciencia Aplicada",
+          btnExpandAll: "Expandir Todo",
+          btnCollapseAll: "Contraer Todo",
+          projKicker: "Ciencia Aplicada y Sistemas",
+          projHeading: "Proyectos Técnicos Destacados",
+          projExpand: "Ver Arquitectura y Detalles",
+          projCollapse: "Ocultar Detalles",
+          skillsKicker: "Stack de Ingeniería",
+          skillsHeading: "Capacidades Técnicas",
+          eduKicker: "Formación y Aprendizaje Continuo",
+          eduHeading: "Educación y Certificaciones",
+          lifeKicker: "Laboratorio Matemático Interactivo",
+          lifeHeading: "El Juego de la Vida de Conway",
+          lifeDesc: "Creado por el matemático John Horton Conway en 1970, este autómata celular muestra cómo cuatro reglas locales simples generan complejidad emergente, igual que los sistemas físicos y los pipelines distribuidos. Haz clic o arrastra sobre la cuadrícula para dibujar células vivas o carga un patrón clásico.",
+          lifeGenLabel: "Generación",
+          lifePopLabel: "Células Vivas",
+          lifePlay: "Iniciar",
+          lifePause: "Pausar",
+          lifeStep: "Paso",
+          lifeRandom: "Aleatorio",
+          lifeClear: "Limpiar",
+          lifePresetLabel: "Patrón:",
+          lifeSpeedLabel: "Velocidad:",
+          lifeHint: "Tip: Haz clic o arrastra en la cuadrícula para activar/desactivar células. Reglas: B3/S23.",
+          navAi: "IA y Antigravity",
+          aiKicker: "Ingeniería Aumentada con IA · KDD · SDD · Antigravity",
+          aiHeading: "Uso de IA, Buenas Prácticas y Capacidades Potenciadas",
+          aiIntro: "Uso la IA como multiplicador de ingeniería bajo verificación estricta, nunca como generador ciego. Combinando Google Antigravity, Gemini, Spec-Driven Development (SDD) y Knowledge-Driven Development (KDD), uno ejecución agéntica veloz con auditoría humana de arquitectura y seguridad.",
+          aiBadge: "Verificación Human-in-the-Loop",
+          aiPillarsTitle: "Metodologías y Acciones en Antigravity",
+          aiGovTitle: "Buenas Prácticas Verificadas y Auditoría de Seguridad",
+          aiCapTitle: "Resumen de Capacidades Potenciadas por IA",
+          copiedEmail: "Correo 16oscar24@gmail.com copiado al portapapeles"
+        }
+      };
+
+      const experiences = [
+        {
+          id: "trademate",
+          category: "data",
+          company: "TradeMate",
+          dates: "09/2025 – 05/2026",
+          location: { en: "Remote · Contract", es: "Remoto · Contrato" },
+          role: { en: "Data Engineer", es: "Ingeniero de Datos (Data Engineer)" },
+          summary: {
+            en: "24/7 high-performance streaming pipelines (Python/C++) into AWS Kinesis & Apache Iceberg Lakehouse.",
+            es: "Pipelines streaming 24/7 de alto rendimiento (Python/C++) hacia AWS Kinesis y Lakehouse en Apache Iceberg."
+          },
+          bullets: {
+            en: [
+              "Architected and maintained high-performance data pipelines and integrations using C++ and Python (WebSockets to AWS Kinesis).",
+              "Managed and optimized the corporate Data Lake on AWS using Apache Iceberg table formats for ACID compliance, scalability, and Amazon Athena query performance.",
+              "Implemented Medallion frameworks with PySpark and Databricks, strict data quality checks, and Git CI/CD workflows alongside quantitative analysts."
+            ],
+            es: [
+              "Arquitecté y mantuve pipelines de datos de alto rendimiento en C++ y Python (WebSockets hacia AWS Kinesis) conectando fuentes internas y externas.",
+              "Optimicé el Data Lake corporativo en AWS implementando Apache Iceberg (cumplimiento ACID, escalabilidad y rendimiento en Amazon Athena).",
+              "Implementé arquitecturas Medallón con PySpark y Databricks, controles estrictos de calidad de datos y flujos CI/CD junto a analistas cuantitativos."
+            ]
+          },
+          tags: ["Python", "C++", "AWS Kinesis", "Apache Iceberg", "Athena", "PySpark", "Databricks", "SQL"]
+        },
+        {
+          id: "cdtec",
+          category: "science",
+          company: "CDTEC gem Lab",
+          dates: "11/2025 – 05/2026",
+          location: { en: "Colombia · Remote Contract", es: "Colombia · Contrato Remoto" },
+          role: { en: "Technical Consultant & Platform Engineer", es: "Consultor Técnico e Ingeniero de Plataforma" },
+          summary: {
+            en: "Core digital platform (Moodle/Odoo 18), gemological data QA protocols, and FTIR ML modeling.",
+            es: "Plataforma digital (Moodle/Odoo 18), protocolos de calidad de datos gemológicos y modelo ML sobre FTIR."
+          },
+          bullets: {
+            en: [
+              "Led technical design and structural advancement of the core digital platform (Moodle/Odoo 18) and scalable operational workflows.",
+              "Built a Python machine learning model on FTIR spectroscopy data to predict emerald geographic origin.",
+              "Engineered technical reporting frameworks and QA protocols bridging scientific standards with software implementation."
+            ],
+            es: [
+              "Lideré el diseño técnico de la plataforma digital (Moodle/Odoo 18) y flujos operativos escalables.",
+              "Desarrollé un modelo de machine learning en Python sobre datos de espectroscopía FTIR para predecir origen de esmeraldas.",
+              "Diseñé marcos de reporte técnico y protocolos de calidad uniendo estándares científicos con ingeniería de software."
+            ]
+          },
+          tags: ["Python", "FTIR Spectroscopy", "Machine Learning", "Moodle", "Odoo 18", "Data Modeling"]
+        },
+        {
+          id: "sysman",
+          category: "lead",
+          company: "Sysman",
+          dates: "05/2024 – 03/2025",
+          location: { en: "Remote, Colombia · Full-time", es: "Remoto, Colombia · Tiempo completo" },
+          role: { en: "Technical Lead", es: "Líder Técnico" },
+          summary: {
+            en: "Led engineering teams, Odoo ERP architectures, ISO 9001:2015 compliance, and AI adoption planning.",
+            es: "Liderazgo de equipos de desarrollo, arquitecturas Odoo ERP, estándar ISO 9001:2015 y adopción de IA."
+          },
+          bullets: {
+            en: [
+              "Designed robust Odoo ERP and data architectures tailored to enterprise workflows and product lifecycle management.",
+              "Managed agile development teams, Git repositories, CI/CD standards, and OTRS operational workflows.",
+              "Participated in planning AI technology adoption across engineering teams under ISO 9001:2015 (SIG) quality standards."
+            ],
+            es: [
+              "Diseñé arquitecturas empresariales en Odoo ERP y gestión completa del ciclo de vida del producto.",
+              "Coordiné equipos ágiles de desarrollo, administración de Git, estándares CI/CD y operación en OTRS.",
+              "Participé en la planeación para incorporar inteligencia artificial bajo el Sistema Integrado de Gestión ISO 9001:2015."
+            ]
+          },
+          tags: ["Tech Leadership", "Python", "Odoo ERP", "Git/CI/CD", "ISO 9001:2015", "Agile"]
+        },
+        {
+          id: "bluetab",
+          category: "data",
+          company: "Bluetab América, an IBM Company",
+          dates: "02/2024 – 05/2024",
+          location: { en: "Bogotá · Remote", es: "Bogotá · Remoto" },
+          role: { en: "Big Data Engineer", es: "Ingeniero de Big Data" },
+          summary: {
+            en: "Enterprise Big Data pipelines in Python, PySpark, and Scala with automated ETL and DevOps.",
+            es: "Flujos Big Data empresariales en Python, PySpark y Scala con automatización ETL y DevOps."
+          },
+          bullets: {
+            en: [
+              "Developed and optimized large-scale Python, PySpark, and Scala data processing flows.",
+              "Built and automated ETL processes and data APIs using SQL, NoSQL, Git, and DevOps practices."
+            ],
+            es: [
+              "Desarrollé y optimicé flujos de procesamiento masivo de datos en Python, PySpark y Scala.",
+              "Construí y automaticé procesos ETL y APIs de datos integrando SQL, NoSQL, Git y metodologías DevOps."
+            ]
+          },
+          tags: ["PySpark", "Scala", "Python", "Big Data", "SQL", "DevOps"]
+        },
+        {
+          id: "level60",
+          category: "data",
+          company: "Level60 Consulting",
+          dates: "12/2022 – 10/2023",
+          location: { en: "Remote, USA · Full-time", es: "Remoto, EE. UU. · Tiempo completo" },
+          role: { en: "Jr. Data Analyst / Data Engineer", es: "Analista / Ingeniero de Datos" },
+          summary: {
+            en: "Modular dbt transformation models, Python/SQL pipelines, and end-to-end data integrity audits.",
+            es: "Modelos modulares en dbt, Python y SQL, y auditorías exhaustivas de integridad de datos."
+          },
+          bullets: {
+            en: [
+              "Built and tested modular data transformation models and reusable macros with dbt, Python, and SQL.",
+              "Led comprehensive auditing, cleansing, validation, and schema mapping across large analytical datasets."
+            ],
+            es: [
+              "Desarrollé y probé modelos de transformación de datos y macros reutilizables con dbt, Python y SQL.",
+              "Lideré sesiones de auditoría, limpieza, validación y mapeo sobre grandes volúmenes de datos."
+            ]
+          },
+          tags: ["dbt", "Python", "SQL", "Data Auditing", "Data Visualization"]
+        },
+        {
+          id: "initiative",
+          category: "data",
+          company: "Initiative",
+          dates: "05/2021 – 10/2021",
+          location: { en: "Bogotá, Colombia", es: "Bogotá, Colombia" },
+          role: { en: "Data Scientist", es: "Científico de Datos" },
+          summary: {
+            en: "Automated ETL routines on AWS, Python/SQL QA checks, and operational Tableau dashboards.",
+            es: "Rutinas ETL automatizadas en AWS, control de calidad en Python/SQL y tableros en Tableau."
+          },
+          bullets: {
+            en: [
+              "Managed data collection, ETL automation, and QA checks across partner and client data sources on AWS.",
+              "Designed and managed Tableau dashboards to track operational KPIs across internal teams and agencies."
+            ],
+            es: [
+              "Gestioné recolección de datos, automatización ETL y control de calidad sobre infraestructura AWS.",
+              "Diseñé y administré tableros operativos en Tableau para seguimiento de KPIs en equipos y agencias."
+            ]
+          },
+          tags: ["Python", "SQL", "AWS", "ETL", "Tableau"]
+        },
+        {
+          id: "quipux",
+          category: "science",
+          company: "Quipux",
+          dates: "10/2020 – 05/2021",
+          location: { en: "Medellín, Colombia", es: "Medellín, Colombia" },
+          role: { en: "Data Analyst", es: "Analista de Datos" },
+          summary: {
+            en: "OOP Python apps for statistical modeling, time-series analysis (Python/R), APIs, and unit testing.",
+            es: "Aplicaciones OOP en Python para series temporales y modelado estadístico (Python/R), APIs y pruebas."
+          },
+          bullets: {
+            en: [
+              "Developed object-oriented Python applications for data processing, statistical modeling, and time-series regressions (Python/R).",
+              "Implemented unit testing, REST APIs, SQL database management on Linux, and analytical Power BI dashboards."
+            ],
+            es: [
+              "Desarrollé aplicaciones orientadas a objetos en Python para procesamiento, modelado estadístico y series temporales (Python/R).",
+              "Implementé pruebas unitarias, desarrollo de APIs, gestión SQL en Linux y tableros analíticos en Power BI."
+            ]
+          },
+          tags: ["Python OOP", "Time-Series", "R", "Unit Testing", "Linux", "Power BI"]
+        },
+        {
+          id: "todoo-agofer",
+          category: "lead",
+          company: "Todoo SAS & Agofer S.A.S.",
+          dates: "08/2019 – 09/2020",
+          location: { en: "Bogotá, Colombia", es: "Bogotá, Colombia" },
+          role: { en: "Functional Dev Leader & Support Engineer", es: "Líder Funcional de Desarrollo y Soporte" },
+          summary: {
+            en: "Odoo CRM Python/PostgreSQL/XML development, API integrations, code reviews, and Linux servers.",
+            es: "Desarrollo Python/PostgreSQL/XML en Odoo CRM, integración de APIs, revisión de código y Linux."
+          },
+          bullets: {
+            en: [
+              "Todoo SAS (04/2020 – 09/2020): Developed, tested, and deployed Python solutions for Odoo CRM across client production environments.",
+              "Agofer S.A.S. (08/2019 – 04/2020): Provided Odoo CRM support, Python code reviews, scripting, XML customization, and Linux server administration."
+            ],
+            es: [
+              "Todoo SAS (04/2020 – 09/2020): Desarrollé, probé y desplegué soluciones Python para Odoo CRM en entornos productivos de clientes.",
+              "Agofer S.A.S. (08/2019 – 04/2020): Soporte Odoo CRM, revisión de código Python, scripting, XML y administración de servidores Linux."
+            ]
+          },
+          tags: ["Python", "PostgreSQL", "XML", "Odoo CRM", "Linux", "Git"]
+        },
+        {
+          id: "unal",
+          category: "science",
+          company: "Universidad Nacional de Colombia",
+          dates: "01/2019 – 06/2019",
+          location: { en: "Arauca, Colombia · Internship", es: "Arauca, Colombia · Pasantía" },
+          role: { en: "Research Intern (Scientific Software)", es: "Pasante de Investigación (Software Científico)" },
+          summary: {
+            en: "Open-source Python GUI software for thin-film solar cell physical calculations.",
+            es: "Software libre en Python con interfaz gráfica para cálculos de celdas solares de película delgada."
+          },
+          bullets: {
+            en: [
+              "Built a Python desktop application with graphical user interface for thin-film solar cell physics calculations.",
+              "Packaged a standalone Windows executable and authored the complete technical user manual."
+            ],
+            es: [
+              "Desarrollé una aplicación de escritorio en Python con interfaz gráfica para cálculos físicos de celdas solares de película delgada.",
+              "Entregué un ejecutable independiente para Windows junto con el manual técnico de usuario."
+            ]
+          },
+          tags: ["Python", "Solar Physics", "Scientific Computing", "GUI", "Open Source"]
+        }
+      ];
+
+      const projects = [
+        {
+          id: "qr-trace",
+          title: { en: "Full-Stack QR Traceability Platform", es: "Plataforma Full-Stack de Trazabilidad QR" },
+          badge: { en: "Personal Project", es: "Proyecto Personal" },
+          desc: {
+            en: "End-to-end traceability web application validating physical items via QR codes with containerized APIs.",
+            es: "Aplicación web de trazabilidad extremo a extremo con validación de activos mediante códigos QR y APIs en contenedores."
+          },
+          details: {
+            en: "Built with FastAPI backend, React frontend, PostgreSQL persistence, and Dockerized deployment. Includes batch Micro QR generation scripts in Python for high-density physical labeling.",
+            es: "Construida con backend en FastAPI, frontend en React, persistencia en PostgreSQL y despliegue en Docker. Incluye pipelines en Python para impresión batch de códigos Micro QR."
+          },
+          tags: ["React", "FastAPI", "Docker", "Python", "Micro QR"]
+        },
+        {
+          id: "ftir-ml",
+          title: { en: "FTIR/Raman Spectroscopy ML & Automation", es: "ML y Automatización en Espectroscopía FTIR/Raman" },
+          badge: { en: "Applied Physics + ML", es: "Física Aplicada + ML" },
+          desc: {
+            en: "Signal processing and machine learning pipelines parsing raw .SPA/.sp spectroscopic files for material classification.",
+            es: "Pipelines de procesamiento de señal y ML sobre archivos espectroscópicos .SPA/.sp para clasificación de materiales."
+          },
+          details: {
+            en: "Combines optical characterization protocols (Fundaesmeralda / CDTEC) with Python spectral preprocessing (baseline correction, normalization) and predictive classification models.",
+            es: "Combina protocolos de caracterización óptica (Fundaesmeralda / CDTEC) con preprocesamiento espectral en Python (corrección de línea base, normalización) y modelos predictivos."
+          },
+          tags: ["Python", "FTIR / Raman", "Scikit-Learn", "Signal Processing"]
+        },
+        {
+          id: "cartograms",
+          title: { en: "Topological Cartograms & Spatial Algorithms", es: "Cartogramas Topológicos y Algoritmos Espaciales" },
+          badge: { en: "Geospatial / Math", es: "Geoespacial / Matemática" },
+          desc: {
+            en: "Algorithmic territorial distortion preserving topological adjacency to visualize socio-environmental metrics.",
+            es: "Distorsión territorial algorítmica preservando adyacencia topológica para visualizar métricas socioambientales."
+          },
+          details: {
+            en: "Translates physical/mathematical geometry into clear spatial visualizations suitable for climate, sustainability, and public-policy datasets.",
+            es: "Traduce geometría física y matemática en visualizaciones espaciales claras aplicables a datos climáticos, ambientales y de política pública."
+          },
+          tags: ["Python", "Algorithms", "Geospatial", "Data Visualization"]
+        },
+        {
+          id: "solar-gui",
+          title: { en: "Thin-Film Solar Cell Simulation Tool", es: "Simulador de Celdas Solares de Película Delgada" },
+          badge: { en: "Clean Energy · UNAL", es: "Energía Limpia · UNAL" },
+          desc: {
+            en: "Non-proprietary Python scientific calculator with GUI developed during UNAL Arauca research internship.",
+            es: "Calculadora científica libre en Python con interfaz gráfica desarrollada en la pasantía UNAL Arauca."
+          },
+          details: {
+            en: "Designed to replace proprietary lab spreadsheets with reproducible open-source Python calculations, complete with standalone Windows binary and user documentation.",
+            es: "Diseñada para reemplazar hojas propietarias de laboratorio con cálculos reproducibles en Python libre, ejecutable para Windows y documentación técnica."
+          },
+          tags: ["Python", "Clean Energy", "Physics Modeling", "Desktop GUI"]
+        }
+      ];
+
+      const skillGroups = [
+        {
+          label: { en: "Data Engineering & Lakehouse", es: "Ingeniería de Datos y Lakehouse" },
+          items: ["Python", "SQL", "PySpark", "Apache Spark", "Apache Iceberg", "Databricks", "dbt", "Apache Airflow", "Medallion Architecture", "ETL / ELT"]
+        },
+        {
+          label: { en: "Cloud, Infrastructure & DevOps", es: "Nube, Infraestructura y DevOps" },
+          items: ["AWS Kinesis", "Amazon Athena", "AWS S3 & Glue", "Azure", "Docker", "Kubernetes", "Git / GitHub", "CI/CD", "Linux"]
+        },
+        {
+          label: { en: "Software, APIs & Databases", es: "Software, APIs y Bases de Datos" },
+          items: ["C++", "Scala", "FastAPI", "Django", "React", "Scrapy", "PostgreSQL", "MySQL", "NoSQL"]
+        },
+        {
+          label: { en: "Applied Science & Machine Learning", es: "Ciencia Aplicada y Machine Learning" },
+          items: ["Time-Series Modeling", "NLP (RoBERTa, DistilBERT, HMM)", "Scikit-Learn", "FTIR / Raman Spectroscopy", "Statistical Physics"]
+        }
+      ];
+
+      const educationItems = [
+        {
+          title: { en: "B.S. in Physics Engineering", es: "Ingeniero Físico" },
+          org: "Universidad Nacional de Colombia",
+          date: "2014 – 2019"
+        },
+        {
+          title: { en: "Network Installation & Computer Maintenance Technician", es: "Técnico en Instalación de Redes y Mantenimiento de Computadores" },
+          org: "Universidad Pedagógica y Tecnológica de Colombia (UPTC)",
+          date: "2013"
+        },
+        {
+          title: { en: "Certificate: From Data to Action (Sustainability & Climate)", es: "Certificado: Del dato a la acción (Sostenibilidad y clima)" },
+          org: "Idartes · Escuela EcoFestivales (15h)",
+          date: "09/2026"
+        },
+        {
+          title: { en: "Technical Certifications (10+ Verified)", es: "Certificaciones Técnicas (10+ Verificadas)" },
+          org: "Platzi — Data Science, ML Scikit-Learn, Django, Scrapy, PostgreSQL, SQL/MySQL, Git/GitHub",
+          date: "2020"
+        }
+      ];
+
+      const techLogos = [
+        { name: "Python", color: "#3776AB", svg: '<svg viewBox="0 0 24 24" class="h-6 w-6" fill="none"><path d="M12 2C7.5 2 7.8 4 7.8 4v2.5h4.3v.8H6.1S3 7 3 11.6s2.7 4.4 2.7 4.4h1.6v-2.1s-.1-2.7 2.6-2.7h4.5s2.5 0 2.5-2.4V4.6S17.3 2 12 2zm-2.4 1.5a.9.9 0 110 1.8.9.9 0 010-1.8z" fill="#3776AB"/><path d="M12 22c4.5 0 4.2-2 4.2-2v-2.5h-4.3v-.8h6s3.1.3 3.1-4.3-2.7-4.4-2.7-4.4h-1.6v2.1s.1 2.7-2.6 2.7H9.6s-2.5 0-2.5 2.4v4.2S6.7 22 12 22zm2.4-1.5a.9.9 0 110-1.8.9.9 0 010 1.8z" fill="#EAB308"/></svg>' },
+        { name: "AWS", color: "#FF9900", svg: '<svg viewBox="0 0 24 24" class="h-6 w-6" fill="none"><path d="M6.5 14.5c-.8 0-1.5-.6-1.5-1.5 0-1 .8-1.6 2-1.6h1v-.5c0-.7-.4-1.1-1.2-1.1-.6 0-1.1.2-1.5.5l-.4-.9c.6-.4 1.3-.6 2.1-.6 1.5 0 2.3.8 2.3 2.3v3.3H8.1v-.7c-.4.5-1 .8-1.6.8zm3.7-.1L8.9 9h1.3l.7 3.7L12 9h1.2l1.1 3.7.7-3.7h1.3l-1.3 5.4h-1.3L12.6 10.8 11.5 14.4h-1.3zm7.2.1c-.8 0-1.5-.2-2-.6l.4-.9c.4.3 1 .5 1.6.5.6 0 1-.2 1-.6 0-.4-.3-.5-1.1-.7-1.1-.2-1.8-.6-1.8-1.5 0-.9.8-1.6 2-1.6.7 0 1.3.2 1.8.5l-.4.9c-.4-.3-.9-.4-1.4-.4-.5 0-.9.2-.9.5 0 .3.3.5 1.1.7 1.2.2 1.8.6 1.8 1.5 0 1-.8 1.7-2.1 1.7z" fill="#0F172A"/><path d="M4 17.5c4.5 2.7 11.2 2.7 15.8.2" stroke="#FF9900" stroke-width="2" stroke-linecap="round"/><path d="M18.2 16.5l2.2.8-.6 2.3" stroke="#FF9900" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>' },
+        { name: "Spark", color: "#E25A1C", svg: '<svg viewBox="0 0 24 24" class="h-6 w-6" fill="none"><path d="M12 2l2.6 6.8L22 9.5l-5.6 4.4 2 7.1L12 16.9 5.6 21l2-7.1L2 9.5l7.4-.7L12 2z" fill="#E25A1C"/></svg>' },
+        { name: "Iceberg", color: "#0284C7", svg: '<svg viewBox="0 0 24 24" class="h-6 w-6" fill="none"><polygon points="12,3 20,13 4,13" fill="#38BDF8"/><polygon points="5,15 19,15 16,21 8,21" fill="#0369A1"/><line x1="2" y1="14" x2="22" y2="14" stroke="#0F172A" stroke-width="1.5"/></svg>' },
+        { name: "Databricks", color: "#FF3621", svg: '<svg viewBox="0 0 24 24" class="h-6 w-6" fill="none"><path d="M12 3L3 8l9 5 9-5-9-5z" fill="#FF3621"/><path d="M3 12l9 5 9-5" stroke="#FF3621" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 16l9 5 9-5" stroke="#991B1B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' },
+        { name: "dbt", color: "#FF694B", svg: '<svg viewBox="0 0 24 24" class="h-6 w-6" fill="none"><path d="M4 6l5 6-5 6 4 2 4-5 4 5 4-2-5-6 5-6-4-2-4 5-4-5-4 2z" fill="#FF694B"/></svg>' },
+        { name: "Airflow", color: "#017CEE", svg: '<svg viewBox="0 0 24 24" class="h-6 w-6" fill="none"><path d="M12 12L4 5v7l8 0z" fill="#017CEE"/><path d="M12 12l7-8h-7v8z" fill="#10B981"/><path d="M12 12l8 7v-7h-8z" fill="#EF4444"/><path d="M12 12l-7 8h7v-8z" fill="#0F172A"/></svg>' },
+        { name: "Docker", color: "#2496ED", svg: '<svg viewBox="0 0 24 24" class="h-6 w-6" fill="none"><rect x="4" y="10" width="3" height="2.6" fill="#2496ED"/><rect x="8" y="10" width="3" height="2.6" fill="#2496ED"/><rect x="12" y="10" width="3" height="2.6" fill="#2496ED"/><rect x="8" y="6.6" width="3" height="2.6" fill="#2496ED"/><rect x="12" y="6.6" width="3" height="2.6" fill="#2496ED"/><path d="M2 13.5h17c1.4 0 2.5-.6 3-1.5-.8 3.8-3.6 6.5-8.5 6.5H7.5C4.2 18.5 2 16.5 2 13.5z" fill="#0284C7"/></svg>' },
+        { name: "Kubernetes", color: "#326CE5", svg: '<svg viewBox="0 0 24 24" class="h-6 w-6" fill="none"><polygon points="12,2 21,7 21,17 12,22 3,17 3,7" fill="#326CE5"/><circle cx="12" cy="12" r="3" stroke="#FFF" stroke-width="1.8"/><path d="M12 5v4M12 15v4M6 9l3.5 2M14.5 13L18 15M18 9l-3.5 2M9.5 13L6 15" stroke="#FFF" stroke-width="1.5" stroke-linecap="round"/></svg>' },
+        { name: "PostgreSQL", color: "#336791", svg: '<svg viewBox="0 0 24 24" class="h-6 w-6" fill="none"><ellipse cx="12" cy="6" rx="7" ry="3" fill="#336791"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6" stroke="#336791" stroke-width="2"/><path d="M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3" stroke="#336791" stroke-width="1.6"/></svg>' },
+        { name: "FastAPI", color: "#009688", svg: '<svg viewBox="0 0 24 24" class="h-6 w-6" fill="none"><circle cx="12" cy="12" r="10" fill="#009688"/><path d="M13 5L7.5 13H12l-1 6 5.5-8H12l1-6z" fill="#FFF"/></svg>' },
+        { name: "React", color: "#06B6D4", svg: '<svg viewBox="0 0 24 24" class="h-6 w-6" fill="none"><circle cx="12" cy="12" r="2.2" fill="#06B6D4"/><ellipse cx="12" cy="12" rx="9" ry="3.6" stroke="#06B6D4" stroke-width="1.5"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(60 12 12)" stroke="#06B6D4" stroke-width="1.5"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(120 12 12)" stroke="#06B6D4" stroke-width="1.5"/></svg>' },
+        { name: "C++", color: "#00599C", svg: '<svg viewBox="0 0 24 24" class="h-6 w-6" fill="none"><polygon points="12,2 21,7 21,17 12,22 3,17 3,7" fill="#00599C"/><text x="12" y="15.5" text-anchor="middle" fill="#FFF" font-size="9" font-family="monospace" font-weight="700">C++</text></svg>' },
+        { name: "Scala", color: "#DC322F", svg: '<svg viewBox="0 0 24 24" class="h-6 w-6" fill="none"><path d="M5 6l14-2v3.5L5 9.5V6z" fill="#DC322F"/><path d="M5 11.2l14-2v3.5L5 14.7v-3.5z" fill="#DC322F"/><path d="M5 16.4l14-2V18L5 20v-3.6z" fill="#991B1B"/></svg>' },
+        { name: "Git / CI", color: "#F05032", svg: '<svg viewBox="0 0 24 24" class="h-6 w-6" fill="none"><rect x="4" y="4" width="16" height="16" rx="3" transform="rotate(45 12 12)" fill="#F05032"/><circle cx="10" cy="9" r="1.6" fill="#FFF"/><circle cx="14" cy="15" r="1.6" fill="#FFF"/><circle cx="10" cy="15" r="1.6" fill="#FFF"/><path d="M10 10.6v2.8M10 10.6l4 2.8" stroke="#FFF" stroke-width="1.5"/></svg>' },
+        { name: "Antigravity AI", color: "#10B981", svg: '<svg viewBox="0 0 24 24" class="h-6 w-6" fill="none"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4L12 2z" fill="#10B981"/><circle cx="12" cy="12" r="2.5" fill="#0F172A"/></svg>' }
+      ];
+
+      const aiPillars = [
+        {
+          tag: "SDD",
+          title: { en: "Spec-Driven Development", es: "Desarrollo Guiado por Especificaciones (SDD)" },
+          desc: {
+            en: "Locking architectural contracts, data schemas, and verifiable acceptance criteria before letting agents write production code.",
+            es: "Definir contratos de arquitectura, esquemas de datos y criterios de aceptación verificables antes de generar código productivo."
+          }
+        },
+        {
+          tag: "KDD",
+          title: { en: "Knowledge-Driven Development", es: "Desarrollo Guiado por Conocimiento (KDD)" },
+          desc: {
+            en: "Maintaining structured context files (GEMINI.md, empirical audits, domain rules) so AI sessions stay grounded in verified truth.",
+            es: "Mantener contexto vivo (GEMINI.md, auditorías empíricas, reglas de negocio) para que cada agente opere sobre hechos verificados."
+          }
+        },
+        {
+          tag: "ANTIGRAVITY",
+          title: { en: "Antigravity Agent-First Actions", es: "Acciones Agent-First en Antigravity" },
+          desc: {
+            en: "Orchestrating autonomous workflows in Google Antigravity IDE (Gemini) for pipelines, IaC, and test suites while leading system design.",
+            es: "Orquestar flujos autónomos en Google Antigravity IDE (Gemini) para pipelines, IaC y pruebas liderando siempre el diseño."
+          }
+        },
+        {
+          tag: "CO-STAR",
+          title: { en: "Structured Prompt Architecture", es: "Arquitectura de Prompts CO-STAR" },
+          desc: {
+            en: "Designing reproducible XML prompts with specialist personas, negative constraints, and anti-hallucination guardrails.",
+            es: "Diseñar prompts XML reproducibles con roles especialistas, restricciones negativas y controles contra alucinaciones."
+          }
+        }
+      ];
+
+      const aiGovernance = {
+        en: [
+          "<strong>Empirical Data Exploration First:</strong> Running read-only schema/encoding audits with in-memory PII masking before writing any ETL or streaming code.",
+          "<strong>Active Security & CVE Auditing:</strong> Never trusting LLM-suggested versions—running <code>pip-audit</code> to catch CVEs, pruning unused packages, and enforcing <strong>CIS Docker Benchmark / ISO 27001</strong> container hardening (<code>@sha256</code> digest pinning, <code>no-new-privileges</code>, isolated networks).",
+          "<strong>Deterministic vs. AI Boundary:</strong> Keeping ACID pipelines, financial/inventory math, and regex PII rules strictly deterministic while applying AI to scaffolding, document extraction, testing, and documentation.",
+          "<strong>Zero-Trust Hygiene:</strong> Strict <code>.gitignore</code> policies separating secrets, raw data, and local agent caches from version control."
+        ],
+        es: [
+          "<strong>Exploración Empírica Primero:</strong> Auditar esquemas, encodings y anomalías con enmascaramiento de PII en memoria antes de escribir código ETL o streaming.",
+          "<strong>Auditoría Activa de Seguridad y CVEs:</strong> Nunca confiar en versiones sugeridas de memoria—ejecutar <code>pip-audit</code> para detectar vulnerabilidades, podar dependencias muertas y endurecer contenedores bajo <strong>CIS Docker Benchmark e ISO 27001</strong> (<code>@sha256</code>, <code>no-new-privileges</code>, redes aisladas).",
+          "<strong>Frontera Determinista vs. IA:</strong> Mantener pipelines ACID, cálculos de inventario/facturación y sanitización PII 100% deterministas, aplicando IA a scaffolding, extracción documental, pruebas y documentación.",
+          "<strong>Higiene Zero-Trust:</strong> Políticas estrictas de <code>.gitignore</code> aislando secretos, datos crudos y cachés locales de agentes del repositorio."
+        ]
+      };
+
+      const aiCapabilities = [
+        {
+          title: { en: "Lakehouse & Streaming Velocity", es: "Velocidad en Lakehouse y Streaming" },
+          desc: { en: "Rapid prototyping & hardening of Python/C++, AWS Iceberg, DuckDB, dbt, and Terraform IaC pipelines.", es: "Prototipado y endurecimiento acelerado de pipelines en Python/C++, AWS Iceberg, DuckDB, dbt y Terraform IaC." }
+        },
+        {
+          title: { en: "Full-Stack & API Delivery", es: "Entrega Full-Stack y APIs" },
+          desc: { en: "Faster end-to-end delivery of FastAPI, React, Docker, and QR traceability tools with automated pytest suites.", es: "Entrega ágil extremo a extremo de FastAPI, React, Docker y trazabilidad QR con suites automatizadas en pytest." }
+        },
+        {
+          title: { en: "Scientific & Applied ML", es: "Ciencia Aplicada y ML" },
+          desc: { en: "Bridging physical signal processing (FTIR/Raman, solar modeling) with reproducible ML & NLP workflows.", es: "Unión de procesamiento físico de señales (FTIR/Raman, modelado solar) con flujos reproducibles de ML y NLP." }
+        },
+        {
+          title: { en: "Tech Leadership & Docs", es: "Liderazgo Técnico y Docs" },
+          desc: { en: "Producing bilingual architecture specs, runbooks, and cost/trade-off analyses for stakeholders.", es: "Generación de especificaciones bilingües, runbooks y análisis de costos/trade-offs para equipos y negocio." }
+        }
+      ];
+
+      // State
+      let currentLang = "en";
+      let currentFilter = "all";
+      const expandedExpIds = new Set(["trademate", "cdtec"]);
+      const expandedProjIds = new Set();
+
+      // Toast helper
+      let toastTimer = null;
+      function showToast(msg) {
+        const toast = document.getElementById("toast");
+        const text = document.getElementById("toastText");
+        text.textContent = msg;
+        toast.classList.remove("hidden");
+        toast.classList.add("flex");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add("hidden");
+          toast.classList.remove("flex");
+        }, 2400);
+      }
+
+      function copyEmail() {
+        const email = "16oscar24@gmail.com";
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(email).then(() => showToast(i18n[currentLang].copiedEmail)).catch(() => fallbackCopy(email));
+        } else {
+          fallbackCopy(email);
+        }
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        showToast(i18n[currentLang].copiedEmail);
+      }
+
+      function renderExperience() {
+        const list = document.getElementById("experienceList");
+        const filtered = experiences.filter(e => currentFilter === "all" || e.category === currentFilter);
+        list.innerHTML = filtered.map(item => {
+          const isOpen = expandedExpIds.has(item.id);
+          return `
+            <article class="accordion-item ${isOpen ? "open" : ""} rounded-2xl border border-slate-200 bg-white shadow-sm transition-all hover:border-slate-300" data-exp-id="${item.id}">
+              <button type="button" class="exp-toggle flex w-full items-start justify-between gap-4 p-5 text-left" aria-expanded="${isOpen}">
+                <div class="space-y-1">
+                  <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                    <h3 class="text-base sm:text-lg font-bold text-slate-900">${item.role[currentLang]}</h3>
+                    <span class="text-sm font-semibold text-emerald-700">@ ${item.company}</span>
+                  </div>
+                  <p class="text-sm text-slate-600">${item.summary[currentLang]}</p>
+                </div>
+                <div class="flex shrink-0 flex-col items-end gap-1.5">
+                  <span class="font-mono-tech text-xs font-medium text-slate-500 whitespace-nowrap">${item.dates}</span>
+                  <span class="text-[11px] text-slate-400 whitespace-nowrap">${item.location[currentLang]}</span>
+                  <span class="accordion-chevron inline-flex h-6 w-6 items-center justify-center rounded-full bg-slate-100 text-slate-600 text-xs transition-transform">▼</span>
+                </div>
+              </button>
+              <div class="accordion-content border-t border-slate-100 px-5 pb-5 pt-4 space-y-4">
+                <ul class="list-disc pl-5 space-y-2 text-sm text-slate-700 leading-relaxed">
+                  ${item.bullets[currentLang].map(b => `<li>${b}</li>`).join("")}
+                </ul>
+                <div class="flex flex-wrap gap-1.5 pt-1">
+                  ${item.tags.map(t => `<span class="rounded-md bg-slate-100 px-2.5 py-1 font-mono-tech text-xs font-medium text-slate-700">${t}</span>`).join("")}
+                </div>
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        // Sync expand/collapse all label
+        const allOpen = filtered.length > 0 && filtered.every(e => expandedExpIds.has(e.id));
+        document.getElementById("btnToggleAllExp").textContent = allOpen ? i18n[currentLang].btnCollapseAll : i18n[currentLang].btnExpandAll;
+      }
+
+      function renderProjects() {
+        const grid = document.getElementById("projectsGrid");
+        grid.innerHTML = projects.map(p => {
+          const isOpen = expandedProjIds.has(p.id);
+          return `
+            <article class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:border-emerald-300 transition-colors">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 font-mono-tech text-[11px] font-semibold text-emerald-800">${p.badge[currentLang]}</span>
+                </div>
+                <h3 class="text-lg font-bold text-slate-900">${p.title[currentLang]}</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">${p.desc[currentLang]}</p>
+                ${isOpen ? `<p class="rounded-xl bg-slate-50 border border-slate-200 p-3.5 text-sm text-slate-700 leading-relaxed">${p.details[currentLang]}</p>` : ""}
+              </div>
+              <div class="mt-5 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap gap-1.5">
+                  ${p.tags.map(t => `<span class="rounded-md bg-slate-100 px-2 py-0.5 font-mono-tech text-[11px] font-medium text-slate-700">${t}</span>`).join("")}
+                </div>
+                <button type="button" data-proj-id="${p.id}" class="proj-toggle text-xs font-semibold text-emerald-700 hover:text-emerald-900 underline underline-offset-4">
+                  ${isOpen ? i18n[currentLang].projCollapse : i18n[currentLang].projExpand}
+                </button>
+              </div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      function renderTechLogosAndAi() {
+        document.getElementById("techLogosGrid").innerHTML = techLogos.map(t => `
+          <div class="flex flex-col items-center justify-center gap-1.5 rounded-xl border border-slate-200/80 bg-slate-50/70 p-2.5 text-center hover:border-emerald-300 hover:bg-white transition-colors">
+            ${t.svg}
+            <span class="font-mono-tech text-[11px] font-semibold text-slate-700 leading-tight">${t.name}</span>
+          </div>
+        `).join("");
+
+        document.getElementById("aiPillarsGrid").innerHTML = aiPillars.map(p => `
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/60 p-4 space-y-2">
+            <span class="inline-block rounded-md bg-slate-900 px-2 py-0.5 font-mono-tech text-[10px] font-semibold tracking-wider text-emerald-400">${p.tag}</span>
+            <h4 class="text-sm font-bold text-slate-900">${p.title[currentLang]}</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">${p.desc[currentLang]}</p>
+          </div>
+        `).join("");
+
+        document.getElementById("aiGovList").innerHTML = aiGovernance[currentLang].map(item => `<li>${item}</li>`).join("");
+
+        document.getElementById("aiCapGrid").innerHTML = aiCapabilities.map(c => `
+          <div class="rounded-xl border border-slate-800 bg-slate-900/80 p-3.5 space-y-1">
+            <h4 class="text-xs font-bold text-white">${c.title[currentLang]}</h4>
+            <p class="text-xs text-slate-300 leading-relaxed">${c.desc[currentLang]}</p>
+          </div>
+        `).join("");
+      }
+
+      function renderSkillsAndEdu() {
+        renderTechLogosAndAi();
+        document.getElementById("skillsContainer").innerHTML = skillGroups.map(g => `
+          <div>
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">${g.label[currentLang]}</h3>
+            <div class="flex flex-wrap gap-2">
+              ${g.items.map(s => `<span class="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-800">${s}</span>`).join("")}
+            </div>
+          </div>
+        `).join("");
+
+        document.getElementById("educationContainer").innerHTML = educationItems.map(ed => `
+          <div class="border-l-2 border-emerald-600 pl-3.5 py-0.5">
+            <div class="flex items-baseline justify-between gap-2">
+              <h3 class="text-sm font-bold text-slate-900">${ed.title[currentLang]}</h3>
+              <span class="font-mono-tech text-xs text-slate-500 shrink-0">${ed.date}</span>
+            </div>
+            <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">${ed.org}</p>
+          </div>
+        `).join("");
+      }
+
+      function applyLanguage(lang) {
+        currentLang = lang;
+        document.documentElement.lang = lang;
+        const btnEn = document.getElementById("btnLangEn");
+        const btnEs = document.getElementById("btnLangEs");
+        if (lang === "en") {
+          btnEn.className = "rounded-md px-2.5 py-1.5 transition-all bg-slate-900 text-white shadow-sm";
+          btnEs.className = "rounded-md px-2.5 py-1.5 transition-all text-slate-600 hover:text-slate-900";
+        } else {
+          btnEs.className = "rounded-md px-2.5 py-1.5 transition-all bg-slate-900 text-white shadow-sm";
+          btnEn.className = "rounded-md px-2.5 py-1.5 transition-all text-slate-600 hover:text-slate-900";
+        }
+
+        document.querySelectorAll("[data-i18n]").forEach(el => {
+          const key = el.getAttribute("data-i18n");
+          if (i18n[lang][key]) el.textContent = i18n[lang][key];
+        });
+
+        // Update Play/Pause button text based on running state
+        const playBtn = document.getElementById("btnLifePlay");
+        playBtn.textContent = lifeRunning ? i18n[lang].lifePause : i18n[lang].lifePlay;
+
+        renderExperience();
+        renderProjects();
+        renderSkillsAndEdu();
+      }
+
+      // Event delegation for experience & projects
+      document.getElementById("experienceList").addEventListener("click", (e) => {
+        const btn = e.target.closest(".exp-toggle");
+        if (!btn) return;
+        const card = btn.closest(".accordion-item");
+        const id = card.getAttribute("data-exp-id");
+        if (expandedExpIds.has(id)) expandedExpIds.delete(id);
+        else expandedExpIds.add(id);
+        renderExperience();
+      });
+
+      document.getElementById("projectsGrid").addEventListener("click", (e) => {
+        const btn = e.target.closest(".proj-toggle");
+        if (!btn) return;
+        const id = btn.getAttribute("data-proj-id");
+        if (expandedProjIds.has(id)) expandedProjIds.delete(id);
+        else expandedProjIds.add(id);
+        renderProjects();
+      });
+
+      document.querySelectorAll(".exp-filter-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          currentFilter = btn.getAttribute("data-filter");
+          document.querySelectorAll(".exp-filter-btn").forEach(b => {
+            if (b === btn) {
+              b.className = "exp-filter-btn rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white transition-colors";
+            } else {
+              b.className = "exp-filter-btn rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:border-slate-400 transition-colors";
+            }
+          });
+          renderExperience();
+        });
+      });
+
+      document.getElementById("btnToggleAllExp").addEventListener("click", () => {
+        const filtered = experiences.filter(e => currentFilter === "all" || e.category === currentFilter);
+        const allOpen = filtered.every(e => expandedExpIds.has(e.id));
+        filtered.forEach(e => {
+          if (allOpen) expandedExpIds.delete(e.id);
+          else expandedExpIds.add(e.id);
+        });
+        renderExperience();
+      });
+
+      document.getElementById("btnLangEn").addEventListener("click", () => applyLanguage("en"));
+      document.getElementById("btnLangEs").addEventListener("click", () => applyLanguage("es"));
+      document.getElementById("btnCopyEmailTop").addEventListener("click", copyEmail);
+      document.getElementById("btnCopyEmailHero").addEventListener("click", copyEmail);
+
+      // ==========================================
+      // CONWAY'S GAME OF LIFE (Interactive Canvas)
+      // ==========================================
+      const canvas = document.getElementById("lifeCanvas");
+      const ctx = canvas.getContext("2d");
+      const cellSize = 12;
+      let cols = 60;
+      let rows = 26;
+      let grid = [];
+      let generation = 0;
+      let lifeRunning = true;
+      let lifeTimer = null;
+      let speedFps = 10;
+      let isDrawing = false;
+      let drawValue = 1;
+
+      function createEmptyGrid(r, c) {
+        return Array.from({ length: r }, () => new Uint8Array(c));
+      }
+
+      function countPop() {
+        let count = 0;
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) count += grid[r][c];
+        }
+        return count;
+      }
+
+      function updateStats() {
+        document.getElementById("lifeGen").textContent = String(generation);
+        document.getElementById("lifePop").textContent = String(countPop());
+      }
+
+      function drawGrid() {
+        ctx.fillStyle = "#0F172A";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        // Subtle grid lines
+        ctx.strokeStyle = "rgba(51, 65, 85, 0.35)";
+        ctx.lineWidth = 1;
+        for (let x = 0; x <= cols; x++) {
+          ctx.beginPath();
+          ctx.moveTo(x * cellSize, 0);
+          ctx.lineTo(x * cellSize, rows * cellSize);
+          ctx.stroke();
+        }
+        for (let y = 0; y <= rows; y++) {
+          ctx.beginPath();
+          ctx.moveTo(0, y * cellSize);
+          ctx.lineTo(cols * cellSize, y * cellSize);
+          ctx.stroke();
+        }
+
+        // Living cells
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            if (grid[r][c]) {
+              ctx.fillStyle = (r + c) % 3 === 0 ? "#38BDF8" : "#10B981";
+              ctx.fillRect(c * cellSize + 1.5, r * cellSize + 1.5, cellSize - 3, cellSize - 3);
+            }
+          }
+        }
+        updateStats();
+      }
+
+      function stepLife() {
+        const next = createEmptyGrid(rows, cols);
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            let neighbors = 0;
+            for (let dr = -1; dr <= 1; dr++) {
+              for (let dc = -1; dc <= 1; dc++) {
+                if (dr === 0 && dc === 0) continue;
+                const nr = (r + dr + rows) % rows;
+                const nc = (c + dc + cols) % cols;
+                neighbors += grid[nr][nc];
+              }
+            }
+            if (grid[r][c] === 1) {
+              next[r][c] = (neighbors === 2 || neighbors === 3) ? 1 : 0;
+            } else {
+              next[r][c] = (neighbors === 3) ? 1 : 0;
+            }
+          }
+        }
+        grid = next;
+        generation += 1;
+        drawGrid();
+      }
+
+      function loadPattern(name) {
+        grid = createEmptyGrid(rows, cols);
+        generation = 0;
+        const midR = Math.floor(rows / 2);
+        const midC = Math.floor(cols / 2);
+
+        const setCell = (r, c) => {
+          if (r >= 0 && r < rows && c >= 0 && c < cols) grid[r][c] = 1;
+        };
+
+        if (name === "gosper") {
+          const coords = [
+            [5,1],[5,2],[6,1],[6,2],
+            [5,11],[6,11],[7,11],[4,12],[8,12],[3,13],[9,13],[3,14],[9,14],
+            [6,15],[4,16],[8,16],[5,17],[6,17],[7,17],[6,18],
+            [3,21],[4,21],[5,21],[3,22],[4,22],[5,22],[2,23],[6,23],
+            [1,25],[2,25],[6,25],[7,25],
+            [3,35],[4,35],[3,36],[4,36]
+          ];
+          const offR = Math.max(1, midR - 6);
+          const offC = Math.max(1, midC - 18);
+          coords.forEach(([r, c]) => setCell(offR + r, offC + c));
+        } else if (name === "pulsar") {
+          const q = [
+            [2,4],[2,5],[2,6],[4,2],[5,2],[6,2],[4,7],[5,7],[6,7],[7,4],[7,5],[7,6]
+          ];
+          q.forEach(([dr, dc]) => {
+            setCell(midR - dr, midC - dc);
+            setCell(midR - dr, midC + dc);
+            setCell(midR + dr, midC - dc);
+            setCell(midR + dr, midC + dc);
+          });
+        } else if (name === "glider") {
+          const g = [[0,1],[1,2],[2,0],[2,1],[2,2]];
+          for (let k = -2; k <= 2; k++) {
+            g.forEach(([r, c]) => setCell(midR - 4 + r, midC + k * 8 + c));
+          }
+        } else if (name === "rpentomino") {
+          [[0,1],[0,2],[1,0],[1,1],[2,1]].forEach(([r, c]) => setCell(midR - 1 + r, midC - 1 + c));
+        }
+        drawGrid();
+      }
+
+      function randomizeGrid() {
+        grid = createEmptyGrid(rows, cols);
+        generation = 0;
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            grid[r][c] = Math.random() < 0.25 ? 1 : 0;
+          }
+        }
+        drawGrid();
+      }
+
+      function restartLoop() {
+        if (lifeTimer) clearInterval(lifeTimer);
+        if (lifeRunning) {
+          lifeTimer = setInterval(stepLife, Math.round(1000 / speedFps));
+        }
+      }
+
+      function resizeLifeCanvas(preservePreset) {
+        const container = document.getElementById("lifeContainer");
+        const rect = container.getBoundingClientRect();
+        const width = Math.max(300, Math.floor(rect.width));
+        const height = window.innerWidth < 640 ? 288 : 320;
+        canvas.width = width;
+        canvas.height = height;
+        cols = Math.max(20, Math.floor(width / cellSize));
+        rows = Math.max(16, Math.floor(height / cellSize));
+        loadPattern(preservePreset || document.getElementById("selectLifePreset").value);
+      }
+
+      function getCellFromPointer(evt) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
+        const clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
+        const c = Math.floor(((clientX - rect.left) * (canvas.width / rect.width)) / cellSize);
+        const r = Math.floor(((clientY - rect.top) * (canvas.height / rect.height)) / cellSize);
+        return { r, c };
+      }
+
+      canvas.addEventListener("pointerdown", (e) => {
+        const { r, c } = getCellFromPointer(e);
+        if (r >= 0 && r < rows && c >= 0 && c < cols) {
+          isDrawing = true;
+          drawValue = grid[r][c] ? 0 : 1;
+          grid[r][c] = drawValue;
+          drawGrid();
+        }
+      });
+
+      canvas.addEventListener("pointermove", (e) => {
+        if (!isDrawing) return;
+        const { r, c } = getCellFromPointer(e);
+        if (r >= 0 && r < rows && c >= 0 && c < cols) {
+          grid[r][c] = drawValue;
+          drawGrid();
+        }
+      });
+
+      window.addEventListener("pointerup", () => { isDrawing = false; });
+
+      document.getElementById("btnLifePlay").addEventListener("click", () => {
+        lifeRunning = !lifeRunning;
+        document.getElementById("btnLifePlay").textContent = lifeRunning ? i18n[currentLang].lifePause : i18n[currentLang].lifePlay;
+        restartLoop();
+      });
+
+      document.getElementById("btnLifeStep").addEventListener("click", () => {
+        if (lifeRunning) {
+          lifeRunning = false;
+          document.getElementById("btnLifePlay").textContent = i18n[currentLang].lifePlay;
+          restartLoop();
+        }
+        stepLife();
+      });
+
+      document.getElementById("btnLifeRandom").addEventListener("click", randomizeGrid);
+
+      document.getElementById("btnLifeClear").addEventListener("click", () => {
+        grid = createEmptyGrid(rows, cols);
+        generation = 0;
+        drawGrid();
+      });
+
+      document.getElementById("selectLifePreset").addEventListener("change", (e) => {
+        loadPattern(e.target.value);
+      });
+
+      document.getElementById("rangeLifeSpeed").addEventListener("input", (e) => {
+        speedFps = Number(e.target.value) || 10;
+        restartLoop();
+      });
+
+      let resizeTimeout = null;
+      window.addEventListener("resize", () => {
+        if (resizeTimeout) clearTimeout(resizeTimeout);
+        resizeTimeout = setTimeout(() => resizeLifeCanvas(), 180);
+      });
+
+      window.onload = function () {
+        applyLanguage("en");
+        resizeLifeCanvas("gosper");
+        restartLoop();
+      };
+    })();
+  </script>
+</body>
+</html>
