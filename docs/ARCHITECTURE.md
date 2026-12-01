@@ -5,7 +5,7 @@
 The portfolio is engineered as a **single self-contained `index.html`** file so that it runs identically in local browsers, Canvas previews, and GitHub Pages without bundler fragility or broken asset paths:
 
 - **Styling:** Tailwind CSS `3.4.17` loaded via official CDN plus Google Fonts (`Inter` and `JetBrains Mono`).
-- **Media & Logos:** The profile headshot is embedded as a Base64 data URI, and all 16+ technology logos are rendered as inline SVGs—eliminating external image broken-link risks.
+- **Media & Logos:** The profile headshot is embedded as a Base64 data URI, all 16+ technology logos are rendered as inline SVGs, and `favicon.png` serves as the browser tab and Apple touch icon.
 - **Static Serving:** The `.nojekyll` file instructs GitHub Pages to serve files directly without running Jekyll.
 
 ---

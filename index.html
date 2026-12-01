@@ -4,6 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Oscar Eduardo Bolaños Ocampo — Physics Engineer & Senior Data Engineer</title>
+  <meta name="description" content="Bilingual (EN/ES) engineering portfolio of Oscar Eduardo Bolaños Ocampo — Physics Engineer (UNAL), Senior Data Engineer & Tech Lead specialized in Python, AWS, Apache Iceberg, PySpark, dbt, and AI-augmented engineering." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://oscarbit.github.io/" />
+  <meta property="og:title" content="Oscar Eduardo Bolaños Ocampo — Physics Engineer & Senior Data Engineer" />
+  <meta property="og:description" content="6+ years building 24/7 Python/C++ streaming pipelines, AWS Data Lakehouses (Apache Iceberg, Athena, Kinesis), and purpose-driven data systems. Interactive bilingual profile (EN/ES)." />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" type="image/png" href="./favicon.png?v=1" />
+  <link rel="apple-touch-icon" href="./favicon.png?v=1" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -57,6 +65,14 @@
         </button>
       </div>
     </div>
+    <!-- Mobile quick-jump nav -->
+    <nav class="flex md:hidden items-center justify-center gap-4 border-t border-slate-100 bg-white/95 px-4 py-2 text-xs font-medium text-slate-600 flex-wrap" aria-label="Mobile navigation">
+      <a href="#experience" class="hover:text-emerald-700" data-i18n="navExperience">Experience</a>
+      <a href="#projects" class="hover:text-emerald-700" data-i18n="navProjects">Projects</a>
+      <a href="#skills" class="hover:text-emerald-700" data-i18n="navSkills">Skills & Edu</a>
+      <a href="#ai-engineering" class="hover:text-emerald-700" data-i18n="navAi">AI & Antigravity</a>
+      <a href="#life" class="hover:text-emerald-700 text-emerald-700 font-semibold" data-i18n="navLife">Game of Life</a>
+    </nav>
   </header>
 
   <main id="top" class="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12 space-y-16">
@@ -107,7 +123,7 @@
       <!-- KPI Strip -->
       <div class="relative grid grid-cols-2 md:grid-cols-4 border-t border-slate-800 bg-slate-900/70 divide-y md:divide-y-0 md:divide-x divide-slate-800">
         <div class="p-4 sm:p-5">
-          <div class="font-mono-tech text-2xl font-bold text-emerald-400">6+ yrs</div>
+          <div class="font-mono-tech text-2xl font-bold text-emerald-400" data-i18n="kpiExpVal">6+ yrs</div>
           <div class="mt-0.5 text-xs text-slate-400" data-i18n="kpiExp">Production Data & Software</div>
         </div>
         <div class="p-4 sm:p-5">
@@ -183,7 +199,7 @@
             I treat AI as an engineering multiplier governed by strict verification—never a blind code generator. Using Google Antigravity, Gemini, Spec-Driven Development (SDD), and Knowledge-Driven Development (KDD), I combine rapid agentic execution with rigorous human-in-the-loop architecture and security auditing.
           </p>
         </div>
-        <div class="inline-flex items-center gap-2 self-start rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1.5 font-mono-tech text-xs font-semibold text-emerald-800">
+        <div class="inline-flex shrink-0 whitespace-nowrap items-center gap-2 self-start rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1.5 font-mono-tech text-xs font-semibold text-emerald-800">
           <span class="h-2 w-2 rounded-full bg-emerald-600"></span>
           <span data-i18n="aiBadge">Human-in-the-Loop Verified</span>
         </div>
@@ -244,10 +260,10 @@
             <label class="flex items-center gap-2 text-slate-300">
               <span data-i18n="lifePresetLabel">Pattern:</span>
               <select id="selectLifePreset" class="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs font-medium text-white focus:border-emerald-400 focus:outline-none">
-                <option value="gosper">Gosper Glider Gun</option>
-                <option value="pulsar">Pulsar</option>
-                <option value="glider">Glider Fleet</option>
-                <option value="rpentomino">R-Pentomino</option>
+                <option value="gosper" data-i18n="presetGosper">Gosper Glider Gun</option>
+                <option value="pulsar" data-i18n="presetPulsar">Pulsar</option>
+                <option value="glider" data-i18n="presetGlider">Glider Fleet</option>
+                <option value="rpentomino" data-i18n="presetRpentomino">R-Pentomino</option>
               </select>
             </label>
             <label class="flex items-center gap-2 text-slate-300">
@@ -292,7 +308,13 @@
           heroLocation: "Bogotá D.C., Colombia · Remote & Hybrid",
           heroRole: "Physics Engineer · Senior Data Engineer & Tech Lead · Python & Lakehouse Developer",
           heroBio: "I bridge mathematical and physical rigor with enterprise-grade data engineering. With 6+ years building 24/7 Python/C++ streaming pipelines, AWS Data Lakehouses (Apache Iceberg, Athena, Kinesis), and leading agile teams, I partner with purpose-driven organizations in energy, climate, science, health, and education.",
+          pageTitle: "Oscar Eduardo Bolaños Ocampo — Physics Engineer & Senior Data Engineer",
+          kpiExpVal: "6+ yrs",
           kpiExp: "Production Data & Software",
+          presetGosper: "Gosper Glider Gun",
+          presetPulsar: "Pulsar",
+          presetGlider: "Glider Fleet",
+          presetRpentomino: "R-Pentomino",
           kpiStack: "24/7 Streaming & Lakehouses",
           kpiDegree: "B.S. Physics Engineering",
           kpiLang: "Native Spanish · B1+ Technical English",
@@ -346,7 +368,13 @@
           heroLocation: "Bogotá D.C., Colombia · Remoto e Híbrido",
           heroRole: "Ingeniero Físico · Senior Data Engineer & Tech Lead · Python & Lakehouse",
           heroBio: "Uno el rigor matemático y físico con la ingeniería de datos empresarial. Con más de 6 años construyendo pipelines 24/7 en Python/C++, Data Lakehouses en AWS (Apache Iceberg, Athena, Kinesis) y liderando equipos ágiles, busco aportar en organizaciones con propósito en energía, clima, ciencia, salud y educación.",
+          pageTitle: "Oscar Eduardo Bolaños Ocampo — Ingeniero Físico y Senior Data Engineer",
+          kpiExpVal: "6+ años",
           kpiExp: "Datos y Software en Producción",
+          presetGosper: "Cañón de Planeadores Gosper",
+          presetPulsar: "Púlsar",
+          presetGlider: "Flota de Planeadores",
+          presetRpentomino: "R-Pentominó",
           kpiStack: "Streaming 24/7 y Lakehouses",
           kpiDegree: "Ingeniería Física (UNAL)",
           kpiLang: "Español Nativo · Inglés Técnico B1+",
@@ -838,6 +866,33 @@
         showToast(i18n[currentLang].copiedEmail);
       }
 
+      const tagEsMap = {
+        "FTIR Spectroscopy": "Espectroscopía FTIR",
+        "Data Modeling": "Modelado de Datos",
+        "Tech Leadership": "Liderazgo Técnico",
+        "Agile": "Metodologías Ágiles",
+        "Data Auditing": "Auditoría de Datos",
+        "Data Visualization": "Visualización de Datos",
+        "Time-Series": "Series Temporales",
+        "Unit Testing": "Pruebas Unitarias",
+        "Solar Physics": "Física Solar",
+        "Scientific Computing": "Cómputo Científico",
+        "Signal Processing": "Procesamiento de Señales",
+        "Algorithms": "Algoritmos",
+        "Geospatial": "Geoespacial",
+        "Clean Energy": "Energía Limpia",
+        "Physics Modeling": "Modelado Físico",
+        "Desktop GUI": "Interfaz de Escritorio",
+        "Medallion Architecture": "Arquitectura Medallón",
+        "Time-Series Modeling": "Modelado de Series Temporales",
+        "FTIR / Raman Spectroscopy": "Espectroscopía FTIR / Raman",
+        "Statistical Physics": "Física Estadística"
+      };
+
+      function trTag(tag) {
+        return currentLang === "es" && tagEsMap[tag] ? tagEsMap[tag] : tag;
+      }
+
       function renderExperience() {
         const list = document.getElementById("experienceList");
         const filtered = experiences.filter(e => currentFilter === "all" || e.category === currentFilter);
@@ -864,7 +919,7 @@
                   ${item.bullets[currentLang].map(b => `<li>${b}</li>`).join("")}
                 </ul>
                 <div class="flex flex-wrap gap-1.5 pt-1">
-                  ${item.tags.map(t => `<span class="rounded-md bg-slate-100 px-2.5 py-1 font-mono-tech text-xs font-medium text-slate-700">${t}</span>`).join("")}
+                  ${item.tags.map(t => `<span class="rounded-md bg-slate-100 px-2.5 py-1 font-mono-tech text-xs font-medium text-slate-700">${trTag(t)}</span>`).join("")}
                 </div>
               </div>
             </article>
@@ -890,13 +945,15 @@
                 <p class="text-sm text-slate-600 leading-relaxed">${p.desc[currentLang]}</p>
                 ${isOpen ? `<p class="rounded-xl bg-slate-50 border border-slate-200 p-3.5 text-sm text-slate-700 leading-relaxed">${p.details[currentLang]}</p>` : ""}
               </div>
-              <div class="mt-5 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+              <div class="mt-5 pt-4 border-t border-slate-100 flex flex-col gap-3">
                 <div class="flex flex-wrap gap-1.5">
-                  ${p.tags.map(t => `<span class="rounded-md bg-slate-100 px-2 py-0.5 font-mono-tech text-[11px] font-medium text-slate-700">${t}</span>`).join("")}
+                  ${p.tags.map(t => `<span class="rounded-md bg-slate-100 px-2 py-0.5 font-mono-tech text-[11px] font-medium text-slate-700">${trTag(t)}</span>`).join("")}
                 </div>
-                <button type="button" data-proj-id="${p.id}" class="proj-toggle text-xs font-semibold text-emerald-700 hover:text-emerald-900 underline underline-offset-4">
-                  ${isOpen ? i18n[currentLang].projCollapse : i18n[currentLang].projExpand}
-                </button>
+                <div class="flex justify-end">
+                  <button type="button" data-proj-id="${p.id}" class="proj-toggle text-xs font-semibold text-emerald-700 hover:text-emerald-900 underline underline-offset-4">
+                    ${isOpen ? i18n[currentLang].projCollapse : i18n[currentLang].projExpand}
+                  </button>
+                </div>
               </div>
             </article>
           `;
@@ -935,7 +992,7 @@
           <div>
             <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">${g.label[currentLang]}</h3>
             <div class="flex flex-wrap gap-2">
-              ${g.items.map(s => `<span class="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-800">${s}</span>`).join("")}
+              ${g.items.map(s => `<span class="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-800">${trTag(s)}</span>`).join("")}
             </div>
           </div>
         `).join("");
@@ -951,9 +1008,18 @@
         `).join("");
       }
 
-      function applyLanguage(lang) {
-        currentLang = lang;
-        document.documentElement.lang = lang;
+      function applyLanguage(lang, persist) {
+        currentLang = lang === "es" ? "es" : "en";
+        document.documentElement.lang = currentLang;
+        if (i18n[currentLang].pageTitle) document.title = i18n[currentLang].pageTitle;
+        if (persist) {
+          try { localStorage.setItem("oscar_profile_lang", currentLang); } catch (e) {}
+          try {
+            const url = new URL(window.location.href);
+            url.searchParams.set("lang", currentLang);
+            window.history.replaceState({}, "", url.toString());
+          } catch (e) {}
+        }
         const btnEn = document.getElementById("btnLangEn");
         const btnEs = document.getElementById("btnLangEs");
         if (lang === "en") {
@@ -1022,8 +1088,8 @@
         renderExperience();
       });
 
-      document.getElementById("btnLangEn").addEventListener("click", () => applyLanguage("en"));
-      document.getElementById("btnLangEs").addEventListener("click", () => applyLanguage("es"));
+      document.getElementById("btnLangEn").addEventListener("click", () => applyLanguage("en", true));
+      document.getElementById("btnLangEs").addEventListener("click", () => applyLanguage("es", true));
       document.getElementById("btnCopyEmailTop").addEventListener("click", copyEmail);
       document.getElementById("btnCopyEmailHero").addEventListener("click", copyEmail);
 
@@ -1258,8 +1324,21 @@
         resizeTimeout = setTimeout(() => resizeLifeCanvas(), 180);
       });
 
+      function detectInitialLang() {
+        try {
+          const param = new URLSearchParams(window.location.search).get("lang");
+          if (param && param.toLowerCase() === "es") return "es";
+          if (param && param.toLowerCase() === "en") return "en";
+        } catch (e) {}
+        try {
+          const saved = localStorage.getItem("oscar_profile_lang");
+          if (saved === "es" || saved === "en") return saved;
+        } catch (e) {}
+        return "en";
+      }
+
       window.onload = function () {
-        applyLanguage("en");
+        applyLanguage(detectInitialLang(), false);
         resizeLifeCanvas("gosper");
         restartLoop();
       };

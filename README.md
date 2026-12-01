@@ -24,6 +24,7 @@ Interactive bilingual (**English / Spanish**) professional profile and engineeri
 ```text
 oscarbit.github.io/
 ├── index.html             # Self-contained bilingual portfolio & Game of Life app
+├── favicon.png            # Browser tab & Apple touch icon
 ├── .nojekyll              # Disables Jekyll processing for instant static serving
 ├── README.md              # Project overview and quickstart
 └── docs/
